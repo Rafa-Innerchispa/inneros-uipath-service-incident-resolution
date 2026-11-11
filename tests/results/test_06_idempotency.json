@@ -7,11 +7,11 @@
   },
   "output": {
     "success": true,
-    "incident_id": "INC-C5FD86E7",
+    "incident_id": "INC-03D0F345",
     "is_duplicate": true,
     "stage": "Closure",
     "status": "DUPLICATE_RESOLVED",
-    "message": "Idempotent event detected: Incident already processed under ID INC-C5FD86E7"
+    "message": "Idempotent event detected: Incident already processed under ID INC-03D0F345"
   },
   "duration_s": 0.0,
   "pass": true

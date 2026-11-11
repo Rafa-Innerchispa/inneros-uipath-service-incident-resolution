@@ -47,3 +47,4 @@
 - If `RegisterHumanDecision.approved == false` -> Transition to `Closure_Rejected`
 - If `ExecuteCPanelRemediation.status == error` -> Transition to `Execution_ManualEscalation`
 - Default Flow: `Intake -> Diagnosis -> Approval -> Execution -> Closure`
+

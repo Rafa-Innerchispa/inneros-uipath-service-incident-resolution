@@ -76,3 +76,50 @@ sequenceDiagram
   $$\text{PayloadHash}_i = \text{SHA256}(\text{Payload}_i)$$
   $$\text{ChainHash}_i = \text{SHA256}(\text{IncidentID} \parallel i \parallel \text{StepName}_i \parallel \text{Timestamp} \parallel \text{PayloadHash}_i \parallel \text{ChainHash}_{i-1})$$
 - Any modification to historical parameters immediately invalidates downstream hashes, guaranteeing non-repudiation.
+
+---
+
+## 4. Hybrid Cloud Connectivity & Cloudflare Tunnel Architecture
+
+To securely bridge **UiPath Cloud Orchestrator Serverless Robots** (running in Microsoft Azure) with our **on-premises InnerOS Swarm** (running on private bare-metal hardware with AMD GPU acceleration), we deployed an enterprise ingress architecture via **Cloudflare Named Tunnels**:
+
+```mermaid
+flowchart LR
+    subgraph UiPathCloud ["UiPath Automation Cloud (Azure)"]
+        Runner["Serverless Machine\n0033DF56-AA72-9700-DA8F-0B4A5A6D96BA"]
+        Job1["Stage 1: Job 756143529"]
+        Job2["Stage 2: Job 756143550"]
+        Job3["Stage 3: Job 756143561"]
+        Job4["Stage 4: Job 756143572"]
+        Runner --- Job1 & Job2 & Job3 & Job4
+    end
+
+    subgraph Edge ["Cloudflare Global Anycast Edge"]
+        CF["Cloudflare Edge Proxy\nmcp.pcdoctor.ai (TLS 1.3)"]
+        Tunnel["Cloudflare Tunnel\n6fb8ceab-a17e-41b3-872d-e26ef2d1383f"]
+    end
+
+    subgraph InnerOSPrivate ["InnerOS On-Premises Infrastructure"]
+        Daemon["cloudflared daemon\nopportunityops-cloudflared.service"]
+        Webhook["Swarm Webhook Listener\nFastAPI :8097"]
+        LocalGPU["AMD Radeon AI PRO R9700\nQwen3-Coder-30B (vLLM :18000)"]
+        CRM["PC Doctor CRM\nLocal DB"]
+        AuditLog["Chained SHA-256 Ledger"]
+    end
+
+    Runner -- "HTTPS POST (mcp.pcdoctor.ai)" --> CF
+    CF --> Tunnel
+    Tunnel -- "Encrypted QUIC / HTTP/2" --> Daemon
+    Daemon -- "Reverse Proxy" --> Webhook
+    Webhook --> LocalGPU
+    Webhook --> CRM
+    Webhook --> AuditLog
+```
+
+### Ingress Specifications
+- **Public FQDN:** `https://mcp.pcdoctor.ai/uipath/api/v1/uipath-webhook`
+- **Tunnel Service:** `cloudflared` Named Tunnel ID `6fb8ceab-a17e-41b3-872d-e26ef2d1383f`
+- **Internal Target:** `http://127.0.0.1:8097` (Systemd service `swarm-uipath-copilot.service`)
+- **Security:** TLS 1.3, DDoS protection, surgical path matching (only `/uipath/api/v1/uipath-webhook*` and `/api/v1/uipath-webhook*` exposed), zero inbound firewall ports opened.
+
+

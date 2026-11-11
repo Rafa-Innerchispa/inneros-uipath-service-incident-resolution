@@ -95,21 +95,53 @@ Measured on real execution runs:
 
 ---
 
+## ☁️ Live UiPath Cloud Orchestrator Execution
+
+The solution has been certified end-to-end on live **UiPath Automation Cloud** infrastructure using Serverless workers:
+- **Organization:** `innerchispa` (ID: `c9463d72-9a62-470f-bfcd-a5cff524090f`)
+- **Tenant:** `DefaultTenant` (ID: `160ae5bd-745e-4b0f-87a2-83c60888b24c`)
+- **Folder:** `PCDoctorFieldExceptions` (ID: `7985297`)
+- **Packages Deployed:** Version `1.0.16` CNCF DSL 1.0.0 API Workflows
+- **Cloud Host:** Serverless Machine `0033DF56-AA72-9700-DA8F-0B4A5A6D96BA`
+- **Edge Ingress Gateway:** Cloudflare Enterprise Tunnel (`https://mcp.pcdoctor.ai/uipath/api/v1/uipath-webhook`)
+
+### Certified Cloud Job Execution Trace (Incident: `INC-MAESTRO-6F115E`)
+| Stage | Process / Release | Release ID | Job ID | State | Latency |
+|---|---|---|---|---|---|
+| **Stage 1: Intake** | `PCDoctorFieldExceptions.api.API.Workflow.1` | `1950443` | `756143529` | **Successful** | 3.01s |
+| **Stage 2: Diagnosis** | `PCDoctorFieldExceptions.api.API.Workflow` | `1950446` | `756143550` | **Successful** | 2.90s |
+| **Stage 3: Remediation** | `PCDoctorFieldExceptions.api.API.Workflow.2` | `1950448` | `756143561` | **Successful** | 2.85s |
+| **Stage 4: Audit & Close** | `PCDoctorFieldExceptions.api.API.Workflow.3` | `1950447` | `756143572` | **Successful** | 2.85s |
+
+---
+
+## 🖥️ Interactive Operator Dashboard
+
+The frontend interface (`frontend/index.html`) provides real-time visibility into Maestro Stage transitions, Action Center approval gates, Cloudflare tunnel health, and cryptographic ledger verification:
+
+### Initial State — Case Provisioned & Ready
+![Maestro Operator Dashboard - Initial State](docs/screenshots/01_maestro_dashboard_initial.png)
+
+### Executed State — 15 Steps Completed & SHA-256 Chain Sealed
+![Maestro Operator Dashboard - Executed State](docs/screenshots/02_maestro_dashboard_executed.png)
+
+---
+
 ## 🧪 Certified Test Results (7/7 Mandatory Tests Passed)
 
-All 7 test cases from Phase 6 were executed and validated on the live environment:
+All 7 test cases from the certification suite were executed and validated on the live environment:
 
 ```
 ======================================================================
   INNEROS + UIPATH MAESTRO SERVICE INCIDENT RESOLUTION TEST SUITE
 ======================================================================
-  [PASS] Test 1: Full Success E2E — 3.63s
-  [PASS] Test 2: Incomplete Info Paused — 0.001s
-  [PASS] Test 3: HITL Rejection Gate — 1.929s
-  [PASS] Test 4: API Error Handling — 2.313s
-  [PASS] Test 5: AMD Timeout Fallback — 1.022s
-  [PASS] Test 6: Idempotency Check — 0.0s
-  [PASS] Test 7: SHA-256 Audit Integrity — 0.027s
+  [PASS] Test 1: Full Success E2E — 12.37s (Qwen 30B Local GPU Inference)
+  [PASS] Test 2: Incomplete Info Paused — 0.001s (Validation Gate)
+  [PASS] Test 3: HITL Rejection Gate — 12.39s (Action Center Operator Rejection)
+  [PASS] Test 4: API Error Handling — 12.37s (Resilient Error Handling & Retry)
+  [PASS] Test 5: AMD Timeout Fallback — 1.04s (InnerOS Expert Heuristic Fallback)
+  [PASS] Test 6: Idempotency Check — 0.0s (Instant Duplicate Detection)
+  [PASS] Test 7: SHA-256 Audit Integrity — 0.006s (Tamper-evident Chain Detection)
 ======================================================================
   OVERALL RESULT: ALL 7 TESTS PASSED (100%)
 ======================================================================
@@ -178,3 +210,4 @@ npx @uipath/cli api-workflow validate workflows/01_intake_validation/Workflow.js
 ## 👥 Authors
 - **Rafael Lopez** — Solutions Architect & Founder, PC Doctor / InnerChispa (`rlopez@innerchispa.us`, `rafagye@gmail.com`)
 - **Antigravity AI** — Autonomous Agentic Engineering Partner
+

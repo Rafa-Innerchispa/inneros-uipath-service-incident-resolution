@@ -27,3 +27,4 @@ class WhatsAppNotificationConnector:
             "message_id": f"wa_msg_close_{hash(client_phone) % 1000000}",
             "summary": f"Incidencia #{closure_data.get('incident_id')} RESUELTA. Estado: {closure_data.get('status')}"
         }
+

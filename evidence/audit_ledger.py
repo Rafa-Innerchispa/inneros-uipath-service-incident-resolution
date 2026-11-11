@@ -107,3 +107,4 @@ class IncidentAuditLedger:
             "final_chain_hash": self.last_hash,
             "steps": self.entries
         }
+

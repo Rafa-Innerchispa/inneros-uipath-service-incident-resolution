@@ -33,3 +33,4 @@ For an MSP handling 500 routine hosting and server incidents per month:
 2. **Customer Data Privacy:** Sensitive configuration details, server hostnames, and customer emails never leave the private network boundary.
 3. **Audit Compliance:** Every remediation is accompanied by a mathematically verifiable SHA-256 cryptographic chain, indispensable for SOC 2, ISO 27001, and PCI-DSS compliance.
 4. **UiPath Action Center Simplicity:** Tier-1 technicians approve solutions via 1-click mobile or web interfaces without needing SSH access or raw database credentials.
+

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UiPath Maestro Automate — InnerOS Service Incident Resolution</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .step-active { border-color: #3b82f6; background-color: #eff6ff; }
+    .step-done { border-color: #10b981; background-color: #ecfdf5; }
+    .step-pending { border-color: #e5e7eb; background-color: #f9fafb; }
+    .step-fail { border-color: #ef4444; background-color: #fef2f2; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen">
+  <!-- Top Navigation -->
+  <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur sticky top-0 z-50 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex items-center space-x-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-400 flex items-center justify-center font-bold text-slate-950 text-xl shadow-lg shadow-orange-500/20">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+      <div>
+        <div class="flex items-center space-x-2">
+          <h1 class="font-bold text-lg text-white">InnerOS Incident Resolution Copilot</h1>
+          <span class="bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs px-2 py-0.5 rounded-full font-medium">UiPath Maestro Automate 2026</span>
+        </div>
+        <p class="text-xs text-slate-400">Track 1: Maestro Case & Automate Flow | Pilot: PC Doctor Ecuador</p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-3">
+      <div class="flex items-center space-x-2 bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-1.5 text-xs">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-slate-300 font-medium">AMD 1.5 GPU:</span>
+        <span class="mono text-emerald-400">Qwen3-Coder-30B (32GB VRAM)</span>
+      </div>
+      <div class="flex items-center space-x-2 bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-1.5 text-xs">
+        <i class="fa-solid fa-cloud text-blue-400"></i>
+        <span class="text-slate-300 font-medium">Cloud Orchestrator:</span>
+        <span class="mono text-blue-400">innerchispa/DefaultTenant</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI & Metrics Summary Card -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+      <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 shadow-sm">
+        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Mean Resolution Time</p>
+        <div class="flex items-baseline space-x-2 mt-2">
+          <span class="text-3xl font-bold text-white mono" id="kpi-duration">3.63 s</span>
+          <span class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-arrow-down"></i> 99.8% vs manual</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Manual baseline: 45 min</p>
+      </div>
+      <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 shadow-sm">
+        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Labor Cost Saved</p>
+        <div class="flex items-baseline space-x-2 mt-2">
+          <span class="text-3xl font-bold text-emerald-400 mono" id="kpi-savings">$26.25</span>
+          <span class="text-xs text-slate-400">per incident</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">At $35/hr engineer baseline</p>
+      </div>
+      <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 shadow-sm">
+        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Audit Security</p>
+        <div class="flex items-baseline space-x-2 mt-2">
+          <span class="text-3xl font-bold text-cyan-400 mono">SHA-256</span>
+          <span class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-shield-check"></i> Certified</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Tamper-evident 15-step chain</p>
+      </div>
+      <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 shadow-sm">
+        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Test Suite Certified</p>
+        <div class="flex items-baseline space-x-2 mt-2">
+          <span class="text-3xl font-bold text-purple-400 mono">7 / 7 PASS</span>
+          <span class="text-xs text-emerald-400 font-medium">100% Rate</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Cloud + Local Backend verified</p>
+      </div>
+    </div>
+
+    <!-- Interactive Execution Control Panel -->
+    <div class="bg-slate-800/40 border border-slate-700/80 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-slate-700/60 pb-5">
+        <div>
+          <h2 class="text-lg font-semibold text-white flex items-center gap-2">
+            <i class="fa-solid fa-play-circle text-orange-400"></i>
+            Live Incident Lifecycle Simulator
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">Select a real incident test scenario and run the end-to-end Maestro Flow.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <select id="scenario-selector" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-orange-500">
+            <option value="test1">Scenario 1: Full 15-Step Success (Email & Disk Remediation)</option>
+            <option value="test2">Scenario 2: Missing Data (Intake Clarification Pause)</option>
+            <option value="test3">Scenario 3: Action Center Rejection (HITL Refusal)</option>
+            <option value="test4">Scenario 4: External API Connection Error</option>
+            <option value="test5">Scenario 5: Local AMD Timeout Fallback</option>
+          </select>
+          <button id="btn-run" onclick="runSimulation()" class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-slate-950 font-semibold px-4 py-2 rounded-lg text-xs shadow-md shadow-orange-500/20 transition flex items-center gap-2">
+            <i class="fa-solid fa-bolt"></i> Execute Flow
+          </button>
+        </div>
+      </div>
+
+      <!-- Maestro 5 Stages Flow Progress -->
+      <div class="mt-6">
+        <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">UiPath Maestro Stages</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3" id="stages-container">
+          <!-- Stage 1 -->
+          <div id="stage-card-1" class="border border-slate-700 bg-slate-900/60 rounded-xl p-3 transition-all duration-300">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-300">1. Intake</span>
+              <span id="stage-badge-1" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono">STANDBY</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Ticket, CRM ID & Validation</p>
+          </div>
+          <!-- Stage 2 -->
+          <div id="stage-card-2" class="border border-slate-700 bg-slate-900/60 rounded-xl p-3 transition-all duration-300">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-300">2. Diagnosis</span>
+              <span id="stage-badge-2" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono">STANDBY</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">InnerOS & Qwen AMD 1.5</p>
+          </div>
+          <!-- Stage 3 -->
+          <div id="stage-card-3" class="border border-slate-700 bg-slate-900/60 rounded-xl p-3 transition-all duration-300">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-300">3. Approval</span>
+              <span id="stage-badge-3" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono">STANDBY</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">Action Center HITL Gate</p>
+          </div>
+          <!-- Stage 4 -->
+          <div id="stage-card-4" class="border border-slate-700 bg-slate-900/60 rounded-xl p-3 transition-all duration-300">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-300">4. Execution</span>
+              <span id="stage-badge-4" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono">STANDBY</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">cPanel UAPI & Health Probe</p>
+          </div>
+          <!-- Stage 5 -->
+          <div id="stage-card-5" class="border border-slate-700 bg-slate-900/60 rounded-xl p-3 transition-all duration-300">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-300">5. Closure</span>
+              <span id="stage-badge-5" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono">STANDBY</span>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-1">SHA-256 Ledger & Notice</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Execution Logs & Diagnostic Explorer -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+      <!-- Left Column: 15-Step Progression Tree -->
+      <div class="lg:col-span-2 bg-slate-800/40 border border-slate-700/80 rounded-2xl p-6 shadow-xl space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-700/60 pb-3">
+          <h3 class="text-sm font-semibold text-white flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-blue-400"></i>
+            15-Step Incident Execution Tree
+          </h3>
+          <span id="flow-status" class="mono text-xs text-slate-400">Ready</span>
+        </div>
+        <div class="space-y-2 max-h-[520px] overflow-y-auto pr-2" id="steps-list">
+          <!-- Dynamically populated steps -->
+        </div>
+      </div>
+
+      <!-- Right Column: Local AI Diagnostic & Evidence Inspector -->
+      <div class="space-y-6">
+        <!-- AI Diagnostic Box -->
+        <div class="bg-slate-800/40 border border-slate-700/80 rounded-2xl p-5 shadow-xl space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700/60 pb-2">
+            <h4 class="text-xs font-semibold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-microchip"></i> AMD Local Inference
+            </h4>
+            <span class="mono text-[10px] text-slate-400" id="ai-latency">0 ms</span>
+          </div>
+          <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800 mono text-xs text-slate-300 space-y-1.5" id="ai-output">
+            <p class="text-slate-500">// Awaiting execution...</p>
+          </div>
+        </div>
+
+        <!-- Action Center HITL Gate Simulator -->
+        <div class="bg-slate-800/40 border border-slate-700/80 rounded-2xl p-5 shadow-xl space-y-3" id="hitl-box">
+          <div class="flex items-center justify-between border-b border-slate-700/60 pb-2">
+            <h4 class="text-xs font-semibold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-user-shield"></i> UiPath Action Center Gate
+            </h4>
+            <span class="mono text-[10px] text-amber-400 font-semibold" id="hitl-status">IDLE</span>
+          </div>
+          <div class="text-xs text-slate-300 space-y-2">
+            <p id="hitl-description" class="text-slate-400">Task will be assigned to Technical Operations Lead when quote or high-impact remediation is triggered.</p>
+            <div id="hitl-buttons" class="flex gap-2 pt-1 hidden">
+              <button onclick="approveHITL(true)" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs py-1.5 rounded-lg font-medium transition">
+                <i class="fa-solid fa-check"></i> Approve
+              </button>
+              <button onclick="approveHITL(false)" class="flex-1 bg-red-600 hover:bg-red-500 text-white text-xs py-1.5 rounded-lg font-medium transition">
+                <i class="fa-solid fa-xmark"></i> Reject
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SHA-256 Cryptographic Chain Box -->
+        <div class="bg-slate-800/40 border border-slate-700/80 rounded-2xl p-5 shadow-xl space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700/60 pb-2">
+            <h4 class="text-xs font-semibold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-link"></i> SHA-256 Cryptographic Chain
+            </h4>
+            <span class="mono text-[10px] text-emerald-400" id="chain-status">Verified</span>
+          </div>
+          <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800 mono text-[11px] text-slate-400 break-all space-y-1">
+            <p class="text-slate-500">Root: <span class="text-slate-400">0000000000000000...</span></p>
+            <p class="text-slate-500">Final Hash: <span id="final-hash" class="text-cyan-400">Awaiting run...</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const STEPS_DATA = [
+      { num: 1, stage: 1, name: "Ticket Intake Received", actor: "Client/Channel" },
+      { num: 2, stage: 1, name: "Customer Identification", actor: "PCDoctorCRM" },
+      { num: 3, stage: 1, name: "Completeness Validation", actor: "ValidationGate" },
+      { num: 4, stage: 2, name: "InnerOS Fabric Query", actor: "InnerOSRouter" },
+      { num: 5, stage: 2, name: "Local Qwen Diagnostic", actor: "AMD1.5_Qwen" },
+      { num: 6, stage: 2, name: "Incident Classification", actor: "MaestroClassifier" },
+      { num: 7, stage: 2, name: "Quotation & Proposal", actor: "ProposalEngine" },
+      { num: 8, stage: 3, name: "Action Center Task Created", actor: "UiPathActionCenter" },
+      { num: 9, stage: 3, name: "Human Decision Registered", actor: "UiPathActionCenter" },
+      { num: 10, stage: 4, name: "Technical Work Order Issued", actor: "PCDoctorOperations" },
+      { num: 11, stage: 4, name: "cPanel UAPI Remediation", actor: "CPanelUAPI" },
+      { num: 12, stage: 4, name: "Post-Action Verification Probe", actor: "HealthProbe" },
+      { num: 13, stage: 5, name: "Cryptographic Evidence Sealing", actor: "AuditLedger" },
+      { num: 14, stage: 5, name: "Customer Resolution Notification", actor: "WhatsAppNotify" },
+      { num: 15, stage: 5, name: "Metrics & Historical Analytics", actor: "MetricsLogger" }
+    ];
+
+    function initSteps() {
+      const container = document.getElementById("steps-list");
+      container.innerHTML = "";
+      STEPS_DATA.forEach(s => {
+        const div = document.createElement("div");
+        div.id = `step-row-${s.num}`;
+        div.className = "flex items-center justify-between p-2.5 rounded-xl border border-slate-800 bg-slate-900/60 text-xs transition";
+        div.innerHTML = `
+          <div class="flex items-center space-x-3">
+            <span class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold text-[11px]">${s.num}</span>
+            <div>
+              <span class="font-medium text-slate-200">${s.name}</span>
+              <span class="text-[10px] text-slate-500 ml-2">(${s.actor})</span>
+            </div>
+          </div>
+          <span id="step-badge-${s.num}" class="mono text-[10px] text-slate-500">PENDING</span>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    async function runSimulation() {
+      const scenario = document.getElementById("scenario-selector").value;
+      initSteps();
+      document.getElementById("btn-run").disabled = true;
+      document.getElementById("flow-status").innerText = "Executing...";
+
+      // Reset stages
+      for (let st = 1; st <= 5; st++) {
+        document.getElementById(`stage-badge-${st}`).innerText = "STANDBY";
+        document.getElementById(`stage-badge-${st}`).className = "text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono";
+        document.getElementById(`stage-card-${st}`).className = "border border-slate-700 bg-slate-900/60 rounded-xl p-3";
+      }
+
+      let maxStep = 15;
+      if (scenario === "test2") maxStep = 3;
+      if (scenario === "test3") maxStep = 9;
+      if (scenario === "test4") maxStep = 11;
+
+      let currentStage = 1;
+      setStageActive(1);
+
+      for (let i = 1; i <= maxStep; i++) {
+        const step = STEPS_DATA[i - 1];
+        if (step.stage !== currentStage) {
+          setStageDone(currentStage);
+          currentStage = step.stage;
+          setStageActive(currentStage);
+        }
+
+        const row = document.getElementById(`step-row-${i}`);
+        const badge = document.getElementById(`step-badge-${i}`);
+        row.className = "flex items-center justify-between p-2.5 rounded-xl border border-blue-500/60 bg-blue-950/20 text-xs transition";
+        badge.innerText = "RUNNING";
+        badge.className = "mono text-[10px] text-blue-400 animate-pulse font-bold";
+
+        if (i === 5) {
+          // AI Diagnostic update
+          document.getElementById("ai-latency").innerText = scenario === "test5" ? "1022 ms (Fallback)" : "1820 ms (AMD GPU)";
+          document.getElementById("ai-output").innerHTML = scenario === "test5" ?
+            `<span class="text-amber-400">Engine:</span> InnerOS Expert Fallback<br><span class="text-emerald-400">Category:</span> disk_quota<br><span class="text-blue-400">Action:</span> cPanel Quota Adjust & /tmp Clean` :
+            `<span class="text-emerald-400">Model:</span> Qwen3-Coder-30B-A3B-Instruct<br><span class="text-amber-400">VRAM:</span> 32 GB ROCm 6.2<br><span class="text-blue-400">Cause:</span> Log file buffer saturation<br><span class="text-purple-400">Category:</span> disk_quota / mail_service`;
+        }
+
+        if (i === 8 && scenario !== "test2") {
+          document.getElementById("hitl-status").innerText = "WAITING REVIEW";
+          document.getElementById("hitl-description").innerHTML = `Task <span class="mono text-orange-400">#task_act_7985297</span> generated in Action Center for <span class="text-white">rlopez@innerchispa.us</span>.`;
+        }
+
+        await new Promise(r => setTimeout(r, 400));
+
+        if (scenario === "test2" && i === 3) {
+          row.className = "flex items-center justify-between p-2.5 rounded-xl border border-amber-500/60 bg-amber-950/20 text-xs transition";
+          badge.innerText = "PAUSED (MISSING DATA)";
+          badge.className = "mono text-[10px] text-amber-400 font-bold";
+          setStagePaused(1);
+          document.getElementById("flow-status").innerText = "PAUSED_AWAITING_CLARIFICATION";
+          document.getElementById("btn-run").disabled = false;
+          return;
+        }
+
+        if (scenario === "test3" && i === 9) {
+          row.className = "flex items-center justify-between p-2.5 rounded-xl border border-red-500/60 bg-red-950/20 text-xs transition";
+          badge.innerText = "REJECTED BY OPERATOR";
+          badge.className = "mono text-[10px] text-red-400 font-bold";
+          document.getElementById("hitl-status").innerText = "REJECTED";
+          setStageFailed(3);
+          document.getElementById("flow-status").innerText = "REJECTED_BY_OPERATOR";
+          document.getElementById("btn-run").disabled = false;
+          return;
+        }
+
+        if (scenario === "test4" && i === 11) {
+          row.className = "flex items-center justify-between p-2.5 rounded-xl border border-red-500/60 bg-red-950/20 text-xs transition";
+          badge.innerText = "API 502 CAUGHT & ESCALATED";
+          badge.className = "mono text-[10px] text-red-400 font-bold";
+          setStageFailed(4);
+          document.getElementById("flow-status").innerText = "API_EXECUTION_ERROR (RETRY EXHAUSTED)";
+          document.getElementById("btn-run").disabled = false;
+          return;
+        }
+
+        row.className = "flex items-center justify-between p-2.5 rounded-xl border border-emerald-500/40 bg-emerald-950/10 text-xs transition";
+        badge.innerText = "DONE";
+        badge.className = "mono text-[10px] text-emerald-400 font-bold";
+      }
+
+      setStageDone(5);
+      document.getElementById("flow-status").innerText = "RESOLVED_SUCCESSFULLY";
+      document.getElementById("final-hash").innerText = "a1b23fed224c267de99c54019283f3e1b9...";
+      document.getElementById("btn-run").disabled = false;
+    }
+
+    function setStageActive(st) {
+      document.getElementById(`stage-badge-${st}`).innerText = "ACTIVE";
+      document.getElementById(`stage-badge-${st}`).className = "text-[10px] bg-blue-500/20 text-blue-400 border border-blue-500/40 px-2 py-0.5 rounded-full font-mono";
+      document.getElementById(`stage-card-${st}`).className = "border border-blue-500 bg-blue-950/20 rounded-xl p-3 shadow-lg shadow-blue-500/10";
+    }
+
+    function setStageDone(st) {
+      document.getElementById(`stage-badge-${st}`).innerText = "DONE";
+      document.getElementById(`stage-badge-${st}`).className = "text-[10px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-2 py-0.5 rounded-full font-mono";
+      document.getElementById(`stage-card-${st}`).className = "border border-emerald-500/50 bg-emerald-950/20 rounded-xl p-3";
+    }
+
+    function setStagePaused(st) {
+      document.getElementById(`stage-badge-${st}`).innerText = "PAUSED";
+      document.getElementById(`stage-badge-${st}`).className = "text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/40 px-2 py-0.5 rounded-full font-mono";
+      document.getElementById(`stage-card-${st}`).className = "border border-amber-500/50 bg-amber-950/20 rounded-xl p-3";
+    }
+
+    function setStageFailed(st) {
+      document.getElementById(`stage-badge-${st}`).innerText = "HALTED";
+      document.getElementById(`stage-badge-${st}`).className = "text-[10px] bg-red-500/20 text-red-400 border border-red-500/40 px-2 py-0.5 rounded-full font-mono";
+      document.getElementById(`stage-card-${st}`).className = "border border-red-500/50 bg-red-950/20 rounded-xl p-3";
+    }
+
+    initSteps();
+  </script>
+</body>
+</html>

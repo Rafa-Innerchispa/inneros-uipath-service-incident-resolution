@@ -1,0 +1,31 @@
+{
+  "id": "case-2fltwEefxU",
+  "name": "case",
+  "version": "32.0.3",
+  "bindings": [],
+  "variables": {
+    "inputOutputs": []
+  },
+  "metadata": {
+    "caseIdentifier": "case",
+    "caseAppEnabled": false,
+    "caseIdentifierType": "constant",
+    "publishVersion": 2
+  },
+  "nodes": [
+    {
+      "id": "trigger_1",
+      "type": "uipath.case.trigger",
+      "data": {
+        "typeVersion": "1.0.0",
+        "display": {
+          "label": "Trigger 1"
+        },
+        "inputs": {
+          "serviceType": "None"
+        }
+      }
+    }
+  ],
+  "edges": []
+}

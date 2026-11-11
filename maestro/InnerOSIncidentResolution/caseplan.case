@@ -1,0 +1,32 @@
+{
+    "id": "case-0NplbIJuL0",
+    "name": "InnerOSIncidentResolution",
+    "version": "32.0.3",
+    "bindings": [],
+    "variables": {
+        "inputOutputs": []
+    },
+    "metadata": {
+        "caseIdentifier": "InnerOSIncidentResolution",
+        "caseAppEnabled": false,
+        "caseIdentifierType": "constant",
+        "publishVersion": 2
+    },
+    "nodes": [
+        {
+            "id": "trigger_1",
+            "type": "uipath.case.trigger",
+            "data": {
+                "typeVersion": "1.0.0",
+                "display": {
+                    "label": "Trigger 1"
+                },
+                "inputs": {
+                    "serviceType": "None",
+                    "entryPointId": "85bfe4f5-9b06-495e-a441-9a478ed2b3da"
+                }
+            }
+        }
+    ],
+    "edges": []
+}

@@ -1,0 +1,87 @@
+{
+  "input": {
+    "client_identifier": "",
+    "description": "Fallo desconocido en la web",
+    "urgency": "medium"
+  },
+  "output": {
+    "success": false,
+    "incident_id": "INC-C0A445D3",
+    "stage": "Intake",
+    "status": "PAUSED_AWAITING_CLARIFICATION",
+    "clarification_request": "Por favor proporcione: client_identifier",
+    "missing_fields": [
+      "client_identifier"
+    ],
+    "evidence_bundle": {
+      "incident_id": "INC-C0A445D3",
+      "total_steps": 4,
+      "integrity_verified": true,
+      "final_chain_hash": "759548c5e15d121bcc564fbf671450c79c84788a6b38f984a451010390ba9d98",
+      "steps": [
+        {
+          "step_number": 1,
+          "step_name": "Ticket Intake Received",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "Client/Channel",
+          "payload_hash": "f79188e4231431d5c666e13033789fa60f51e0cffe7ad4f179df818ed028dbd2",
+          "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "chain_hash": "28d72b9b66e3bebdcaac858b9a08e66e78307330beef0dfe050949705e671e00",
+          "payload": {
+            "client_identifier": "",
+            "description": "Fallo desconocido en la web",
+            "urgency": "medium"
+          }
+        },
+        {
+          "step_number": 2,
+          "step_name": "Customer Identification",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "PCDoctorCRM",
+          "payload_hash": "b1c2421cf2dd27014a6c8836c6b111cbc25b4e0d8fa4d392cc144a4ce226f6bb",
+          "previous_hash": "28d72b9b66e3bebdcaac858b9a08e66e78307330beef0dfe050949705e671e00",
+          "chain_hash": "2847c6dbec79cd021888d9911d1b3886f834ca5d94f12d00153b8a54a32973eb",
+          "payload": {
+            "identifier": "",
+            "found": false
+          }
+        },
+        {
+          "step_number": 3,
+          "step_name": "Completeness Validation",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "ValidationGate",
+          "payload_hash": "f13a086f34b438d7b086135bd7b29b8f3541f47f3f2e1f3aa8f739b3d57fc017",
+          "previous_hash": "2847c6dbec79cd021888d9911d1b3886f834ca5d94f12d00153b8a54a32973eb",
+          "chain_hash": "91fada843383b0076bb0baa95890f9ceb8ad512586b6a0b774aaf9b6a3ae4279",
+          "payload": {
+            "valid": false,
+            "reason": "Faltan campos requeridos: client_identifier",
+            "missing_fields": [
+              "client_identifier"
+            ],
+            "clarification_request": "Por favor proporcione: client_identifier"
+          }
+        },
+        {
+          "step_number": 14,
+          "step_name": "Case Paused - Awaiting Clarification",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "MaestroOrchestrator",
+          "payload_hash": "ffeb69670d6dcc65c01da9b178660c037df345f4e34801ab4563edf85e0c59d5",
+          "previous_hash": "91fada843383b0076bb0baa95890f9ceb8ad512586b6a0b774aaf9b6a3ae4279",
+          "chain_hash": "759548c5e15d121bcc564fbf671450c79c84788a6b38f984a451010390ba9d98",
+          "payload": {
+            "reason": "Faltan campos requeridos: client_identifier",
+            "missing_fields": [
+              "client_identifier"
+            ]
+          }
+        }
+      ]
+    },
+    "duration_seconds": 0.001
+  },
+  "duration_s": 0.001,
+  "pass": true
+}

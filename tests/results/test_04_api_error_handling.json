@@ -1,0 +1,264 @@
+{
+  "input": {
+    "client_identifier": "admin@importandina.ec",
+    "service_type": "cpanel_hosting",
+    "description": "Reinicio forzado de servicio en nodo remoto con latencia alta",
+    "urgency": "high"
+  },
+  "output": {
+    "success": false,
+    "incident_id": "INC-EF8A7EAE",
+    "stage": "Execution",
+    "status": "API_EXECUTION_ERROR",
+    "error": "Connection refused to cPanel remote socket (502)",
+    "evidence_bundle": {
+      "incident_id": "INC-EF8A7EAE",
+      "total_steps": 11,
+      "integrity_verified": true,
+      "final_chain_hash": "9bb8f7c1b7d925699029c05f3c147fe4534c1684b161b3db0388d4279172e878",
+      "steps": [
+        {
+          "step_number": 1,
+          "step_name": "Ticket Intake Received",
+          "timestamp": "2026-11-11T03:09:45Z",
+          "actor": "Client/Channel",
+          "payload_hash": "0efdc13d40ef6d21840fe4f00cfce88117b55c7b2c8bf77be99ee39f9de297ce",
+          "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "chain_hash": "c61ba7f641dc809b917667912f87887430b2c2bbfabb2a303f82d38f2b9f82ae",
+          "payload": {
+            "client_identifier": "admin@importandina.ec",
+            "service_type": "cpanel_hosting",
+            "description": "Reinicio forzado de servicio en nodo remoto con latencia alta",
+            "urgency": "high"
+          }
+        },
+        {
+          "step_number": 2,
+          "step_name": "Customer Identification",
+          "timestamp": "2026-11-11T03:09:45Z",
+          "actor": "PCDoctorCRM",
+          "payload_hash": "52a2f3552717d778fd4233a75d66ab2e8445abe8e0b8cbcfb7870d97580acad8",
+          "previous_hash": "c61ba7f641dc809b917667912f87887430b2c2bbfabb2a303f82d38f2b9f82ae",
+          "chain_hash": "32f0c07143e82c31bcbdc76364fd79f28e99f5cb09cf1f585f6efd3775874c08",
+          "payload": {
+            "identifier": "admin@importandina.ec",
+            "found": true
+          }
+        },
+        {
+          "step_number": 3,
+          "step_name": "Completeness Validation",
+          "timestamp": "2026-11-11T03:09:45Z",
+          "actor": "ValidationGate",
+          "payload_hash": "0f7ef65043e1fba1de9c71cb5c7442bf6d904c20736506636d9376ff8c55ec2b",
+          "previous_hash": "32f0c07143e82c31bcbdc76364fd79f28e99f5cb09cf1f585f6efd3775874c08",
+          "chain_hash": "7e877ebabf066448225bab340ce073b662b91787f0ab8f007075adb8f124f8b4",
+          "payload": {
+            "valid": true,
+            "client": {
+              "client_id": "cli_103",
+              "name": "Importadora Andina",
+              "email": "admin@importandina.ec",
+              "phone": "+593977112233",
+              "cpanel_user": "impandina",
+              "primary_domain": "importandina.ec",
+              "service_plan": "Pro Hosting",
+              "sla_tier": "P1_HIGH",
+              "status": "active",
+              "balance_usd": 0.0
+            },
+            "validated_payload": {
+              "client_identifier": "admin@importandina.ec",
+              "service_type": "cpanel_hosting",
+              "description": "Reinicio forzado de servicio en nodo remoto con latencia alta",
+              "urgency": "high",
+              "client_id": "cli_103",
+              "client_name": "Importadora Andina",
+              "cpanel_user": "impandina",
+              "primary_domain": "importandina.ec",
+              "sla_tier": "P1_HIGH"
+            }
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "InnerOS Services & Capabilities Query",
+          "timestamp": "2026-11-11T03:09:45Z",
+          "actor": "InnerOSRouter",
+          "payload_hash": "16a3a5b568d0aeeb4da131becb8daae961c652cabd16b29ded09cee68b1128ee",
+          "previous_hash": "7e877ebabf066448225bab340ce073b662b91787f0ab8f007075adb8f124f8b4",
+          "chain_hash": "001939937d8408732a481340da85af6dd6db254b783b91087464802cecd6889a",
+          "payload": {
+            "gateway_status": {
+              "reachable": true,
+              "service": "mcp-router-gateway",
+              "ok": true,
+              "profile": "full"
+            },
+            "nodes": {
+              "amd_1.5": {
+                "role": "Primary GPU / vLLM Qwen",
+                "status": "online",
+                "vram_gb": 32
+              },
+              "intel_1.4": {
+                "role": "Swarm Services & MongoDB",
+                "status": "online"
+              },
+              "vultr_cloud": {
+                "role": "Cloud Auxiliary Fallback",
+                "status": "standby"
+              }
+            },
+            "active_capabilities": [
+              "incident_intake_classifier",
+              "qwen_diagnostic_inference",
+              "cpanel_uapi_remediator",
+              "sha256_audit_ledger",
+              "uipath_action_center_hitl"
+            ]
+          }
+        },
+        {
+          "step_number": 5,
+          "step_name": "Local Qwen Diagnostic Execution",
+          "timestamp": "2026-11-11T03:09:47Z",
+          "actor": "AMD1.5_Qwen",
+          "payload_hash": "ab088aba7a4d033af037664df52744f881131ce6c8dd5607eadc987f65abd278",
+          "previous_hash": "001939937d8408732a481340da85af6dd6db254b783b91087464802cecd6889a",
+          "chain_hash": "d91eb78f27a6e8fb51f8551674038307248b625cd80931c87952f63c59981fe6",
+          "payload": {
+            "success": true,
+            "source": "amd_1.5_qwen_local",
+            "model": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ",
+            "latency_ms": 2287,
+            "attempts": 1,
+            "diagnostic": {
+              "probable_cause": "Reinicio forzado de servicio en nodo remoto causado por latencia alta en la conexi\u00f3n de red o sobrecarga del servidor afectando la estabilidad del servicio",
+              "technical_category": "mail_service",
+              "classification": "manual_intervention",
+              "suggested_action": "Verificar estado del servicio, monitorear latencias de red, revisar logs del servidor para identificar cuellos de botella y realizar reinicio controlado despu\u00e9s de asegurar la estabilidad del sistema",
+              "estimated_resolution_minutes": 45,
+              "requires_quote": false,
+              "estimated_cost_usd": 0.0
+            },
+            "fallback_used": false
+          }
+        },
+        {
+          "step_number": 6,
+          "step_name": "Incident Classification",
+          "timestamp": "2026-11-11T03:09:47Z",
+          "actor": "MaestroClassifier",
+          "payload_hash": "1a3e26f8351b7c37da1bb43093150ca83aa0f3d9ad3fa281b74f5041662267cb",
+          "previous_hash": "d91eb78f27a6e8fb51f8551674038307248b625cd80931c87952f63c59981fe6",
+          "chain_hash": "cb3746ab3715963638d0dc16252d6a058d1faec70d790942e275836b1c04eb60",
+          "payload": {
+            "classification": "manual_intervention",
+            "category": "mail_service",
+            "requires_quote": false,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "step_number": 7,
+          "step_name": "Solution Proposal and Quotation Generated",
+          "timestamp": "2026-11-11T03:09:47Z",
+          "actor": "ProposalEngine",
+          "payload_hash": "298bc58bef5dd08a9eb2ac8d42e2bbffe93adbd4ca74ab79d64d22e5cb5cff5b",
+          "previous_hash": "cb3746ab3715963638d0dc16252d6a058d1faec70d790942e275836b1c04eb60",
+          "chain_hash": "950374ffcf51f557089e27a113eec7d3ea4b23c57015dd077ec22d243f634a29",
+          "payload": {
+            "suggested_action": "Verificar estado del servicio, monitorear latencias de red, revisar logs del servidor para identificar cuellos de botella y realizar reinicio controlado despu\u00e9s de asegurar la estabilidad del sistema",
+            "cost_usd": 0.0,
+            "estimated_resolution_minutes": 45,
+            "client_cpanel_user": "impandina"
+          }
+        },
+        {
+          "step_number": 8,
+          "step_name": "Action Center HITL Task Created",
+          "timestamp": "2026-11-11T03:09:47Z",
+          "actor": "UiPathActionCenter",
+          "payload_hash": "bf876746fe563f44364186556c447e722fcc944c928607869617cf782910c90f",
+          "previous_hash": "950374ffcf51f557089e27a113eec7d3ea4b23c57015dd077ec22d243f634a29",
+          "chain_hash": "351c2b612eb1a61d3e9dfaaf572d9244970082a63a0e4106c54906006e52bbc5",
+          "payload": {
+            "task_id": "task_act_1794366587_8A7EAE",
+            "status": "pending_human_review",
+            "incident_id": "INC-EF8A7EAE",
+            "title": "Aprobaci\u00f3n de remediaci\u00f3n t\u00e9cnica: INC-EF8A7EAE - Importadora Andina",
+            "assigned_role": "Technical Operations Lead",
+            "data": {
+              "client": "Importadora Andina",
+              "diagnostic": {
+                "probable_cause": "Reinicio forzado de servicio en nodo remoto causado por latencia alta en la conexi\u00f3n de red o sobrecarga del servidor afectando la estabilidad del servicio",
+                "technical_category": "mail_service",
+                "classification": "manual_intervention",
+                "suggested_action": "Verificar estado del servicio, monitorear latencias de red, revisar logs del servidor para identificar cuellos de botella y realizar reinicio controlado despu\u00e9s de asegurar la estabilidad del sistema",
+                "estimated_resolution_minutes": 45,
+                "requires_quote": false,
+                "estimated_cost_usd": 0.0
+              },
+              "cost_usd": 0.0,
+              "created_at": "2026-11-11T03:09:47Z"
+            }
+          }
+        },
+        {
+          "step_number": 9,
+          "step_name": "Human Decision Registration",
+          "timestamp": "2026-11-11T03:09:47Z",
+          "actor": "UiPathActionCenter",
+          "payload_hash": "3d3140cc7a28e9a0936368a9211f31bb326a31e265e22c6aecf2d4782a4120fa",
+          "previous_hash": "351c2b612eb1a61d3e9dfaaf572d9244970082a63a0e4106c54906006e52bbc5",
+          "chain_hash": "dcdae4a01cf5ea01d1bc34f4fbdc673957301cb12406921aa04bcb8305eb2339",
+          "payload": {
+            "task_id": "task_act_1794366587_8A7EAE",
+            "decision": "APPROVED",
+            "approver": "rlopez@innerchispa.us",
+            "timestamp": "2026-11-11T03:09:47Z",
+            "justification": "Aprobado",
+            "is_authorized_for_execution": true,
+            "wait_time_seconds": 0.0
+          }
+        },
+        {
+          "step_number": 10,
+          "step_name": "Technical Work Order Created",
+          "timestamp": "2026-11-11T03:09:47Z",
+          "actor": "PCDoctorOperations",
+          "payload_hash": "c42f4ee1e7a5ecb3d00c0f2ae9386b16a58a0dd384cdae28ac8f4c01f2ce6d4c",
+          "previous_hash": "dcdae4a01cf5ea01d1bc34f4fbdc673957301cb12406921aa04bcb8305eb2339",
+          "chain_hash": "5074f3d3ac474e2a41b85374af8a57575bb29e2aff51aa8de6cf519c514c58ef",
+          "payload": {
+            "work_order_id": "WO-8A7EAE",
+            "cpanel_account": "impandina",
+            "target_domain": "importandina.ec",
+            "action_authorized": "Verificar estado del servicio, monitorear latencias de red, revisar logs del servidor para identificar cuellos de botella y realizar reinicio controlado despu\u00e9s de asegurar la estabilidad del sistema",
+            "authorized_by": "rlopez@innerchispa.us",
+            "created_at": "2026-11-11T03:09:47Z"
+          }
+        },
+        {
+          "step_number": 11,
+          "step_name": "Corrective Action API Execution Failed",
+          "timestamp": "2026-11-11T03:09:47Z",
+          "actor": "CPanelUAPI",
+          "payload_hash": "cc8cb1bc7b366cf8a5f063993a728fce3f7c6114caf09b9e8653ffe6101d18e8",
+          "previous_hash": "5074f3d3ac474e2a41b85374af8a57575bb29e2aff51aa8de6cf519c514c58ef",
+          "chain_hash": "9bb8f7c1b7d925699029c05f3c147fe4534c1684b161b3db0388d4279172e878",
+          "payload": {
+            "status": "RETRY_EXHAUSTED_ERROR",
+            "error": "Connection refused to cPanel remote socket (502)",
+            "attempts": 3,
+            "recovery_plan": "Escalado a ticket presencial de guardia"
+          }
+        }
+      ]
+    },
+    "duration_seconds": 2.313
+  },
+  "duration_s": 2.313,
+  "pass": true
+}

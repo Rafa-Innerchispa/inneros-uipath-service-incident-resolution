@@ -1,0 +1,15 @@
+{
+  "valid_verification": {
+    "valid": true,
+    "verified_steps": 15,
+    "final_chain_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "incident_id": "INC-C5FD86E7"
+  },
+  "tampered_verification": {
+    "valid": false,
+    "error_step": 5,
+    "reason": "Payload tampered at step 5"
+  },
+  "duration_s": 0.027,
+  "pass": true
+}

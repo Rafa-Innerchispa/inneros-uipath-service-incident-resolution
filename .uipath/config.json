@@ -1,0 +1,20 @@
+{
+  "version": "1.205.0",
+  "organization": {
+    "id": "c9463d72-9a62-470f-bfcd-a5cff524090f",
+    "name": "innerchispa"
+  },
+  "tenant": {
+    "id": "160ae5bd-745e-4b0f-87a2-83c60888b24c",
+    "name": "DefaultTenant"
+  },
+  "folder": {
+    "id": 7985297,
+    "name": "PCDoctorFieldExceptions"
+  },
+  "project": {
+    "name": "inneros-uipath-service-incident-resolution",
+    "type": "CaseManagement",
+    "schemaVersion": "2.0"
+  }
+}

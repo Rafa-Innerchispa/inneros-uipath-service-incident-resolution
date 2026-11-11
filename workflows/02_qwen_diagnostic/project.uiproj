@@ -1,0 +1,6 @@
+{
+  "ProjectType": "Api",
+  "Name": "02_qwen_diagnostic",
+  "Description": null,
+  "MainFile": "Workflow.json"
+}

@@ -1,0 +1,387 @@
+{
+  "input": {
+    "client_identifier": "rlopez@innerchispa.us",
+    "service_type": "cpanel_hosting",
+    "description": "El servicio de correo presenta lentitud y la cuota de espacio en disco reporta 98% de ocupaci\u00f3n en /tmp",
+    "urgency": "high"
+  },
+  "output": {
+    "success": true,
+    "incident_id": "INC-C5FD86E7",
+    "stage": "Closure",
+    "status": "RESOLVED_SUCCESSFULLY",
+    "work_order_id": "WO-FD86E7",
+    "diagnostic": {
+      "probable_cause": "El servicio de correo est\u00e1 experimentando lentitud debido a un alto consumo de espacio en disco en la partici\u00f3n /tmp, que ha alcanzado el 98% de ocupaci\u00f3n. Esto puede estar causado por archivos temporales acumulados, logs de correo oversized o posibles fugas de memoria en el servidor de correo.",
+      "technical_category": "disk_quota",
+      "classification": "manual_intervention",
+      "suggested_action": "Revisar y limpiar archivos temporales en /tmp, monitorear el uso de disco del directorio /var/mail, verificar si hay logs de correo demasiado grandes o procesos que est\u00e9n generando archivos temporales innecesariamente. Si es necesario, se debe realizar una limpieza manual de archivos temporales y posiblemente reiniciar servicios de correo.",
+      "estimated_resolution_minutes": 120,
+      "requires_quote": true,
+      "estimated_cost_usd": 150.0
+    },
+    "metrics": {
+      "incident_id": "INC-C5FD86E7",
+      "total_resolution_seconds": 3.627,
+      "hitl_wait_seconds": 0.0,
+      "estimated_manual_minutes": 45,
+      "automated_minutes": 0.06,
+      "time_saved_minutes": 44.9,
+      "estimated_labor_savings_usd": 26.19,
+      "model_source": "amd_1.5_qwen_local",
+      "model_name": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ"
+    },
+    "evidence_bundle": {
+      "incident_id": "INC-C5FD86E7",
+      "total_steps": 15,
+      "integrity_verified": true,
+      "final_chain_hash": "a1b23fed224c267d8bc58815fb936f95864574432e19798514388f0f3b570e63",
+      "steps": [
+        {
+          "step_number": 1,
+          "step_name": "Ticket Intake Received",
+          "timestamp": "2026-11-11T03:09:39Z",
+          "actor": "Client/Channel",
+          "payload_hash": "1a318346c4c0d05d40750e744b0e45ecd03fcae1c757184539d5a670bd444dae",
+          "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "chain_hash": "ed9f10811e9cc970d2ed737a5f47da72b9137bc0b6edb5197e56b19e9728286e",
+          "payload": {
+            "client_identifier": "rlopez@innerchispa.us",
+            "service_type": "cpanel_hosting",
+            "description": "El servicio de correo presenta lentitud y la cuota de espacio en disco reporta 98% de ocupaci\u00f3n en /tmp",
+            "urgency": "high"
+          }
+        },
+        {
+          "step_number": 2,
+          "step_name": "Customer Identification",
+          "timestamp": "2026-11-11T03:09:39Z",
+          "actor": "PCDoctorCRM",
+          "payload_hash": "cad3c7005dd4ef86d62932c99f7529a108e66d77214c4481ece4cb7e12247333",
+          "previous_hash": "ed9f10811e9cc970d2ed737a5f47da72b9137bc0b6edb5197e56b19e9728286e",
+          "chain_hash": "641e548138d29e4f3c97b5ad6597beb14135c2b49c513b40641c8982c9f03530",
+          "payload": {
+            "identifier": "rlopez@innerchispa.us",
+            "found": true
+          }
+        },
+        {
+          "step_number": 3,
+          "step_name": "Completeness Validation",
+          "timestamp": "2026-11-11T03:09:39Z",
+          "actor": "ValidationGate",
+          "payload_hash": "f5d6c9b7fa29ec047fb701073c64b27fdb925f16bd85b176b3943eaaeb4478a6",
+          "previous_hash": "641e548138d29e4f3c97b5ad6597beb14135c2b49c513b40641c8982c9f03530",
+          "chain_hash": "454e07c4f982f2e310e3203f2fd28ff8f99949ccc2fdb3cc447997ce75bc236d",
+          "payload": {
+            "valid": true,
+            "client": {
+              "client_id": "cli_101",
+              "name": "Rafael Lopez",
+              "email": "rlopez@innerchispa.us",
+              "phone": "+593999059000",
+              "cpanel_user": "pcdoctor",
+              "primary_domain": "pcdoctor.com.ec",
+              "service_plan": "Enterprise Managed",
+              "sla_tier": "P0_CRITICAL",
+              "status": "active",
+              "balance_usd": 0.0
+            },
+            "validated_payload": {
+              "client_identifier": "rlopez@innerchispa.us",
+              "service_type": "cpanel_hosting",
+              "description": "El servicio de correo presenta lentitud y la cuota de espacio en disco reporta 98% de ocupaci\u00f3n en /tmp",
+              "urgency": "high",
+              "client_id": "cli_101",
+              "client_name": "Rafael Lopez",
+              "cpanel_user": "pcdoctor",
+              "primary_domain": "pcdoctor.com.ec",
+              "sla_tier": "P0_CRITICAL"
+            }
+          }
+        },
+        {
+          "step_number": 4,
+          "step_name": "InnerOS Services & Capabilities Query",
+          "timestamp": "2026-11-11T03:09:39Z",
+          "actor": "InnerOSRouter",
+          "payload_hash": "16a3a5b568d0aeeb4da131becb8daae961c652cabd16b29ded09cee68b1128ee",
+          "previous_hash": "454e07c4f982f2e310e3203f2fd28ff8f99949ccc2fdb3cc447997ce75bc236d",
+          "chain_hash": "2c66ade83c245bf1e89d0173859ee535234268f24678424de53a99132f252fc0",
+          "payload": {
+            "gateway_status": {
+              "reachable": true,
+              "service": "mcp-router-gateway",
+              "ok": true,
+              "profile": "full"
+            },
+            "nodes": {
+              "amd_1.5": {
+                "role": "Primary GPU / vLLM Qwen",
+                "status": "online",
+                "vram_gb": 32
+              },
+              "intel_1.4": {
+                "role": "Swarm Services & MongoDB",
+                "status": "online"
+              },
+              "vultr_cloud": {
+                "role": "Cloud Auxiliary Fallback",
+                "status": "standby"
+              }
+            },
+            "active_capabilities": [
+              "incident_intake_classifier",
+              "qwen_diagnostic_inference",
+              "cpanel_uapi_remediator",
+              "sha256_audit_ledger",
+              "uipath_action_center_hitl"
+            ]
+          }
+        },
+        {
+          "step_number": 5,
+          "step_name": "Local Qwen Diagnostic Execution",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "AMD1.5_Qwen",
+          "payload_hash": "a02f95ad1e3f7dfccd17965e0a5d3536667c02ea101cf64e428459c9c9430ab0",
+          "previous_hash": "2c66ade83c245bf1e89d0173859ee535234268f24678424de53a99132f252fc0",
+          "chain_hash": "361cbc3097b7c39654e74a5de7e3ceab963739f83c5d16a66e5f925f0b1efefb",
+          "payload": {
+            "success": true,
+            "source": "amd_1.5_qwen_local",
+            "model": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ",
+            "latency_ms": 3463,
+            "attempts": 1,
+            "diagnostic": {
+              "probable_cause": "El servicio de correo est\u00e1 experimentando lentitud debido a un alto consumo de espacio en disco en la partici\u00f3n /tmp, que ha alcanzado el 98% de ocupaci\u00f3n. Esto puede estar causado por archivos temporales acumulados, logs de correo oversized o posibles fugas de memoria en el servidor de correo.",
+              "technical_category": "disk_quota",
+              "classification": "manual_intervention",
+              "suggested_action": "Revisar y limpiar archivos temporales en /tmp, monitorear el uso de disco del directorio /var/mail, verificar si hay logs de correo demasiado grandes o procesos que est\u00e9n generando archivos temporales innecesariamente. Si es necesario, se debe realizar una limpieza manual de archivos temporales y posiblemente reiniciar servicios de correo.",
+              "estimated_resolution_minutes": 120,
+              "requires_quote": true,
+              "estimated_cost_usd": 150.0
+            },
+            "fallback_used": false
+          }
+        },
+        {
+          "step_number": 6,
+          "step_name": "Incident Classification",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "MaestroClassifier",
+          "payload_hash": "919b0161e44710bf20877c3696c0d036266dc1afacf679cde6209dcac8804b88",
+          "previous_hash": "361cbc3097b7c39654e74a5de7e3ceab963739f83c5d16a66e5f925f0b1efefb",
+          "chain_hash": "fde28093d68517c25cb2714b45d935b6b95dc124731d189e6d5a35b3a251621f",
+          "payload": {
+            "classification": "manual_intervention",
+            "category": "disk_quota",
+            "requires_quote": true,
+            "estimated_cost_usd": 150.0
+          }
+        },
+        {
+          "step_number": 7,
+          "step_name": "Solution Proposal and Quotation Generated",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "ProposalEngine",
+          "payload_hash": "38c921f152bb7e432dab24bc0e0457692878d122ca74d41d15c6870607b020e0",
+          "previous_hash": "fde28093d68517c25cb2714b45d935b6b95dc124731d189e6d5a35b3a251621f",
+          "chain_hash": "ed59ed52a9922ce3fedff5f15b9b4ee4ca4c462ee0f309ee032c12886122e701",
+          "payload": {
+            "suggested_action": "Revisar y limpiar archivos temporales en /tmp, monitorear el uso de disco del directorio /var/mail, verificar si hay logs de correo demasiado grandes o procesos que est\u00e9n generando archivos temporales innecesariamente. Si es necesario, se debe realizar una limpieza manual de archivos temporales y posiblemente reiniciar servicios de correo.",
+            "cost_usd": 150.0,
+            "estimated_resolution_minutes": 120,
+            "client_cpanel_user": "pcdoctor",
+            "notification": {
+              "status": "delivered",
+              "channel": "whatsapp",
+              "recipient": "+593999059000",
+              "message_id": "wa_msg_241935",
+              "summary": "Propuesta t\u00e9cnica: Revisar y limpiar archivos temporales en /tmp, monitorear el uso de disco del directorio /var/mail, verificar si hay logs de correo demasiado grandes o procesos que est\u00e9n generando archivos temporales innecesariamente. Si es necesario, se debe realizar una limpieza manual de archivos temporales y posiblemente reiniciar servicios de correo., Costo: $150.0 USD"
+            }
+          }
+        },
+        {
+          "step_number": 8,
+          "step_name": "Action Center HITL Task Created",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "UiPathActionCenter",
+          "payload_hash": "c03b9dcf3a7260dde1f1c03f4f375de1907d618339074b03ee85b0973140e477",
+          "previous_hash": "ed59ed52a9922ce3fedff5f15b9b4ee4ca4c462ee0f309ee032c12886122e701",
+          "chain_hash": "4c59f92be7aafb5d380132d9fd93d6e95eb75f1232a0986449cc03e12ab69530",
+          "payload": {
+            "task_id": "task_act_1794366583_FD86E7",
+            "status": "pending_human_review",
+            "incident_id": "INC-C5FD86E7",
+            "title": "Aprobaci\u00f3n de remediaci\u00f3n t\u00e9cnica: INC-C5FD86E7 - Rafael Lopez",
+            "assigned_role": "Technical Operations Lead",
+            "data": {
+              "client": "Rafael Lopez",
+              "diagnostic": {
+                "probable_cause": "El servicio de correo est\u00e1 experimentando lentitud debido a un alto consumo de espacio en disco en la partici\u00f3n /tmp, que ha alcanzado el 98% de ocupaci\u00f3n. Esto puede estar causado por archivos temporales acumulados, logs de correo oversized o posibles fugas de memoria en el servidor de correo.",
+                "technical_category": "disk_quota",
+                "classification": "manual_intervention",
+                "suggested_action": "Revisar y limpiar archivos temporales en /tmp, monitorear el uso de disco del directorio /var/mail, verificar si hay logs de correo demasiado grandes o procesos que est\u00e9n generando archivos temporales innecesariamente. Si es necesario, se debe realizar una limpieza manual de archivos temporales y posiblemente reiniciar servicios de correo.",
+                "estimated_resolution_minutes": 120,
+                "requires_quote": true,
+                "estimated_cost_usd": 150.0
+              },
+              "cost_usd": 150.0,
+              "created_at": "2026-11-11T03:09:43Z"
+            }
+          }
+        },
+        {
+          "step_number": 9,
+          "step_name": "Human Decision Registration",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "UiPathActionCenter",
+          "payload_hash": "1d58b3918ab44108427bc2b73d3b5e79fe2b363aa9192000a66fa1e0caa7b4e4",
+          "previous_hash": "4c59f92be7aafb5d380132d9fd93d6e95eb75f1232a0986449cc03e12ab69530",
+          "chain_hash": "8247b5e3f59e68ba65894e7413565a34812355e0af4ee229768675857dadb0b0",
+          "payload": {
+            "task_id": "task_act_1794366583_FD86E7",
+            "decision": "APPROVED",
+            "approver": "rlopez@innerchispa.us",
+            "timestamp": "2026-11-11T03:09:43Z",
+            "justification": "Aprobaci\u00f3n t\u00e9cnica de ampliaci\u00f3n de cuota y purga",
+            "is_authorized_for_execution": true,
+            "wait_time_seconds": 0.0
+          }
+        },
+        {
+          "step_number": 10,
+          "step_name": "Technical Work Order Created",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "PCDoctorOperations",
+          "payload_hash": "655b7a5158091ca1ab463c85eaf4c61d15b6cbcf05332fcbef851e6a7f7e95ec",
+          "previous_hash": "8247b5e3f59e68ba65894e7413565a34812355e0af4ee229768675857dadb0b0",
+          "chain_hash": "f0522b65b8989420dee54af70978ef7d56cf40ceba6a8e406b0612f73f8f7679",
+          "payload": {
+            "work_order_id": "WO-FD86E7",
+            "cpanel_account": "pcdoctor",
+            "target_domain": "pcdoctor.com.ec",
+            "action_authorized": "Revisar y limpiar archivos temporales en /tmp, monitorear el uso de disco del directorio /var/mail, verificar si hay logs de correo demasiado grandes o procesos que est\u00e9n generando archivos temporales innecesariamente. Si es necesario, se debe realizar una limpieza manual de archivos temporales y posiblemente reiniciar servicios de correo.",
+            "authorized_by": "rlopez@innerchispa.us",
+            "created_at": "2026-11-11T03:09:43Z"
+          }
+        },
+        {
+          "step_number": 11,
+          "step_name": "Corrective Action API Executed",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "CPanelUAPI",
+          "payload_hash": "bed15f3917c3b0a3717e490c1f90e7856d9e52d4d9a1aca20403aa1457f9efb2",
+          "previous_hash": "f0522b65b8989420dee54af70978ef7d56cf40ceba6a8e406b0612f73f8f7679",
+          "chain_hash": "63be29f35ac8549fbf02fca15c53336f0c228403bc1aee1dbab29cfe44d2b23d",
+          "payload": {
+            "apiversion": 3,
+            "module": "System",
+            "func": "apply_fix",
+            "result": {
+              "status": 1,
+              "data": {
+                "user": "pcdoctor",
+                "action": "Revisar y limpiar archivos temporales en /tmp, monitorear el uso de disco del directorio /var/mail, verificar si hay logs de correo demasiado grandes o procesos que est\u00e9n generando archivos temporales innecesariamente. Si es necesario, se debe realizar una limpieza manual de archivos temporales y posiblemente reiniciar servicios de correo.",
+                "status": "executed",
+                "message": "Action Revisar y limpiar archivos temporales en /tmp, monitorear el uso de disco del directorio /var/mail, verificar si hay logs de correo demasiado grandes o procesos que est\u00e9n generando archivos temporales innecesariamente. Si es necesario, se debe realizar una limpieza manual de archivos temporales y posiblemente reiniciar servicios de correo. executed successfully"
+              },
+              "errors": null,
+              "messages": [
+                "Successfully executed Revisar y limpiar archivos temporales en /tmp, monitorear el uso de disco del directorio /var/mail, verificar si hay logs de correo demasiado grandes o procesos que est\u00e9n generando archivos temporales innecesariamente. Si es necesario, se debe realizar una limpieza manual de archivos temporales y posiblemente reiniciar servicios de correo. on target pcdoctor"
+              ],
+              "metadata": {
+                "execution_time_ms": 0,
+                "target_host": "pcdoctor.com.ec"
+              }
+            }
+          }
+        },
+        {
+          "step_number": 12,
+          "step_name": "Post-Remediation Verification Probe",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "CPanelUAPI_HealthProbe",
+          "payload_hash": "04e8cb554e5d4db374638626c9bf446bd696505ae86a958b261acaba0ffb3b2f",
+          "previous_hash": "63be29f35ac8549fbf02fca15c53336f0c228403bc1aee1dbab29cfe44d2b23d",
+          "chain_hash": "a9b9d84a416cc59a7c81d423309602a4f0d7abbc954ef8bbd1e1020193fad738",
+          "payload": {
+            "apiversion": 3,
+            "module": "DomainInfo",
+            "func": "verify_health",
+            "result": {
+              "status": 1,
+              "data": {
+                "domain": "pcdoctor.com.ec",
+                "service_type": "disk_quota",
+                "http_status_code": 200,
+                "response_time_ms": 112,
+                "dns_resolves": true,
+                "ssl_valid": true,
+                "health_state": "HEALTHY_OPTIMAL"
+              },
+              "errors": null
+            }
+          }
+        },
+        {
+          "step_number": 13,
+          "step_name": "Cryptographic SHA-256 Evidence Chain Generated",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "AuditSecurityLedger",
+          "payload_hash": "d021cd9f7a7c286c08b4b4b05385ac1342c342df89efb291cf1196bd3c4f3c52",
+          "previous_hash": "a9b9d84a416cc59a7c81d423309602a4f0d7abbc954ef8bbd1e1020193fad738",
+          "chain_hash": "8a86f88f0277b7f42934237d52ef976df10a788790d470191ec87ff18b671c1f",
+          "payload": {
+            "final_chain_hash": "a9b9d84a416cc59a7c81d423309602a4f0d7abbc954ef8bbd1e1020193fad738",
+            "total_steps": 12,
+            "verified": true
+          }
+        },
+        {
+          "step_number": 14,
+          "step_name": "Case Closed - Notification Dispatched",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "MaestroOrchestrator",
+          "payload_hash": "4ace4870551140f4f55b633b9ebba72739f82b0a4bc91eb32b58c0f118b79b26",
+          "previous_hash": "8a86f88f0277b7f42934237d52ef976df10a788790d470191ec87ff18b671c1f",
+          "chain_hash": "040b9e809255ff527a01a772de42a94e6c5ea0e0b384752d75d3d2907e42fc92",
+          "payload": {
+            "notification": {
+              "status": "delivered",
+              "channel": "whatsapp",
+              "recipient": "+593999059000",
+              "message_id": "wa_msg_close_241935",
+              "summary": "Incidencia #INC-C5FD86E7 RESUELTA. Estado: RESOLVED_SUCCESSFULLY"
+            },
+            "final_state": "RESOLVED_SUCCESSFULLY"
+          }
+        },
+        {
+          "step_number": 15,
+          "step_name": "Metrics and Historical Analytics Recorded",
+          "timestamp": "2026-11-11T03:09:43Z",
+          "actor": "MetricsLogger",
+          "payload_hash": "eb0b0101c16b43f502a0d57b03a149d42de83fb8ff17504daae39be226ed02ec",
+          "previous_hash": "040b9e809255ff527a01a772de42a94e6c5ea0e0b384752d75d3d2907e42fc92",
+          "chain_hash": "a1b23fed224c267d8bc58815fb936f95864574432e19798514388f0f3b570e63",
+          "payload": {
+            "incident_id": "INC-C5FD86E7",
+            "total_resolution_seconds": 3.627,
+            "hitl_wait_seconds": 0.0,
+            "estimated_manual_minutes": 45,
+            "automated_minutes": 0.06,
+            "time_saved_minutes": 44.9,
+            "estimated_labor_savings_usd": 26.19,
+            "model_source": "amd_1.5_qwen_local",
+            "model_name": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ"
+          }
+        }
+      ]
+    },
+    "duration_seconds": 3.627
+  },
+  "duration_s": 3.63,
+  "pass": true
+}

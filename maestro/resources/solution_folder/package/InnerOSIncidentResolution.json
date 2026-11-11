@@ -1,0 +1,22 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "InnerOSIncidentResolution",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "0c588621-2b32-4783-ae76-904fb9cf95f5",
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "InnerOSIncidentResolution"
+    },
+    "locks": [],
+    "key": "75b1f1c8-6fab-4f9f-a1af-67ce947aa0f6",
+    "files": []
+  }
+}

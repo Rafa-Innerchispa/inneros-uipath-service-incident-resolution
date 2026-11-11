@@ -1,0 +1,12 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.10.0",
+  "SolutionId": "4002e889-c28d-4489-b0a2-7efc03d32ae9",
+  "Projects": [
+    {
+      "Type": "CaseManagement",
+      "ProjectRelativePath": "InnerOSIncidentResolution/project.uiproj",
+      "Id": "0c588621-2b32-4783-ae76-904fb9cf95f5"
+    }
+  ]
+}

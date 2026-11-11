@@ -1,0 +1,287 @@
+{
+  "id": "case-pcdoc00001",
+  "version": "32.0.3",
+  "name": "InnerOS Service Incident Resolution",
+  "description": "Automated incident resolution for PC Doctor infrastructure integrated with InnerOS and local AMD Qwen AI.",
+  "metadata": {
+    "caseIdentifier": "PCDOC",
+    "caseIdentifierType": "constant",
+    "caseAppEnabled": false,
+    "publishVersion": 2,
+    "caseUnifiedSchemaEnabled": true,
+    "intsvcActivityConfig": "v2",
+    "slaRules": [
+      {
+        "id": "sla_Intake01",
+        "displayName": "Intake SLA Default",
+        "expression": "=js:true",
+        "count": 5,
+        "unit": "min",
+        "escalationRule": []
+      }
+    ],
+    "caseExitRules": []
+  },
+  "bindings": [],
+  "variables": {
+    "inputs": [
+      {
+        "id": "vClient001",
+        "name": "client_identifier",
+        "type": "string",
+        "description": "Client ID, email or domain"
+      },
+      {
+        "id": "vDescrip02",
+        "name": "description",
+        "type": "string",
+        "description": "Technical incident description"
+      },
+      {
+        "id": "vUrgency03",
+        "name": "urgency",
+        "type": "string",
+        "description": "Urgency level: low, medium, high, critical"
+      }
+    ],
+    "outputs": [
+      {
+        "id": "vStatus004",
+        "name": "final_status",
+        "type": "string",
+        "description": "Resolution status"
+      },
+      {
+        "id": "vEvidenc05",
+        "name": "evidence_chain_hash",
+        "type": "string",
+        "description": "Cryptographic SHA-256 evidence hash"
+      }
+    ],
+    "inputOutputs": []
+  },
+  "nodes": [
+    {
+      "id": "Stage_Intake",
+      "type": "stage",
+      "data": {
+        "label": "Intake",
+        "description": "Ticket ingestion, client identification, and validation.",
+        "stageType": "primary",
+        "tasks": [
+          {
+            "id": "tIntakeRecv",
+            "type": "api-workflow",
+            "displayName": "ReceiveTicket",
+            "description": "Ingests ticket payload from webhook or email channel.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          },
+          {
+            "id": "tIdentifyCust",
+            "type": "api-workflow",
+            "displayName": "IdentifyCustomer",
+            "description": "Matches customer against PC Doctor CRM database.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          },
+          {
+            "id": "tValidateInfo",
+            "type": "business-rule",
+            "displayName": "ValidateCompleteness",
+            "description": "Validates that all required fields are present; pauses if missing.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_Diagnosis",
+      "type": "stage",
+      "data": {
+        "label": "Diagnosis",
+        "description": "Local GPU Qwen inference and incident classification.",
+        "stageType": "primary",
+        "tasks": [
+          {
+            "id": "tInnerOSQuery",
+            "type": "api-workflow",
+            "displayName": "QueryInnerOSFabric",
+            "description": "Queries InnerOS router for AMD 1.5 GPU health and available capabilities.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          },
+          {
+            "id": "tQwenDiagnose",
+            "type": "agent",
+            "displayName": "ExecuteQwenDiagnostic",
+            "description": "Invokes Qwen3-Coder-30B on AMD Radeon AI PRO R9700 with 3 retries and fallback.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          },
+          {
+            "id": "tClassifyInc",
+            "type": "business-rule",
+            "displayName": "ClassifyIncident",
+            "description": "Classifies incident into safe automated fix, approval needed, or manual.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          },
+          {
+            "id": "tGenProposal",
+            "type": "api-workflow",
+            "displayName": "GenerateProposal",
+            "description": "Generates quotation and proposal summary.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_Approval",
+      "type": "stage",
+      "data": {
+        "label": "Approval",
+        "description": "Human-in-the-loop gate via UiPath Action Center.",
+        "stageType": "primary",
+        "tasks": [
+          {
+            "id": "tActCenterTask",
+            "type": "action",
+            "displayName": "CreateActionCenterTask",
+            "description": "Creates Action Center task for human operator review.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          },
+          {
+            "id": "tRegDecision",
+            "type": "api-workflow",
+            "displayName": "RegisterHumanDecision",
+            "description": "Registers human decision, operator timestamp, and reason in audit ledger.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_Execution",
+      "type": "stage",
+      "data": {
+        "label": "Execution",
+        "description": "Authorized remediation via cPanel UAPI and health verification.",
+        "stageType": "primary",
+        "tasks": [
+          {
+            "id": "tCreateWorkOrd",
+            "type": "api-workflow",
+            "displayName": "CreateWorkOrder",
+            "description": "Issues official work order in PC Doctor CRM.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          },
+          {
+            "id": "tExecCPanel",
+            "type": "api-workflow",
+            "displayName": "ExecuteCPanelRemediation",
+            "description": "Executes authorized corrective action on cPanel UAPI.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          },
+          {
+            "id": "tVerifyHealth",
+            "type": "api-workflow",
+            "displayName": "VerifyServiceHealth",
+            "description": "Probes HTTP/DNS/Mail to verify service recovery.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "Stage_Closure",
+      "type": "stage",
+      "data": {
+        "label": "Closure",
+        "description": "Cryptographic evidence, notification, and metrics logging.",
+        "stageType": "primary",
+        "tasks": [
+          {
+            "id": "tGenEvidence",
+            "type": "api-workflow",
+            "displayName": "GenerateSHA256Evidence",
+            "description": "Computes tamper-evident SHA-256 chain across all 15 lifecycle steps.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          },
+          {
+            "id": "tNotifyClient",
+            "type": "api-workflow",
+            "displayName": "NotifyCustomer",
+            "description": "Delivers closure summary to client via WhatsApp / Email.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          },
+          {
+            "id": "tLogMetrics",
+            "type": "api-workflow",
+            "displayName": "LogMetricsAndHistory",
+            "description": "Records total resolution time, labor savings, and historical benchmark.",
+            "data": {
+              "inputs": {},
+              "outputs": {}
+            },
+            "entryConditions": []
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [],
+  "layout": {}
+}

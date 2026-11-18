@@ -2,17 +2,17 @@
   "input": {
     "client_identifier": "rlopez@innerchispa.us",
     "service_type": "cpanel_hosting",
-    "description": "Problema con espacio en disco y saturaci\u00f3n de cuota",
+    "description": "Problema con espacio en disco y saturación de cuota",
     "urgency": "medium"
   },
   "output": {
     "success": true,
-    "incident_id": "INC-36B043B0",
+    "incident_id": "INC-52E08F76",
     "stage": "Closure",
     "status": "RESOLVED_SUCCESSFULLY",
-    "work_order_id": "WO-B043B0",
+    "work_order_id": "WO-E08F76",
     "diagnostic": {
-      "probable_cause": "Diagn\u00f3stico de contingencia por InnerOS Expert Engine: problema con espacio en disco y saturaci\u00f3n de cuota",
+      "probable_cause": "Diagnóstico de contingencia por InnerOS Expert Engine: problema con espacio en disco y saturación de cuota",
       "technical_category": "disk_quota",
       "classification": "requires_approval",
       "suggested_action": "cpanel_increase_quota_or_clean_tmp",
@@ -21,45 +21,51 @@
       "estimated_cost_usd": 15.0
     },
     "metrics": {
-      "incident_id": "INC-36B043B0",
-      "total_resolution_seconds": 1.034,
+      "incident_id": "INC-52E08F76",
+      "total_resolution_seconds": 0.003,
       "hitl_wait_seconds": 0.0,
       "estimated_manual_minutes": 45,
-      "automated_minutes": 0.02,
+      "benchmark_note": "Estimated manual L2 hosting incident baseline (45 min at $35/hr)",
+      "automated_minutes": 0.0,
       "time_saved_minutes": 45.0,
       "estimated_labor_savings_usd": 26.25,
       "model_source": "inneros_expert_fallback",
-      "model_name": "rule-engine-v2"
+      "model_name": "rule-engine-v2",
+      "qwen_latency_ms": 0,
+      "qwen_completion_id": null,
+      "qwen_usage": null,
+      "fallback_used": true,
+      "cpanel_execution_mode": "SIMULATED_SANDBOX"
     },
     "evidence_bundle": {
-      "incident_id": "INC-36B043B0",
+      "incident_id": "INC-52E08F76",
       "total_steps": 15,
       "integrity_verified": true,
-      "final_chain_hash": "f4bc2033796d1a6b2b9be039c4bc01deb6eb34b5bc84ed9011bbce84716aa59b",
+      "final_chain_hash": "7da30e399aac3d7f8c0c11b7973834e9a926c7b093a65d5c44e0ddd9431dd46f",
       "steps": [
         {
           "step_number": 1,
           "step_name": "Ticket Intake Received",
-          "timestamp": "2026-11-11T13:54:09Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "Client/Channel",
           "payload_hash": "51cfa28aa52cbc631114e6ec152780a74d8a9f3afa90ea6e1266c1ba52193361",
           "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-          "chain_hash": "c4e38c8c1220cac1c242e6dfbafe793ae43a226cad503ea69a82a9d74a25c820",
+          "chain_hash": "50fb722153e4127c73141e5487025a5a43b62d0c5fb71a4d1979decac0405ebc",
           "payload": {
             "client_identifier": "rlopez@innerchispa.us",
             "service_type": "cpanel_hosting",
-            "description": "Problema con espacio en disco y saturaci\u00f3n de cuota",
+            "description": "Problema con espacio en disco y saturación de cuota",
             "urgency": "medium"
           }
         },
         {
           "step_number": 2,
           "step_name": "Customer Identification",
-          "timestamp": "2026-11-11T13:54:09Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "PCDoctorCRM",
           "payload_hash": "cad3c7005dd4ef86d62932c99f7529a108e66d77214c4481ece4cb7e12247333",
-          "previous_hash": "c4e38c8c1220cac1c242e6dfbafe793ae43a226cad503ea69a82a9d74a25c820",
-          "chain_hash": "9668f0ca1fffed7bb16ff542bdb98fc81b4cb956627b8987b1132fe0d907f200",
+          "previous_hash": "50fb722153e4127c73141e5487025a5a43b62d0c5fb71a4d1979decac0405ebc",
+          "chain_hash": "e7e4a01f34b2799919898312e8a09fcfa474978bcb7fbd413d43204a9253287d",
           "payload": {
             "identifier": "rlopez@innerchispa.us",
             "found": true
@@ -68,11 +74,11 @@
         {
           "step_number": 3,
           "step_name": "Completeness Validation",
-          "timestamp": "2026-11-11T13:54:09Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "ValidationGate",
           "payload_hash": "9269cceba771a0e5cb66b74f6ed5e6493f5636b9746122e0740a7decaf9e6276",
-          "previous_hash": "9668f0ca1fffed7bb16ff542bdb98fc81b4cb956627b8987b1132fe0d907f200",
-          "chain_hash": "e9d3e51d5f8a6ab5cf490cd31168f140f4be0ec75190e09fb2e23ab684e2b90e",
+          "previous_hash": "e7e4a01f34b2799919898312e8a09fcfa474978bcb7fbd413d43204a9253287d",
+          "chain_hash": "2a8361befe68811c59852773d2d71b13e9e734fec5522e110f4c6c3cf2879b51",
           "payload": {
             "valid": true,
             "client": {
@@ -90,7 +96,7 @@
             "validated_payload": {
               "client_identifier": "rlopez@innerchispa.us",
               "service_type": "cpanel_hosting",
-              "description": "Problema con espacio en disco y saturaci\u00f3n de cuota",
+              "description": "Problema con espacio en disco y saturación de cuota",
               "urgency": "medium",
               "client_id": "cli_101",
               "client_name": "Rafael Lopez",
@@ -103,11 +109,11 @@
         {
           "step_number": 4,
           "step_name": "InnerOS Services & Capabilities Query",
-          "timestamp": "2026-11-11T13:54:09Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "InnerOSRouter",
           "payload_hash": "16a3a5b568d0aeeb4da131becb8daae961c652cabd16b29ded09cee68b1128ee",
-          "previous_hash": "e9d3e51d5f8a6ab5cf490cd31168f140f4be0ec75190e09fb2e23ab684e2b90e",
-          "chain_hash": "06385af27ab1a2c57010d6f42ab286c74b77b9b487801a54d56c40128ffd4146",
+          "previous_hash": "2a8361befe68811c59852773d2d71b13e9e734fec5522e110f4c6c3cf2879b51",
+          "chain_hash": "8f1ec6101b920e3be6803d43008029153bf3ff0efbf29b7fafeb02e591be1567",
           "payload": {
             "gateway_status": {
               "reachable": true,
@@ -142,20 +148,20 @@
         {
           "step_number": 5,
           "step_name": "Local Qwen Diagnostic Execution",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "AMD1.5_Qwen",
-          "payload_hash": "1a3a3d45dc9314c4986676cbdbcd6c79f0d420d57d1917df2a48b7d5cd233529",
-          "previous_hash": "06385af27ab1a2c57010d6f42ab286c74b77b9b487801a54d56c40128ffd4146",
-          "chain_hash": "eac4f2c72a1aab6f2b270745b75b414bbc6434fa8d08d387d33cdf03e5d163c9",
+          "payload_hash": "65bea7759b9ba4a17ab3a255074a857d380e6b85d3566fc4aa69d68e6fc321e3",
+          "previous_hash": "8f1ec6101b920e3be6803d43008029153bf3ff0efbf29b7fafeb02e591be1567",
+          "chain_hash": "5b575bc7151813e17966fb64745677b64d381f24b52347e50a6de096dcba7724",
           "payload": {
             "success": true,
             "source": "inneros_expert_fallback",
             "model": "rule-engine-v2",
-            "latency_ms": 1023,
+            "latency_ms": 0,
             "attempts": 2,
             "last_error": "Service timeout or connection refused",
             "diagnostic": {
-              "probable_cause": "Diagn\u00f3stico de contingencia por InnerOS Expert Engine: problema con espacio en disco y saturaci\u00f3n de cuota",
+              "probable_cause": "Diagnóstico de contingencia por InnerOS Expert Engine: problema con espacio en disco y saturación de cuota",
               "technical_category": "disk_quota",
               "classification": "requires_approval",
               "suggested_action": "cpanel_increase_quota_or_clean_tmp",
@@ -169,11 +175,11 @@
         {
           "step_number": 6,
           "step_name": "Incident Classification",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "MaestroClassifier",
           "payload_hash": "fa82d3b91476e4bd3c74f0e60af67f749ae22af56b78155bdcc291d7fc59d64a",
-          "previous_hash": "eac4f2c72a1aab6f2b270745b75b414bbc6434fa8d08d387d33cdf03e5d163c9",
-          "chain_hash": "d6131157e1e8270cc81de5b10a4d7a257ef207ff8dee8101a4b0c988069dfe8f",
+          "previous_hash": "5b575bc7151813e17966fb64745677b64d381f24b52347e50a6de096dcba7724",
+          "chain_hash": "9f8b0b42f74dca258cbdca9a027bc57fb341a0e8b4149b676fc0fa99ea2ddff9",
           "payload": {
             "classification": "requires_approval",
             "category": "disk_quota",
@@ -184,11 +190,11 @@
         {
           "step_number": 7,
           "step_name": "Solution Proposal and Quotation Generated",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "ProposalEngine",
-          "payload_hash": "4c7533b8e59c7b2fff6a89b7ddc4c6f23d1f7109b0525029bb6a0c0dc3a70f30",
-          "previous_hash": "d6131157e1e8270cc81de5b10a4d7a257ef207ff8dee8101a4b0c988069dfe8f",
-          "chain_hash": "cb04868f6324683ac6f58f526ec90e9baca6d4f0af14e3ca051912177205586e",
+          "payload_hash": "ea9c68fc1e8a73257bdaac6447d1458c44014d5e8d4b3c999d61e5792dbfe501",
+          "previous_hash": "9f8b0b42f74dca258cbdca9a027bc57fb341a0e8b4149b676fc0fa99ea2ddff9",
+          "chain_hash": "f410435432a037af67177d2e0cb256119de8e3167179741ca95d3cb2a808ae91",
           "payload": {
             "suggested_action": "cpanel_increase_quota_or_clean_tmp",
             "cost_usd": 15.0,
@@ -198,29 +204,29 @@
               "status": "delivered",
               "channel": "whatsapp",
               "recipient": "+593999059000",
-              "message_id": "wa_msg_88890",
-              "summary": "Propuesta t\u00e9cnica: cpanel_increase_quota_or_clean_tmp, Costo: $15.0 USD"
+              "message_id": "wa_msg_697881",
+              "summary": "Propuesta técnica: cpanel_increase_quota_or_clean_tmp, Costo: $15.0 USD"
             }
           }
         },
         {
           "step_number": 8,
           "step_name": "Action Center HITL Task Created",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "UiPathActionCenter",
-          "payload_hash": "1e0c65d1e0b5480d1a2f10e54c2a1d9a6d0c4f5d63a9e65a3924901f5811d51f",
-          "previous_hash": "cb04868f6324683ac6f58f526ec90e9baca6d4f0af14e3ca051912177205586e",
-          "chain_hash": "33b10c6ae45c44649980bbc142ff5d453159f92d214d51ff3de8b4a2774b0015",
+          "payload_hash": "032e53ac0c75e4a1cc2d17d8dee42a4c125ba052b760c89518406da1d5fd4e7f",
+          "previous_hash": "f410435432a037af67177d2e0cb256119de8e3167179741ca95d3cb2a808ae91",
+          "chain_hash": "c23e24982188e073b5e843aeba8fa7920eb1e6b5c2cddc766a5cd25dbb529e9c",
           "payload": {
-            "task_id": "task_act_1794405250_B043B0",
+            "task_id": "task_act_1794981536_E08F76",
             "status": "pending_human_review",
-            "incident_id": "INC-36B043B0",
-            "title": "Aprobaci\u00f3n de remediaci\u00f3n t\u00e9cnica: INC-36B043B0 - Rafael Lopez",
+            "incident_id": "INC-52E08F76",
+            "title": "Aprobación de remediación técnica: INC-52E08F76 - Rafael Lopez",
             "assigned_role": "Technical Operations Lead",
             "data": {
               "client": "Rafael Lopez",
               "diagnostic": {
-                "probable_cause": "Diagn\u00f3stico de contingencia por InnerOS Expert Engine: problema con espacio en disco y saturaci\u00f3n de cuota",
+                "probable_cause": "Diagnóstico de contingencia por InnerOS Expert Engine: problema con espacio en disco y saturación de cuota",
                 "technical_category": "disk_quota",
                 "classification": "requires_approval",
                 "suggested_action": "cpanel_increase_quota_or_clean_tmp",
@@ -229,23 +235,23 @@
                 "estimated_cost_usd": 15.0
               },
               "cost_usd": 15.0,
-              "created_at": "2026-11-11T13:54:10Z"
+              "created_at": "2026-11-18T05:58:56Z"
             }
           }
         },
         {
           "step_number": 9,
           "step_name": "Human Decision Registration",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "UiPathActionCenter",
-          "payload_hash": "30914191a6819fcfe6bb9b1d969c543011e897615f0a8e87101629369eade8e2",
-          "previous_hash": "33b10c6ae45c44649980bbc142ff5d453159f92d214d51ff3de8b4a2774b0015",
-          "chain_hash": "11fafb2a374d1a9da328a9398ac9198b18fa2e8f8cbc685afcf16bfcd6811408",
+          "payload_hash": "7bbd2b56028196f859d51fc2ef65459cdd74ded3eac84fe427b9c92f0e7a17c1",
+          "previous_hash": "c23e24982188e073b5e843aeba8fa7920eb1e6b5c2cddc766a5cd25dbb529e9c",
+          "chain_hash": "6fe7591957ffef62e295ffa0d931351f76d282552d71edfdfb77e7b946f5b727",
           "payload": {
-            "task_id": "task_act_1794405250_B043B0",
+            "task_id": "task_act_1794981536_E08F76",
             "decision": "APPROVED",
             "approver": "rlopez@innerchispa.us",
-            "timestamp": "2026-11-11T13:54:10Z",
+            "timestamp": "2026-11-18T05:58:56Z",
             "justification": "Aprobado tras fallback",
             "is_authorized_for_execution": true,
             "wait_time_seconds": 0.0
@@ -254,32 +260,34 @@
         {
           "step_number": 10,
           "step_name": "Technical Work Order Created",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "PCDoctorOperations",
-          "payload_hash": "c0258f8cb414da44c10d56cd62add931492ae30d57fcab32539db7ab4c988885",
-          "previous_hash": "11fafb2a374d1a9da328a9398ac9198b18fa2e8f8cbc685afcf16bfcd6811408",
-          "chain_hash": "664f185f80b859dbc5a8c79951af77d2b74c84572f3cfc16ecc6740e2ca6e236",
+          "payload_hash": "86626e977ba526fad11e56841143ef8a95dbb06becff96253b938dcb6ca58797",
+          "previous_hash": "6fe7591957ffef62e295ffa0d931351f76d282552d71edfdfb77e7b946f5b727",
+          "chain_hash": "4b6a7c03471e538e4df9b2d181c7181cfa5f36bbfbb404663f0be009d1e5581f",
           "payload": {
-            "work_order_id": "WO-B043B0",
+            "work_order_id": "WO-E08F76",
             "cpanel_account": "pcdoctor",
             "target_domain": "pcdoctor.com.ec",
             "action_authorized": "cpanel_increase_quota_or_clean_tmp",
             "authorized_by": "rlopez@innerchispa.us",
-            "created_at": "2026-11-11T13:54:10Z"
+            "created_at": "2026-11-18T05:58:56Z"
           }
         },
         {
           "step_number": 11,
           "step_name": "Corrective Action API Executed",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "CPanelUAPI",
-          "payload_hash": "0f85533a490ef3d47449119208ce9bf0ebbe9bc292dd3838adad09154cce597b",
-          "previous_hash": "664f185f80b859dbc5a8c79951af77d2b74c84572f3cfc16ecc6740e2ca6e236",
-          "chain_hash": "2beaf95170c8fa2efb1eef729e2ad8af270d24ae9e54ad2f58099e0b35645d57",
+          "payload_hash": "809a8637f24d815e3dd4d4d8505b586fd9dc5a7ff9b93fc994b8fb285dd7ecbb",
+          "previous_hash": "4b6a7c03471e538e4df9b2d181c7181cfa5f36bbfbb404663f0be009d1e5581f",
+          "chain_hash": "a81c04e5ba13b8068bf6670d7c48c9d4c1d88dc68e21f8e504a5baaf3b69af5d",
           "payload": {
             "apiversion": 3,
             "module": "Quota",
             "func": "set_quota",
+            "execution_mode": "SIMULATED_SANDBOX",
+            "production_impact": false,
             "result": {
               "status": 1,
               "data": {
@@ -296,11 +304,12 @@
               },
               "errors": null,
               "messages": [
-                "Successfully executed cpanel_increase_quota_or_clean_tmp on target pcdoctor"
+                "[SIMULATED_SANDBOX] Successfully executed cpanel_increase_quota_or_clean_tmp on target pcdoctor"
               ],
               "metadata": {
                 "execution_time_ms": 0,
-                "target_host": "pcdoctor.com.ec"
+                "target_host": "pcdoctor.com.ec",
+                "sandbox_isolated": true
               }
             }
           }
@@ -308,15 +317,16 @@
         {
           "step_number": 12,
           "step_name": "Post-Remediation Verification Probe",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "CPanelUAPI_HealthProbe",
-          "payload_hash": "04e8cb554e5d4db374638626c9bf446bd696505ae86a958b261acaba0ffb3b2f",
-          "previous_hash": "2beaf95170c8fa2efb1eef729e2ad8af270d24ae9e54ad2f58099e0b35645d57",
-          "chain_hash": "c7e6cc31b908c63f5a10f79fc844c1c2d5a1718d3e24bf7e169286780974215f",
+          "payload_hash": "077fc3b0790f33d625b0e9cb1426fa80f339c8ff37fdc800e4dcf4fbb6d02a9b",
+          "previous_hash": "a81c04e5ba13b8068bf6670d7c48c9d4c1d88dc68e21f8e504a5baaf3b69af5d",
+          "chain_hash": "db3f9c543f22272c974051b228099816a3dfb755066e1fe7264178ad0695219b",
           "payload": {
             "apiversion": 3,
             "module": "DomainInfo",
             "func": "verify_health",
+            "execution_mode": "SIMULATED_SANDBOX",
             "result": {
               "status": 1,
               "data": {
@@ -326,7 +336,8 @@
                 "response_time_ms": 112,
                 "dns_resolves": true,
                 "ssl_valid": true,
-                "health_state": "HEALTHY_OPTIMAL"
+                "health_state": "HEALTHY_OPTIMAL",
+                "sandbox_isolated": true
               },
               "errors": null
             }
@@ -335,13 +346,13 @@
         {
           "step_number": 13,
           "step_name": "Cryptographic SHA-256 Evidence Chain Generated",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "AuditSecurityLedger",
-          "payload_hash": "6699203164810cc5cdd5a9511dbc3c607fa4ece67f7e8b13e31b4a5a1ab189a6",
-          "previous_hash": "c7e6cc31b908c63f5a10f79fc844c1c2d5a1718d3e24bf7e169286780974215f",
-          "chain_hash": "03ee8b4c46b677b5d46b708ec75cc9c3591b6b5ae893ef32c7f8527ebbf32614",
+          "payload_hash": "f7f00cfa50014792f347fec10ced678cc21ef4b76368d6c412528af61e2a79cf",
+          "previous_hash": "db3f9c543f22272c974051b228099816a3dfb755066e1fe7264178ad0695219b",
+          "chain_hash": "8f01d41b8f040259235bc618493d24339ed4f31eab92f8b118d10b6401ef44d6",
           "payload": {
-            "final_chain_hash": "c7e6cc31b908c63f5a10f79fc844c1c2d5a1718d3e24bf7e169286780974215f",
+            "final_chain_hash": "db3f9c543f22272c974051b228099816a3dfb755066e1fe7264178ad0695219b",
             "total_steps": 12,
             "verified": true
           }
@@ -349,18 +360,18 @@
         {
           "step_number": 14,
           "step_name": "Case Closed - Notification Dispatched",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "MaestroOrchestrator",
-          "payload_hash": "faa259eec5dfbcc6e4de39be6e9316fb0a64cdb9615ea5bb60f6c9954d84ab4f",
-          "previous_hash": "03ee8b4c46b677b5d46b708ec75cc9c3591b6b5ae893ef32c7f8527ebbf32614",
-          "chain_hash": "c743edb3aa73ccc7ab3789ebcca4bf9a65542328c7885532bd3b5dfad9636738",
+          "payload_hash": "1fa5253e7f0f54a25edc4660f61f91c2225a747a167b9022f52fe97c6a749a19",
+          "previous_hash": "8f01d41b8f040259235bc618493d24339ed4f31eab92f8b118d10b6401ef44d6",
+          "chain_hash": "159a3154b78b66cff2e8cbf5bc0270456155df8b7edbe10b6366867d9158fea1",
           "payload": {
             "notification": {
               "status": "delivered",
               "channel": "whatsapp",
               "recipient": "+593999059000",
-              "message_id": "wa_msg_close_88890",
-              "summary": "Incidencia #INC-36B043B0 RESUELTA. Estado: RESOLVED_SUCCESSFULLY"
+              "message_id": "wa_msg_close_697881",
+              "summary": "Incidencia #INC-52E08F76 RESUELTA. Estado: RESOLVED_SUCCESSFULLY"
             },
             "final_state": "RESOLVED_SUCCESSFULLY"
           }
@@ -368,27 +379,34 @@
         {
           "step_number": 15,
           "step_name": "Metrics and Historical Analytics Recorded",
-          "timestamp": "2026-11-11T13:54:10Z",
+          "timestamp": "2026-11-18T05:58:56Z",
           "actor": "MetricsLogger",
-          "payload_hash": "48ccdde2026bb90a341f6907c562eb83268c18d799bae50339b4cb9a0a380532",
-          "previous_hash": "c743edb3aa73ccc7ab3789ebcca4bf9a65542328c7885532bd3b5dfad9636738",
-          "chain_hash": "f4bc2033796d1a6b2b9be039c4bc01deb6eb34b5bc84ed9011bbce84716aa59b",
+          "payload_hash": "c7982d1928d70f7b60eafad13a951ab1c87ba67539ec608defbc86ffa025887f",
+          "previous_hash": "159a3154b78b66cff2e8cbf5bc0270456155df8b7edbe10b6366867d9158fea1",
+          "chain_hash": "7da30e399aac3d7f8c0c11b7973834e9a926c7b093a65d5c44e0ddd9431dd46f",
           "payload": {
-            "incident_id": "INC-36B043B0",
-            "total_resolution_seconds": 1.034,
+            "incident_id": "INC-52E08F76",
+            "total_resolution_seconds": 0.003,
             "hitl_wait_seconds": 0.0,
             "estimated_manual_minutes": 45,
-            "automated_minutes": 0.02,
+            "benchmark_note": "Estimated manual L2 hosting incident baseline (45 min at $35/hr)",
+            "automated_minutes": 0.0,
             "time_saved_minutes": 45.0,
             "estimated_labor_savings_usd": 26.25,
             "model_source": "inneros_expert_fallback",
-            "model_name": "rule-engine-v2"
+            "model_name": "rule-engine-v2",
+            "qwen_latency_ms": 0,
+            "qwen_completion_id": null,
+            "qwen_usage": null,
+            "fallback_used": true,
+            "cpanel_execution_mode": "SIMULATED_SANDBOX"
           }
         }
       ]
     },
-    "duration_seconds": 1.034
+    "duration_seconds": 0.003
   },
-  "duration_s": 1.035,
-  "pass": true
+  "duration_s": 0.004,
+  "pass": true,
+  "verification_classification": "LOCAL_BACKEND_PASS"
 }

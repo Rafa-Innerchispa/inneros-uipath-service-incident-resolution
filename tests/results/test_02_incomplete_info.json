@@ -6,7 +6,7 @@
   },
   "output": {
     "success": false,
-    "incident_id": "INC-076E4A46",
+    "incident_id": "INC-76F9DE53",
     "stage": "Intake",
     "status": "PAUSED_AWAITING_CLARIFICATION",
     "clarification_request": "Por favor proporcione: client_identifier",
@@ -14,19 +14,19 @@
       "client_identifier"
     ],
     "evidence_bundle": {
-      "incident_id": "INC-076E4A46",
+      "incident_id": "INC-76F9DE53",
       "total_steps": 4,
       "integrity_verified": true,
-      "final_chain_hash": "d5318f4c5e69cd1649872c450978f042ab467b0257ca874d638ca5849f682f13",
+      "final_chain_hash": "203e61f0292981ee429a2e9495585e27d80224f7b664e880887ae194fbcb6c5a",
       "steps": [
         {
           "step_number": 1,
           "step_name": "Ticket Intake Received",
-          "timestamp": "2026-11-11T13:53:45Z",
+          "timestamp": "2026-11-18T05:58:53Z",
           "actor": "Client/Channel",
           "payload_hash": "f79188e4231431d5c666e13033789fa60f51e0cffe7ad4f179df818ed028dbd2",
           "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-          "chain_hash": "6c3d4b3d9f221f70bc6a93b7c92d4eeb6ac9b8b300775db41ce91ee19ff91abf",
+          "chain_hash": "dff068f32d8c5d69a0cf260a5f15afe450e6eca3420967efbda082d19c15b4cf",
           "payload": {
             "client_identifier": "",
             "description": "Fallo desconocido en la web",
@@ -36,11 +36,11 @@
         {
           "step_number": 2,
           "step_name": "Customer Identification",
-          "timestamp": "2026-11-11T13:53:45Z",
+          "timestamp": "2026-11-18T05:58:53Z",
           "actor": "PCDoctorCRM",
           "payload_hash": "b1c2421cf2dd27014a6c8836c6b111cbc25b4e0d8fa4d392cc144a4ce226f6bb",
-          "previous_hash": "6c3d4b3d9f221f70bc6a93b7c92d4eeb6ac9b8b300775db41ce91ee19ff91abf",
-          "chain_hash": "e61fd82ce18142244f054ea97a208bfb3060d8442510ae3f0344b5313db87f7d",
+          "previous_hash": "dff068f32d8c5d69a0cf260a5f15afe450e6eca3420967efbda082d19c15b4cf",
+          "chain_hash": "0c04fff5800fcd67d24042761677d776088efe358f0861fb7083e54a8c26c6c9",
           "payload": {
             "identifier": "",
             "found": false
@@ -49,11 +49,11 @@
         {
           "step_number": 3,
           "step_name": "Completeness Validation",
-          "timestamp": "2026-11-11T13:53:45Z",
+          "timestamp": "2026-11-18T05:58:53Z",
           "actor": "ValidationGate",
           "payload_hash": "f13a086f34b438d7b086135bd7b29b8f3541f47f3f2e1f3aa8f739b3d57fc017",
-          "previous_hash": "e61fd82ce18142244f054ea97a208bfb3060d8442510ae3f0344b5313db87f7d",
-          "chain_hash": "4ac4322e71cf1e04f586b3c583e1c7b36a660dc439b606ef1e305e8e0b919d11",
+          "previous_hash": "0c04fff5800fcd67d24042761677d776088efe358f0861fb7083e54a8c26c6c9",
+          "chain_hash": "788bf5c18912212bd0ba85b5d2c55bcb3a68abb2acbe4783a70f3510a7e593fb",
           "payload": {
             "valid": false,
             "reason": "Faltan campos requeridos: client_identifier",
@@ -66,11 +66,11 @@
         {
           "step_number": 14,
           "step_name": "Case Paused - Awaiting Clarification",
-          "timestamp": "2026-11-11T13:53:45Z",
+          "timestamp": "2026-11-18T05:58:53Z",
           "actor": "MaestroOrchestrator",
           "payload_hash": "ffeb69670d6dcc65c01da9b178660c037df345f4e34801ab4563edf85e0c59d5",
-          "previous_hash": "4ac4322e71cf1e04f586b3c583e1c7b36a660dc439b606ef1e305e8e0b919d11",
-          "chain_hash": "d5318f4c5e69cd1649872c450978f042ab467b0257ca874d638ca5849f682f13",
+          "previous_hash": "788bf5c18912212bd0ba85b5d2c55bcb3a68abb2acbe4783a70f3510a7e593fb",
+          "chain_hash": "203e61f0292981ee429a2e9495585e27d80224f7b664e880887ae194fbcb6c5a",
           "payload": {
             "reason": "Faltan campos requeridos: client_identifier",
             "missing_fields": [
@@ -83,5 +83,6 @@
     "duration_seconds": 0.001
   },
   "duration_s": 0.001,
-  "pass": true
+  "pass": true,
+  "verification_classification": "LOCAL_BACKEND_PASS"
 }

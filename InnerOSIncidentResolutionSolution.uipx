@@ -1,0 +1,32 @@
+{
+  "DocVersion": "1.0.0",
+  "StudioMinVersion": "2025.10.0",
+  "SolutionId": "4002e889-c28d-4489-b0a2-7efc03d32ae9",
+  "Projects": [
+    {
+      "Type": "Flow",
+      "ProjectRelativePath": "IncidentResolutionFlow/project.uiproj",
+      "Id": "96853a58-d073-4bc7-9b0c-2a5a5641d816"
+    },
+    {
+      "Type": "Api",
+      "ProjectRelativePath": "workflows/01_intake_validation/project.uiproj",
+      "Id": "bd3b279a-0ae6-4f99-8d76-2acbc2832ac5"
+    },
+    {
+      "Type": "Api",
+      "ProjectRelativePath": "workflows/02_qwen_diagnostic/project.uiproj",
+      "Id": "a56084ec-7d5d-47f2-8008-c935a0adf0c8"
+    },
+    {
+      "Type": "Api",
+      "ProjectRelativePath": "workflows/03_cpanel_action/project.uiproj",
+      "Id": "493ff4e7-5bb3-4b62-94ce-e05a5a9d5718"
+    },
+    {
+      "Type": "Api",
+      "ProjectRelativePath": "workflows/04_evidence_sha256/project.uiproj",
+      "Id": "9efc28a8-2ed0-4ac8-bb98-c3ddc490bfcd"
+    }
+  ]
+}

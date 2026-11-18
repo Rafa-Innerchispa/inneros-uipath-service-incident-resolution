@@ -281,11 +281,17 @@ class IncidentOrchestratorAgent:
             "total_resolution_seconds": round(total_duration, 3),
             "hitl_wait_seconds": hitl_wait_seconds,
             "estimated_manual_minutes": manual_benchmark_minutes,
+            "benchmark_note": "Estimated manual L2 hosting incident baseline (45 min at $35/hr)",
             "automated_minutes": round(automated_minutes, 2),
             "time_saved_minutes": time_saved_minutes,
             "estimated_labor_savings_usd": savings_usd,
             "model_source": diagnostic_result.get("source"),
-            "model_name": diagnostic_result.get("model")
+            "model_name": diagnostic_result.get("model"),
+            "qwen_latency_ms": diagnostic_result.get("latency_ms"),
+            "qwen_completion_id": diagnostic_result.get("completion_id"),
+            "qwen_usage": diagnostic_result.get("usage"),
+            "fallback_used": diagnostic_result.get("fallback_used", False),
+            "cpanel_execution_mode": "SIMULATED_SANDBOX"
         }
         ledger.record_step(15, "Metrics and Historical Analytics Recorded", metrics, actor="MetricsLogger")
 

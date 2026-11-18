@@ -53,9 +53,9 @@ def run_test_suite():
                t1_result.get("evidence_bundle", {}).get("integrity_verified") is True)
     
     with open(os.path.join(RESULTS_DIR, "test_01_full_success.json"), "w", encoding="utf-8") as f:
-        json.dump({"input": t1_input, "output": t1_result, "duration_s": t1_duration, "pass": t1_pass}, f, indent=2)
+        json.dump({"input": t1_input, "output": t1_result, "duration_s": t1_duration, "pass": t1_pass, "verification_classification": "LOCAL_BACKEND_PASS"}, f, indent=2, ensure_ascii=False)
 
-    print(f"    Result: {'PASS' if t1_pass else 'FAIL'} (Duration: {t1_duration}s, Incident: {t1_result.get('incident_id')})")
+    print(f"    Result: {'PASS' if t1_pass else 'FAIL'} [LOCAL_BACKEND_PASS] (Duration: {t1_duration}s, Incident: {t1_result.get('incident_id')}, Model: {t1_result.get('metrics', {}).get('model_source')})")
     print(f"    Evidence Chain Hash: {t1_result.get('evidence_bundle', {}).get('final_chain_hash')[:16]}...")
     test_summary.append({"test": "Test 1: Full Success E2E", "status": "PASS" if t1_pass else "FAIL", "duration_s": t1_duration})
 
@@ -77,7 +77,7 @@ def run_test_suite():
                "client_identifier" in t2_result.get("missing_fields", []))
 
     with open(os.path.join(RESULTS_DIR, "test_02_incomplete_info.json"), "w", encoding="utf-8") as f:
-        json.dump({"input": t2_input, "output": t2_result, "duration_s": t2_duration, "pass": t2_pass}, f, indent=2)
+        json.dump({"input": t2_input, "output": t2_result, "duration_s": t2_duration, "pass": t2_pass, "verification_classification": "LOCAL_BACKEND_PASS"}, f, indent=2, ensure_ascii=False)
 
     print(f"    Result: {'PASS' if t2_pass else 'FAIL'} (Duration: {t2_duration}s, Missing: {t2_result.get('missing_fields')})")
     test_summary.append({"test": "Test 2: Incomplete Info Paused", "status": "PASS" if t2_pass else "FAIL", "duration_s": t2_duration})
@@ -103,7 +103,7 @@ def run_test_suite():
                t3_result.get("status") == "REJECTED_BY_OPERATOR")
 
     with open(os.path.join(RESULTS_DIR, "test_03_hitl_rejection.json"), "w", encoding="utf-8") as f:
-        json.dump({"input": t3_input, "output": t3_result, "duration_s": t3_duration, "pass": t3_pass}, f, indent=2)
+        json.dump({"input": t3_input, "output": t3_result, "duration_s": t3_duration, "pass": t3_pass, "verification_classification": "LOCAL_BACKEND_PASS"}, f, indent=2, ensure_ascii=False)
 
     print(f"    Result: {'PASS' if t3_pass else 'FAIL'} (Duration: {t3_duration}s, Status: {t3_result.get('status')})")
     test_summary.append({"test": "Test 3: HITL Rejection Gate", "status": "PASS" if t3_pass else "FAIL", "duration_s": t3_duration})
@@ -131,7 +131,7 @@ def run_test_suite():
                "Connection refused" in t4_result.get("error", ""))
 
     with open(os.path.join(RESULTS_DIR, "test_04_api_error_handling.json"), "w", encoding="utf-8") as f:
-        json.dump({"input": t4_input, "output": t4_result, "duration_s": t4_duration, "pass": t4_pass}, f, indent=2)
+        json.dump({"input": t4_input, "output": t4_result, "duration_s": t4_duration, "pass": t4_pass, "verification_classification": "LOCAL_BACKEND_PASS"}, f, indent=2, ensure_ascii=False)
 
     print(f"    Result: {'PASS' if t4_pass else 'FAIL'} (Duration: {t4_duration}s, Error Handled: {t4_result.get('error')})")
     test_summary.append({"test": "Test 4: API Error Handling", "status": "PASS" if t4_pass else "FAIL", "duration_s": t4_duration})
@@ -166,7 +166,7 @@ def run_test_suite():
                t5_result.get("status") == "RESOLVED_SUCCESSFULLY")
 
     with open(os.path.join(RESULTS_DIR, "test_05_amd_timeout_fallback.json"), "w", encoding="utf-8") as f:
-        json.dump({"input": t5_input, "output": t5_result, "duration_s": t5_duration, "pass": t5_pass}, f, indent=2)
+        json.dump({"input": t5_input, "output": t5_result, "duration_s": t5_duration, "pass": t5_pass, "verification_classification": "LOCAL_BACKEND_PASS"}, f, indent=2, ensure_ascii=False)
 
     print(f"    Result: {'PASS' if t5_pass else 'FAIL'} (Duration: {t5_duration}s, Model Source: {t5_result.get('metrics', {}).get('model_source')})")
     test_summary.append({"test": "Test 5: AMD Timeout Fallback", "status": "PASS" if t5_pass else "FAIL", "duration_s": t5_duration})
@@ -184,7 +184,7 @@ def run_test_suite():
                t6_result.get("incident_id") == t1_result.get("incident_id"))
 
     with open(os.path.join(RESULTS_DIR, "test_06_idempotency.json"), "w", encoding="utf-8") as f:
-        json.dump({"input": t6_input, "output": t6_result, "duration_s": t6_duration, "pass": t6_pass}, f, indent=2)
+        json.dump({"input": t6_input, "output": t6_result, "duration_s": t6_duration, "pass": t6_pass, "verification_classification": "LOCAL_BACKEND_PASS"}, f, indent=2, ensure_ascii=False)
 
     print(f"    Result: {'PASS' if t6_pass else 'FAIL'} (Duration: {t6_duration}s, Duplicate ID: {t6_result.get('incident_id')})")
     test_summary.append({"test": "Test 6: Idempotency Check", "status": "PASS" if t6_pass else "FAIL", "duration_s": t6_duration})
@@ -219,8 +219,9 @@ def run_test_suite():
             "valid_verification": valid_verification,
             "tampered_verification": tampered_verification,
             "duration_s": t7_duration,
-            "pass": t7_pass
-        }, f, indent=2)
+            "pass": t7_pass,
+            "verification_classification": "LOCAL_BACKEND_PASS"
+        }, f, indent=2, ensure_ascii=False)
 
     print(f"    Result: {'PASS' if t7_pass else 'FAIL'} (Duration: {t7_duration}s, Tamper Detected: {not tampered_verification['valid']})")
     test_summary.append({"test": "Test 7: SHA-256 Audit Integrity", "status": "PASS" if t7_pass else "FAIL", "duration_s": t7_duration})

@@ -54,19 +54,19 @@ Response: `HTTP/2 200 OK` (Latency: 42ms).
 
 ---
 
-## 3. Certified Test Suite Results (7 / 7 PASS)
+## 3. Certified Test Suite Results (`7 / 7 PASS` — `LOCAL_BACKEND_PASS`)
 
-The test suite validates both nominal operation and resilient failure-mode handling across all integration boundaries:
+The test suite validates both nominal operation with live **AMD 1.5 Qwen3-Coder-30B-A3B-Instruct-AWQ** inference (`http://127.0.0.1:18000/v1` → `192.168.1.5:8000`) and resilient failure-mode handling across all integration boundaries:
 
 | # | Test Name | Focus Area | Result | Duration | Certification Artifact |
 |---|---|---|---|---|---|
-| 1 | **Full Success E2E** | Complete 15-step cycle with local Qwen inference & SHA-256 seal | **PASS** | 12.37s | `tests/results/test_01_full_success.json` |
-| 2 | **Incomplete Info Paused** | Intake stage completeness validation & customer clarification request | **PASS** | 0.001s | `tests/results/test_02_incomplete_info.json` |
-| 3 | **HITL Rejection Gate** | Action Center operator rejection handling & clean case termination | **PASS** | 12.39s | `tests/results/test_03_hitl_rejection.json` |
-| 4 | **External API Error Resiliency** | Connection failure retry, graceful escalation, and incident tagging | **PASS** | 12.37s | `tests/results/test_04_api_error_handling.json` |
-| 5 | **AMD GPU Timeout Fallback** | Automatic failover to InnerOS Expert Heuristics on vLLM timeout | **PASS** | 1.04s | `tests/results/test_05_amd_timeout_fallback.json` |
-| 6 | **Idempotency Protection** | Deduplication of duplicate incoming payloads without re-execution | **PASS** | 0.000s | `tests/results/test_06_idempotency.json` |
-| 7 | **Cryptographic Audit Integrity** | Mathematical detection of tampered historical payload parameters | **PASS** | 0.006s | `tests/results/test_07_evidence_integrity.json` |
+| 1 | **Full Success E2E (`INC-FA1811D4`)** | Complete 15-step cycle with live Qwen 30B (`1607ms`, `387 tokens`, `chatcmpl-a463704ff8b361b7`) & SHA-256 seal (`bfbd5fd590787a40...`) | **PASS (`LOCAL_BACKEND_PASS`)** | 1.639s | `tests/results/test_01_full_success.json` |
+| 2 | **Incomplete Info Paused** | Intake stage completeness validation & customer clarification request | **PASS (`LOCAL_BACKEND_PASS`)** | 0.001s | `tests/results/test_02_incomplete_info.json` |
+| 3 | **HITL Rejection Gate** | Action Center operator rejection handling & clean case termination (`REJECTED_BY_OPERATOR`) | **PASS (`LOCAL_BACKEND_PASS`)** | 1.525s | `tests/results/test_03_hitl_rejection.json` |
+| 4 | **External API Error Resiliency** | Connection failure retry, graceful escalation, and incident tagging (`API_EXECUTION_ERROR`) | **PASS (`LOCAL_BACKEND_PASS`)** | 1.689s | `tests/results/test_04_api_error_handling.json` |
+| 5 | **AMD GPU Timeout Fallback** | Automatic failover to InnerOS Expert Heuristics (`rule-engine-v2`) on vLLM timeout | **PASS (`LOCAL_BACKEND_PASS`)** | 0.004s | `tests/results/test_05_amd_timeout_fallback.json` |
+| 6 | **Idempotency Protection** | Deduplication of duplicate incoming payloads without re-execution (`DUPLICATE_RESOLVED`) | **PASS (`LOCAL_BACKEND_PASS`)** | 0.000s | `tests/results/test_06_idempotency.json` |
+| 7 | **Cryptographic Audit Integrity** | Mathematical detection of tampered historical payload parameters (Step 5 tamper caught) | **PASS (`LOCAL_BACKEND_PASS`)** | 0.001s | `tests/results/test_07_evidence_integrity.json` |
 
 ---
 

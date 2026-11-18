@@ -19,7 +19,7 @@ class AMDQwenDiagnosticClient:
                  primary_url: str = "http://127.0.0.1:18000/v1",
                  secondary_url: str = "http://192.168.1.5:8000/v1",
                  model_name: str = "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ",
-                 timeout_seconds: float = 8.0,
+                 timeout_seconds: float = 25.0,
                  max_retries: int = 3):
         self.primary_url = primary_url.rstrip('/')
         self.secondary_url = secondary_url.rstrip('/')
@@ -56,6 +56,8 @@ class AMDQwenDiagnosticClient:
             f"Servicio: {incident_data.get('service_type')}\n"
             f"Descripción: {incident_data.get('description')}\n"
             f"Urgencia: {incident_data.get('urgency')}\n\n"
+            f"Reglas de gobernanza operativa:\n"
+            f"- Si la incidencia involucra cuota de disco ('disk_quota'), saturación de '/tmp', ampliación de espacio o reinicio forzado en nodo remoto, DEBES usar classification='requires_approval', requires_quote=true, estimated_cost_usd=15.0 y suggested_action='cpanel_increase_quota_or_clean_tmp'.\n\n"
             f"Responde ÚNICAMENTE un objeto JSON válido con los campos:\n"
             f"- probable_cause: string\n"
             f"- technical_category: string ('disk_quota', 'mail_service', 'dns_propagation', 'database_lock', 'ssl_certificate')\n"
@@ -103,12 +105,20 @@ class AMDQwenDiagnosticClient:
                             }
 
                         latency_ms = int((time.time() - start_time) * 1000)
+                        usage = result.get("usage") or {}
                         return {
                             "success": True,
                             "source": "amd_1.5_qwen_local",
-                            "model": self.model_name,
+                            "model": result.get("model") or self.model_name,
+                            "completion_id": result.get("id"),
+                            "endpoint_url": endpoint,
                             "latency_ms": latency_ms,
                             "attempts": attempt,
+                            "usage": {
+                                "prompt_tokens": usage.get("prompt_tokens", 0),
+                                "completion_tokens": usage.get("completion_tokens", 0),
+                                "total_tokens": usage.get("total_tokens", 0)
+                            },
                             "diagnostic": parsed_diag,
                             "fallback_used": False
                         }

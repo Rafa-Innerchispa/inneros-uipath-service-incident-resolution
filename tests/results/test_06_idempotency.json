@@ -2,17 +2,18 @@
   "input": {
     "client_identifier": "rlopez@innerchispa.us",
     "service_type": "cpanel_hosting",
-    "description": "El servicio de correo presenta lentitud y la cuota de espacio en disco reporta 98% de ocupaci\u00f3n en /tmp",
+    "description": "El servicio de correo presenta lentitud y la cuota de espacio en disco reporta 98% de ocupación en /tmp",
     "urgency": "high"
   },
   "output": {
     "success": true,
-    "incident_id": "INC-03D0F345",
+    "incident_id": "INC-FA1811D4",
     "is_duplicate": true,
     "stage": "Closure",
     "status": "DUPLICATE_RESOLVED",
-    "message": "Idempotent event detected: Incident already processed under ID INC-03D0F345"
+    "message": "Idempotent event detected: Incident already processed under ID INC-FA1811D4"
   },
   "duration_s": 0.0,
-  "pass": true
+  "pass": true,
+  "verification_classification": "LOCAL_BACKEND_PASS"
 }

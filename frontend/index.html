@@ -56,36 +56,36 @@
     <!-- KPI & Metrics Summary Card -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
       <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 shadow-sm">
-        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Mean Resolution Time</p>
+        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Measured Resolution Time</p>
         <div class="flex items-baseline space-x-2 mt-2">
-          <span class="text-3xl font-bold text-white mono" id="kpi-duration">3.63 s</span>
-          <span class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-arrow-down"></i> 99.8% vs manual</span>
+          <span class="text-3xl font-bold text-white mono" id="kpi-duration">1.64 s</span>
+          <span class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-bolt"></i> Real Qwen 30B</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1">Manual baseline: 45 min</p>
+        <p class="text-xs text-slate-500 mt-1">Estimated manual baseline: ~45 min</p>
       </div>
       <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 shadow-sm">
-        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Labor Cost Saved</p>
+        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Estimated Labor Savings</p>
         <div class="flex items-baseline space-x-2 mt-2">
           <span class="text-3xl font-bold text-emerald-400 mono" id="kpi-savings">$26.25</span>
-          <span class="text-xs text-slate-400">per incident</span>
+          <span class="text-xs text-slate-400">est. / incident</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1">At $35/hr engineer baseline</p>
+        <p class="text-xs text-slate-500 mt-1">Benchmark: $35/hr L2 baseline ($0 LLM API)</p>
       </div>
       <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 shadow-sm">
-        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Audit Security</p>
+        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Audit & Flow Integrity</p>
         <div class="flex items-baseline space-x-2 mt-2">
-          <span class="text-3xl font-bold text-cyan-400 mono">SHA-256</span>
-          <span class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-shield-check"></i> Certified</span>
+          <span class="text-3xl font-bold text-cyan-400 mono">14 Nodes</span>
+          <span class="text-xs text-emerald-400 font-medium"><i class="fa-solid fa-shield-check"></i> SHA-256</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1">Tamper-evident 15-step chain</p>
+        <p class="text-xs text-slate-500 mt-1">13 edges validated + 15-step hash chain</p>
       </div>
       <div class="bg-slate-800/60 border border-slate-700 rounded-xl p-4 shadow-sm">
-        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Test Suite Certified</p>
+        <p class="text-xs text-slate-400 font-medium uppercase tracking-wider">Verification Status</p>
         <div class="flex items-baseline space-x-2 mt-2">
           <span class="text-3xl font-bold text-purple-400 mono">7 / 7 PASS</span>
-          <span class="text-xs text-emerald-400 font-medium">100% Rate</span>
+          <span class="text-xs text-emerald-400 font-medium">Real Qwen</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1">Cloud + Local Backend verified</p>
+        <p class="text-xs text-slate-500 mt-1">Local Backend + 4 Cloud Serverless Jobs</p>
       </div>
     </div>
 
@@ -147,7 +147,7 @@
               <span class="text-xs font-semibold text-slate-300">4. Execution</span>
               <span id="stage-badge-4" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full font-mono">STANDBY</span>
             </div>
-            <p class="text-[11px] text-slate-500 mt-1">cPanel UAPI & Health Probe</p>
+            <p class="text-[11px] text-slate-500 mt-1">cPanel UAPI (Simulated Sandbox)</p>
           </div>
           <!-- Stage 5 -->
           <div id="stage-card-5" class="border border-slate-700 bg-slate-900/60 rounded-xl p-3 transition-all duration-300">
@@ -243,7 +243,7 @@
       { num: 8, stage: 3, name: "Action Center Task Created", actor: "UiPathActionCenter" },
       { num: 9, stage: 3, name: "Human Decision Registered", actor: "UiPathActionCenter" },
       { num: 10, stage: 4, name: "Technical Work Order Issued", actor: "PCDoctorOperations" },
-      { num: 11, stage: 4, name: "cPanel UAPI Remediation", actor: "CPanelUAPI" },
+      { num: 11, stage: 4, name: "cPanel UAPI Remediation [SIMULATED_SANDBOX]", actor: "CPanelUAPI" },
       { num: 12, stage: 4, name: "Post-Action Verification Probe", actor: "HealthProbe" },
       { num: 13, stage: 5, name: "Cryptographic Evidence Sealing", actor: "AuditLedger" },
       { num: 14, stage: 5, name: "Customer Resolution Notification", actor: "WhatsAppNotify" },
@@ -308,10 +308,10 @@
 
         if (i === 5) {
           // AI Diagnostic update
-          document.getElementById("ai-latency").innerText = scenario === "test5" ? "1022 ms (Fallback)" : "1820 ms (AMD GPU)";
+          document.getElementById("ai-latency").innerText = scenario === "test5" ? "4 ms (Fallback)" : "1607 ms (AMD 1.5 GPU)";
           document.getElementById("ai-output").innerHTML = scenario === "test5" ?
-            `<span class="text-amber-400">Engine:</span> InnerOS Expert Fallback<br><span class="text-emerald-400">Category:</span> disk_quota<br><span class="text-blue-400">Action:</span> cPanel Quota Adjust & /tmp Clean` :
-            `<span class="text-emerald-400">Model:</span> Qwen3-Coder-30B-A3B-Instruct<br><span class="text-amber-400">VRAM:</span> 32 GB ROCm 6.2<br><span class="text-blue-400">Cause:</span> Log file buffer saturation<br><span class="text-purple-400">Category:</span> disk_quota / mail_service`;
+            `<span class="text-amber-400">Engine:</span> InnerOS Expert Fallback (rule-engine-v2)<br><span class="text-emerald-400">Category:</span> disk_quota<br><span class="text-blue-400">Action:</span> cpanel_increase_quota_or_clean_tmp` :
+            `<span class="text-emerald-400">Model:</span> QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ<br><span class="text-amber-400">Completion:</span> chatcmpl-a463704ff8b361b7 (387 tokens)<br><span class="text-blue-400">Cause:</span> Alto uso de espacio en disco en /tmp (98%)<br><span class="text-purple-400">Action:</span> cpanel_increase_quota_or_clean_tmp ($15 USD)`;
         }
 
         if (i === 8 && scenario !== "test2") {
@@ -358,8 +358,8 @@
       }
 
       setStageDone(5);
-      document.getElementById("flow-status").innerText = "RESOLVED_SUCCESSFULLY";
-      document.getElementById("final-hash").innerText = "c590f46a4dabfcb9560f4e912bf2209... (Live Certified)";
+      document.getElementById("flow-status").innerText = "RESOLVED_SUCCESSFULLY [LOCAL_BACKEND_PASS]";
+      document.getElementById("final-hash").innerText = "bfbd5fd590787a40d1ba1f57160492670ee7e00c77d14c2b5913715a9757bc1d";
       document.getElementById("btn-run").disabled = false;
     }
 

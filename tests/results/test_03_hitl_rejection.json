@@ -2,44 +2,44 @@
   "input": {
     "client_identifier": "soporte@acme.com.ec",
     "service_type": "cpanel_hosting",
-    "description": "Solicitud de ampliaci\u00f3n masiva de disco sin orden de compra aprobada",
+    "description": "Solicitud de ampliación masiva de disco sin orden de compra aprobada",
     "urgency": "low"
   },
   "output": {
     "success": false,
-    "incident_id": "INC-D8C9514B",
+    "incident_id": "INC-5306CC23",
     "stage": "Approval",
     "status": "REJECTED_BY_OPERATOR",
-    "reason": "Presupuesto mensual agotado. Requiere autorizaci\u00f3n del CFO.",
+    "reason": "Presupuesto mensual agotado. Requiere autorización del CFO.",
     "evidence_bundle": {
-      "incident_id": "INC-D8C9514B",
+      "incident_id": "INC-5306CC23",
       "total_steps": 11,
       "integrity_verified": true,
-      "final_chain_hash": "e547291991a4af03e6de6be64e8c6470d5e680d9782611d057f46d577b110dbd",
+      "final_chain_hash": "dddf93e56b380ff8c7d9cfa30958372230c04736a53396d7041d9348c9acf4ef",
       "steps": [
         {
           "step_number": 1,
           "step_name": "Ticket Intake Received",
-          "timestamp": "2026-11-11T13:53:45Z",
+          "timestamp": "2026-11-18T05:58:53Z",
           "actor": "Client/Channel",
           "payload_hash": "1e30ec2530aff755aa5b8b3e11272e6f96f46a014788a0fa008d252c365df768",
           "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-          "chain_hash": "fbf9db78546ba707281ff52d454b3ce12eb49524e8cf7403f011f6831de90701",
+          "chain_hash": "305367a30e6c80355656aa4decaeb80aa0e2df196f7c7d2eabbd595f303e97f7",
           "payload": {
             "client_identifier": "soporte@acme.com.ec",
             "service_type": "cpanel_hosting",
-            "description": "Solicitud de ampliaci\u00f3n masiva de disco sin orden de compra aprobada",
+            "description": "Solicitud de ampliación masiva de disco sin orden de compra aprobada",
             "urgency": "low"
           }
         },
         {
           "step_number": 2,
           "step_name": "Customer Identification",
-          "timestamp": "2026-11-11T13:53:45Z",
+          "timestamp": "2026-11-18T05:58:53Z",
           "actor": "PCDoctorCRM",
           "payload_hash": "6a3bfc0068824285bfe182ea78343e406383c4d25d431366f30eb63cd15dd68d",
-          "previous_hash": "fbf9db78546ba707281ff52d454b3ce12eb49524e8cf7403f011f6831de90701",
-          "chain_hash": "698c79797f57bcb6205ce537a88af8af6d43a4f17133a6548bf41c2db29a52c8",
+          "previous_hash": "305367a30e6c80355656aa4decaeb80aa0e2df196f7c7d2eabbd595f303e97f7",
+          "chain_hash": "f8b8f40ea5cb84ae089147882d35f8af0055ce04d92faa56e1a39f2094df20c3",
           "payload": {
             "identifier": "soporte@acme.com.ec",
             "found": true
@@ -48,11 +48,11 @@
         {
           "step_number": 3,
           "step_name": "Completeness Validation",
-          "timestamp": "2026-11-11T13:53:45Z",
+          "timestamp": "2026-11-18T05:58:53Z",
           "actor": "ValidationGate",
           "payload_hash": "8400fddc7e47507b9e488bee0a133fd1e050dece260f6af8ecfd113c48a18cb7",
-          "previous_hash": "698c79797f57bcb6205ce537a88af8af6d43a4f17133a6548bf41c2db29a52c8",
-          "chain_hash": "cf583557c3f84de98ca6fe63660104092d5233a5352a050a26df0b50376f59c7",
+          "previous_hash": "f8b8f40ea5cb84ae089147882d35f8af0055ce04d92faa56e1a39f2094df20c3",
+          "chain_hash": "1d5d333e41d7c6c7f1c0454dd36dc0cff175d2ca1d207299cd99b178de03a351",
           "payload": {
             "valid": true,
             "client": {
@@ -70,7 +70,7 @@
             "validated_payload": {
               "client_identifier": "soporte@acme.com.ec",
               "service_type": "cpanel_hosting",
-              "description": "Solicitud de ampliaci\u00f3n masiva de disco sin orden de compra aprobada",
+              "description": "Solicitud de ampliación masiva de disco sin orden de compra aprobada",
               "urgency": "low",
               "client_id": "cli_102",
               "client_name": "Acme Corp Ecuador",
@@ -83,11 +83,11 @@
         {
           "step_number": 4,
           "step_name": "InnerOS Services & Capabilities Query",
-          "timestamp": "2026-11-11T13:53:45Z",
+          "timestamp": "2026-11-18T05:58:53Z",
           "actor": "InnerOSRouter",
           "payload_hash": "16a3a5b568d0aeeb4da131becb8daae961c652cabd16b29ded09cee68b1128ee",
-          "previous_hash": "cf583557c3f84de98ca6fe63660104092d5233a5352a050a26df0b50376f59c7",
-          "chain_hash": "486208a62741bd42d6d6f6ec52d276c4c0dcb6c56220b9203eb393ef03927bde",
+          "previous_hash": "1d5d333e41d7c6c7f1c0454dd36dc0cff175d2ca1d207299cd99b178de03a351",
+          "chain_hash": "568d395de97fad7f0f70bb685e1474f3392a28d0e48141f097cc818bb9f769d9",
           "payload": {
             "gateway_status": {
               "reachable": true,
@@ -122,38 +122,44 @@
         {
           "step_number": 5,
           "step_name": "Local Qwen Diagnostic Execution",
-          "timestamp": "2026-11-11T13:53:57Z",
+          "timestamp": "2026-11-18T05:58:54Z",
           "actor": "AMD1.5_Qwen",
-          "payload_hash": "0f3da8cd363b26440a638e705289fa783ad29c773391afaf87d3ff9639bf3ea1",
-          "previous_hash": "486208a62741bd42d6d6f6ec52d276c4c0dcb6c56220b9203eb393ef03927bde",
-          "chain_hash": "dfabd0c9f80d29339892c726f7c61d5bc1f56b02ad5f27898e6d8e1abc12249a",
+          "payload_hash": "98450700263d32c445bbaf8f7ad72e27c379bdfe4f9f808c7a932658cc91cd8f",
+          "previous_hash": "568d395de97fad7f0f70bb685e1474f3392a28d0e48141f097cc818bb9f769d9",
+          "chain_hash": "11cf8a35e5ea06e94b80c727522cb01fc890eba84b4e55bc06d2192e87053a35",
           "payload": {
             "success": true,
-            "source": "inneros_expert_fallback",
-            "model": "rule-engine-v2",
-            "latency_ms": 12356,
-            "attempts": 6,
-            "last_error": "Service timeout or connection refused",
+            "source": "amd_1.5_qwen_local",
+            "model": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ",
+            "completion_id": "chatcmpl-91d83f81d597456d",
+            "endpoint_url": "http://127.0.0.1:18000/v1",
+            "latency_ms": 1519,
+            "attempts": 1,
+            "usage": {
+              "prompt_tokens": 282,
+              "completion_tokens": 93,
+              "total_tokens": 375
+            },
             "diagnostic": {
-              "probable_cause": "Diagn\u00f3stico de contingencia por InnerOS Expert Engine: solicitud de ampliaci\u00f3n masiva de disco sin orden de compra aprobada",
+              "probable_cause": "Solicitud de ampliación masiva de disco sin autorización previa de orden de compra",
               "technical_category": "disk_quota",
               "classification": "requires_approval",
               "suggested_action": "cpanel_increase_quota_or_clean_tmp",
-              "estimated_resolution_minutes": 8,
+              "estimated_resolution_minutes": 30,
               "requires_quote": true,
               "estimated_cost_usd": 15.0
             },
-            "fallback_used": true
+            "fallback_used": false
           }
         },
         {
           "step_number": 6,
           "step_name": "Incident Classification",
-          "timestamp": "2026-11-11T13:53:57Z",
+          "timestamp": "2026-11-18T05:58:54Z",
           "actor": "MaestroClassifier",
           "payload_hash": "fa82d3b91476e4bd3c74f0e60af67f749ae22af56b78155bdcc291d7fc59d64a",
-          "previous_hash": "dfabd0c9f80d29339892c726f7c61d5bc1f56b02ad5f27898e6d8e1abc12249a",
-          "chain_hash": "f66fdaf9c75f2400af57f8f69a1a17c54ce066cb4cb004edbf8e0b2844a9b031",
+          "previous_hash": "11cf8a35e5ea06e94b80c727522cb01fc890eba84b4e55bc06d2192e87053a35",
+          "chain_hash": "039120fc1bace95ea60c4d2c0a80df48fe6de3affdccadbf9ca61870ef6cb339",
           "payload": {
             "classification": "requires_approval",
             "category": "disk_quota",
@@ -164,69 +170,69 @@
         {
           "step_number": 7,
           "step_name": "Solution Proposal and Quotation Generated",
-          "timestamp": "2026-11-11T13:53:57Z",
+          "timestamp": "2026-11-18T05:58:54Z",
           "actor": "ProposalEngine",
-          "payload_hash": "5a1ae2cb46d0ffff877047c66f415f9cdc6db9b8765958aded51da087003a4c1",
-          "previous_hash": "f66fdaf9c75f2400af57f8f69a1a17c54ce066cb4cb004edbf8e0b2844a9b031",
-          "chain_hash": "2d0e02bef63b639766a6b245753bdb38f186b5e57b18c97c9570ee3f0015b45a",
+          "payload_hash": "6398e6c66374b44cc450922e424ba3d0c027a67c1792ae2746756ad129ec0735",
+          "previous_hash": "039120fc1bace95ea60c4d2c0a80df48fe6de3affdccadbf9ca61870ef6cb339",
+          "chain_hash": "93e662dea25e0891a5ee0117b23c9f2577b29241732c2878965ea943a2068862",
           "payload": {
             "suggested_action": "cpanel_increase_quota_or_clean_tmp",
             "cost_usd": 15.0,
-            "estimated_resolution_minutes": 8,
+            "estimated_resolution_minutes": 30,
             "client_cpanel_user": "acmeec",
             "notification": {
               "status": "delivered",
               "channel": "whatsapp",
               "recipient": "+593988776655",
-              "message_id": "wa_msg_798230",
-              "summary": "Propuesta t\u00e9cnica: cpanel_increase_quota_or_clean_tmp, Costo: $15.0 USD"
+              "message_id": "wa_msg_52924",
+              "summary": "Propuesta técnica: cpanel_increase_quota_or_clean_tmp, Costo: $15.0 USD"
             }
           }
         },
         {
           "step_number": 8,
           "step_name": "Action Center HITL Task Created",
-          "timestamp": "2026-11-11T13:53:57Z",
+          "timestamp": "2026-11-18T05:58:54Z",
           "actor": "UiPathActionCenter",
-          "payload_hash": "ef95c819debd26440b9e431310f2b775d926c847d6a4dc124be87bdb95e849e6",
-          "previous_hash": "2d0e02bef63b639766a6b245753bdb38f186b5e57b18c97c9570ee3f0015b45a",
-          "chain_hash": "0536a7a8782732a0d5f968c9a4407e549c7b6e5a7c2f956e96771f5fee306988",
+          "payload_hash": "1dbe25ab42bd375c1537e3eb2681a871b0bb09d1f42277d24a2cddf87e973bd8",
+          "previous_hash": "93e662dea25e0891a5ee0117b23c9f2577b29241732c2878965ea943a2068862",
+          "chain_hash": "32c05ae2d93bbd6506f840bc41892d730a736c8c785b202072d410ed2453c4c4",
           "payload": {
-            "task_id": "task_act_1794405237_C9514B",
+            "task_id": "task_act_1794981534_06CC23",
             "status": "pending_human_review",
-            "incident_id": "INC-D8C9514B",
-            "title": "Aprobaci\u00f3n de remediaci\u00f3n t\u00e9cnica: INC-D8C9514B - Acme Corp Ecuador",
+            "incident_id": "INC-5306CC23",
+            "title": "Aprobación de remediación técnica: INC-5306CC23 - Acme Corp Ecuador",
             "assigned_role": "Technical Operations Lead",
             "data": {
               "client": "Acme Corp Ecuador",
               "diagnostic": {
-                "probable_cause": "Diagn\u00f3stico de contingencia por InnerOS Expert Engine: solicitud de ampliaci\u00f3n masiva de disco sin orden de compra aprobada",
+                "probable_cause": "Solicitud de ampliación masiva de disco sin autorización previa de orden de compra",
                 "technical_category": "disk_quota",
                 "classification": "requires_approval",
                 "suggested_action": "cpanel_increase_quota_or_clean_tmp",
-                "estimated_resolution_minutes": 8,
+                "estimated_resolution_minutes": 30,
                 "requires_quote": true,
                 "estimated_cost_usd": 15.0
               },
               "cost_usd": 15.0,
-              "created_at": "2026-11-11T13:53:57Z"
+              "created_at": "2026-11-18T05:58:54Z"
             }
           }
         },
         {
           "step_number": 9,
           "step_name": "Human Decision Registration",
-          "timestamp": "2026-11-11T13:53:57Z",
+          "timestamp": "2026-11-18T05:58:54Z",
           "actor": "UiPathActionCenter",
-          "payload_hash": "88984db9bd712dea3ee7b2bd6b92c5ad6d5aff1c79186771bc15d36bb718b035",
-          "previous_hash": "0536a7a8782732a0d5f968c9a4407e549c7b6e5a7c2f956e96771f5fee306988",
-          "chain_hash": "a911f660528f8d948dcd1b028435ab0ba4ca61b9beaa7c05676d684d50de9bc1",
+          "payload_hash": "f2901f3ac6b8c21282d4dc22f55964388a6cf74f3a50e9ce2e04c74049319c0d",
+          "previous_hash": "32c05ae2d93bbd6506f840bc41892d730a736c8c785b202072d410ed2453c4c4",
+          "chain_hash": "d9b66cfbc60db1c9069df71affdc665d08cd8c4b6a7ac5e5803b103edfcec2e9",
           "payload": {
-            "task_id": "task_act_1794405237_C9514B",
+            "task_id": "task_act_1794981534_06CC23",
             "decision": "REJECTED",
             "approver": "supervisor@innerchispa.us",
-            "timestamp": "2026-11-11T13:53:57Z",
-            "justification": "Presupuesto mensual agotado. Requiere autorizaci\u00f3n del CFO.",
+            "timestamp": "2026-11-18T05:58:54Z",
+            "justification": "Presupuesto mensual agotado. Requiere autorización del CFO.",
             "is_authorized_for_execution": false,
             "wait_time_seconds": 0.0
           }
@@ -234,34 +240,35 @@
         {
           "step_number": 14,
           "step_name": "Case Closed - Rejected by Operator",
-          "timestamp": "2026-11-11T13:53:57Z",
+          "timestamp": "2026-11-18T05:58:54Z",
           "actor": "MaestroOrchestrator",
           "payload_hash": "16468bc47146c5c11082a118b175cfedb60a3547267f4774facaee830b71e9bb",
-          "previous_hash": "a911f660528f8d948dcd1b028435ab0ba4ca61b9beaa7c05676d684d50de9bc1",
-          "chain_hash": "650e791aad83e779a6750832ccf6757ff6385180361fbcea1c33e3912f3c5595",
+          "previous_hash": "d9b66cfbc60db1c9069df71affdc665d08cd8c4b6a7ac5e5803b103edfcec2e9",
+          "chain_hash": "a928b16bfb1444adf20ad734fac8890f59890eaca8f7c78d7958b134bfd1d4fb",
           "payload": {
             "decision": "REJECTED",
-            "justification": "Presupuesto mensual agotado. Requiere autorizaci\u00f3n del CFO."
+            "justification": "Presupuesto mensual agotado. Requiere autorización del CFO."
           }
         },
         {
           "step_number": 15,
           "step_name": "Metrics and Historical Record",
-          "timestamp": "2026-11-11T13:53:57Z",
+          "timestamp": "2026-11-18T05:58:54Z",
           "actor": "MetricsLogger",
-          "payload_hash": "a00cf7c29c60246595806dee5a0ebf54de5dc67751037bee5c72d0bb848edc4d",
-          "previous_hash": "650e791aad83e779a6750832ccf6757ff6385180361fbcea1c33e3912f3c5595",
-          "chain_hash": "e547291991a4af03e6de6be64e8c6470d5e680d9782611d057f46d577b110dbd",
+          "payload_hash": "879c1d0465d6e96737632e1397f5db6943de589fe8053b5a57b85e777bb17a9d",
+          "previous_hash": "a928b16bfb1444adf20ad734fac8890f59890eaca8f7c78d7958b134bfd1d4fb",
+          "chain_hash": "dddf93e56b380ff8c7d9cfa30958372230c04736a53396d7041d9348c9acf4ef",
           "payload": {
-            "total_resolution_seconds": 12.384,
+            "total_resolution_seconds": 1.524,
             "hitl_wait_seconds": 0.0,
             "status": "REJECTED_BY_OPERATOR"
           }
         }
       ]
     },
-    "duration_seconds": 12.384
+    "duration_seconds": 1.524
   },
-  "duration_s": 12.385,
-  "pass": true
+  "duration_s": 1.525,
+  "pass": true,
+  "verification_classification": "LOCAL_BACKEND_PASS"
 }

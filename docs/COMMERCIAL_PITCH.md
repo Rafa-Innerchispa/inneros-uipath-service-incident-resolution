@@ -9,21 +9,20 @@ Managed Service Providers (MSPs), web hosting companies, and enterprise IT desks
 
 At an average engineer cost of **$35 to $65 per hour**, resolving a single routine incident manually costs **$17.50 to $32.50** (30-45 minutes of engineer attention), with average resolution times exceeding **4 to 6 hours** during peak queues.
 
-**InnerOS Service Incident Resolution** combines the deterministic orchestration and governance of **UiPath Maestro Automate** with private, on-premises **AMD GPU local inference**. It resolves routine incidents in **3.63 seconds** at an operating cost of **$0.02**, saving over **$26 per incident** while maintaining 100% human-in-the-loop oversight.
+**InnerOS Service Incident Resolution** combines the deterministic orchestration and governance of **UiPath Maestro Automate** (`IncidentResolutionFlow.flow`, 14 nodes / 13 edges) with private, on-premises **AMD GPU local inference** (`QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ`). It executes end-to-end technical diagnosis and sandboxed remediation in **1.639 seconds** (measured local + AMD 1.5 Qwen runtime) with **$0.00 in external LLM API fees**, saving an estimated **~$26.25 in engineer labor per incident** (compared against a 45-minute at $35/hr manual L2 baseline) while maintaining 100% human-in-the-loop oversight.
 
 ---
 
-## 2. The ROI Equation
+## 2. The Estimated ROI Model (Benchmark Comparison)
 
-For an MSP handling 500 routine hosting and server incidents per month:
+For an MSP handling an estimated 500 routine hosting and server incidents per month (benchmark projection vs measured 1.64s automated runtime):
 
-| Dimension | Traditional Manual Support | InnerOS + UiPath Maestro | Annual Difference |
+| Dimension | Traditional Manual Support (Estimated Baseline) | InnerOS + UiPath Maestro (Projected with HITL) | Estimated Annual Difference |
 |---|---|---|---|
-| **Monthly Labor Hours** | 375 hours | 12.5 hours (Action Center review) | **-4,350 hours saved** |
-| **Monthly Resolution Cost** | $13,125 USD | $437.50 USD | **$152,250 USD / year saved** |
-| **MTTR (Mean Time to Resolve)** | 4.5 hours | **3.6 seconds** | **99.9% faster** |
-| **SLA Penalties & Churn** | ~4.2% monthly churn | < 0.5% churn | **+$48,000 USD preserved ARR** |
-| **Total Annual Economic Value** | — | — | **$200,250 USD / year** |
+| **Monthly Labor Hours** | ~375 hours (at 45 min/case) | ~12.5 hours (1-click Action Center review) | **~4,350 hours saved (est.)** |
+| **Monthly Labor Cost** | ~$13,125 USD (at $35/hr) | ~$437.50 USD (operator review time) | **~$152,250 USD / year saved (est.)** |
+| **Execution Latency** | ~45 minutes manual work | **1.639 seconds** (measured E2E) + HITL review | **~99.9% faster processing** |
+| **External LLM Token Fees** | Commercial API per-token billing | **$0.00** (on-premises AMD Radeon AI PRO R9700) | **100% Private & Flat Cost** |
 
 ---
 

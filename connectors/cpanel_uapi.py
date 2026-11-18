@@ -59,14 +59,17 @@ class CPanelUAPIConnector:
             "apiversion": 3,
             "module": module,
             "func": function,
+            "execution_mode": "SIMULATED_SANDBOX",
+            "production_impact": False,
             "result": {
                 "status": 1,
                 "data": result_data,
                 "errors": None,
-                "messages": [f"Successfully executed {action_name} on target {target_user}"],
+                "messages": [f"[SIMULATED_SANDBOX] Successfully executed {action_name} on target {target_user}"],
                 "metadata": {
                     "execution_time_ms": latency_ms,
-                    "target_host": "pcdoctor.com.ec"
+                    "target_host": "pcdoctor.com.ec",
+                    "sandbox_isolated": True
                 }
             }
         }
@@ -80,6 +83,7 @@ class CPanelUAPIConnector:
             "apiversion": 3,
             "module": "DomainInfo",
             "func": "verify_health",
+            "execution_mode": "SIMULATED_SANDBOX",
             "result": {
                 "status": 1,
                 "data": {
@@ -89,7 +93,8 @@ class CPanelUAPIConnector:
                     "response_time_ms": 112,
                     "dns_resolves": True,
                     "ssl_valid": True,
-                    "health_state": "HEALTHY_OPTIMAL"
+                    "health_state": "HEALTHY_OPTIMAL",
+                    "sandbox_isolated": True
                 },
                 "errors": None
             }

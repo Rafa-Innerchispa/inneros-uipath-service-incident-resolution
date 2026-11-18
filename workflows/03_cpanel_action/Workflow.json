@@ -40,6 +40,39 @@
                 "isTransparent": true
               }
             }
+          },
+          {
+            "CallInnerOS_Remediation": {
+              "call": "UiPath.Http",
+              "with": {
+                "connector": "uipath-http-connector",
+                "connectionId": "ImplicitConnection",
+                "connectionResourceId": "ImplicitConnection",
+                "method": "POST",
+                "endpoint": "/http-request",
+                "bodyParameters": {
+                  "authentication": "manual",
+                  "method": "POST",
+                  "url": "https://mcp.pcdoctor.ai/uipath/api/v1/uipath-webhook",
+                  "headers": {
+                    "Content-Type": "application/json",
+                    "User-Agent": "UiPathStudio/26.10.0"
+                  },
+                  "body": "{\"case_id\": \"{{caseId}}\", \"stage\": \"Remediation\", \"service_type\": \"cpanel_hosting\", \"urgency\": \"high\"}"
+                }
+              },
+              "export": {
+                "as": "{ ...$context, outputs: { ...$context?.outputs, remediationResponse: $output } }"
+              },
+              "metadata": {
+                "fullName": "Connector",
+                "activityType": "Connector",
+                "displayName": "POST InnerOS Webhook \u2014 Stage 3: Sandboxed cPanel Remediation",
+                "uiPathActivityTypeId": "f811d438-ef12-4090-a913-966828311b1e",
+                "assemblyQualifiedName": "Connector",
+                "configuration": "{\"essentialConfiguration\": {\"connectorVersion\": \"1.0\", \"executionType\": null, \"customFieldsRequestDetails\": null, \"instanceParameters\": {\"version\": \"1.0\", \"connectorKey\": \"uipath-http-connector\", \"activityType\": \"Curated\", \"objectName\": \"http-request\", \"httpMethod\": \"POST\", \"operation\": \"create\", \"eventOperation\": null, \"eventMode\": null, \"connectorObjects\": null, \"previewEndpoint\": null}, \"objectName\": \"http-request\", \"operation\": \"create\", \"packageVersion\": \"1.0\", \"httpMethod\": \"POST\", \"path\": \"/http-request\", \"unifiedTypesCompatible\": true, \"savedJitInputFieldId\": \"in_http-request\"}}"
+              }
+            }
           }
         ],
         "metadata": {

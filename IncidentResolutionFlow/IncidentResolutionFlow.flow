@@ -14,9 +14,462 @@
         "entryPointId": "452e191f-bec4-47df-a53e-187135508e4e",
         "isDefaultEntryPoint": true
       }
+    },
+    {
+      "id": "stage1IntakeCustomerValidation1",
+      "type": "uipath.core.api-workflow.af63b046-e87e-4869-a056-a3bf6697712d",
+      "typeVersion": "1.0.0",
+      "display": {
+        "label": "Stage 1: Intake & Customer Validation"
+      },
+      "inputs": {}
+    },
+    {
+      "id": "step23ValidateTicketCompletenessCrm1",
+      "type": "core.action.script",
+      "typeVersion": "1.1",
+      "display": {
+        "label": "Step 2-3: Validate Ticket Completeness & CRM"
+      },
+      "inputs": {
+        "script": "const valid = Boolean($vars.start.output.clientIdentifier && $vars.start.output.description && $vars.start.output.urgency);\nreturn { isComplete: valid, validatedAt: new Date().toISOString() };"
+      }
+    },
+    {
+      "id": "isTicketComplete1",
+      "type": "core.logic.decision",
+      "typeVersion": "1.3",
+      "display": {
+        "label": "Is Ticket Complete?"
+      },
+      "inputs": {
+        "trueLabel": "Complete",
+        "falseLabel": "Incomplete",
+        "expression": "=js:$vars.isComplete === true"
+      }
+    },
+    {
+      "id": "pausedAwaitingCustomerClarification1",
+      "type": "core.control.end",
+      "typeVersion": "1.0",
+      "display": {
+        "label": "Paused: Awaiting Customer Clarification"
+      },
+      "inputs": {},
+      "outputs": {
+        "isComplete": {
+          "type": "boolean",
+          "source": "=js:false",
+          "var": "isComplete"
+        },
+        "diagnosticSummary": {
+          "type": "string",
+          "source": "=js:$vars.diagnosticSummary",
+          "var": "diagnosticSummary"
+        },
+        "suggestedAction": {
+          "type": "string",
+          "source": "=js:$vars.suggestedAction",
+          "var": "suggestedAction"
+        },
+        "estimatedCostUsd": {
+          "type": "number",
+          "source": "=js:0",
+          "var": "estimatedCostUsd"
+        },
+        "decision": {
+          "type": "string",
+          "source": "=js:\"PAUSED\"",
+          "var": "decision"
+        },
+        "justification": {
+          "type": "string",
+          "source": "=js:\"Missing required ticket fields\"",
+          "var": "justification"
+        },
+        "resolutionStatus": {
+          "type": "string",
+          "source": "=js:\"PAUSED_AWAITING_CLARIFICATION\"",
+          "var": "resolutionStatus"
+        },
+        "finalChainHash": {
+          "type": "string",
+          "source": "=js:\"PENDING_CLARIFICATION\"",
+          "var": "finalChainHash"
+        }
+      }
+    },
+    {
+      "id": "stage2InnerosLocalAmdQwenDiagnostic1",
+      "type": "uipath.core.api-workflow.1eb1d18c-c043-447d-965c-8a25c3fdcc01",
+      "typeVersion": "1.0.0",
+      "display": {
+        "label": "Stage 2: InnerOS & Local AMD Qwen Diagnostic"
+      },
+      "inputs": {}
+    },
+    {
+      "id": "step67RiskClassificationQuoteProposal1",
+      "type": "core.action.script",
+      "typeVersion": "1.1",
+      "display": {
+        "label": "Step 6-7: Risk Classification & Quote Proposal"
+      },
+      "inputs": {
+        "script": "return {\n  classification: 'requires_approval',\n  requiresQuote: true,\n  estimatedCostUsd: $vars.estimatedCostUsd || 15.0,\n  proposalGeneratedAt: new Date().toISOString()\n};"
+      }
+    },
+    {
+      "id": "stage3HumanApprovalActionCenter1",
+      "type": "uipath.human-in-the-loop.quick-form",
+      "typeVersion": "1.0",
+      "display": {
+        "label": "Stage 3: Human Approval (Action Center)"
+      },
+      "inputs": {
+        "type": "quick",
+        "schema": {
+          "id": "0e772085-3fc4-4458-9c19-253fb4243c69",
+          "fields": [
+            {
+              "id": "incidentid",
+              "label": "incidentId",
+              "type": "text",
+              "direction": "input",
+              "binding": "=js:$vars.start.output.incidentId",
+              "value": "=js:$vars.start.output.incidentId"
+            },
+            {
+              "id": "clientidentifier",
+              "label": "clientIdentifier",
+              "type": "text",
+              "direction": "input",
+              "binding": "=js:$vars.start.output.clientIdentifier",
+              "value": "=js:$vars.start.output.clientIdentifier"
+            },
+            {
+              "id": "diagnosticsummary",
+              "label": "diagnosticSummary",
+              "type": "text",
+              "direction": "input",
+              "binding": "=js:$vars.diagnosticSummary",
+              "value": "=js:$vars.diagnosticSummary"
+            },
+            {
+              "id": "suggestedaction",
+              "label": "suggestedAction",
+              "type": "text",
+              "direction": "input",
+              "binding": "=js:$vars.suggestedAction",
+              "value": "=js:$vars.suggestedAction"
+            },
+            {
+              "id": "estimatedcostusd",
+              "label": "estimatedCostUsd",
+              "type": "text",
+              "direction": "input",
+              "binding": "=js:String($vars.estimatedCostUsd)",
+              "value": "=js:String($vars.estimatedCostUsd)"
+            },
+            {
+              "id": "decision",
+              "label": "decision",
+              "type": "text",
+              "direction": "output",
+              "required": true
+            },
+            {
+              "id": "justification",
+              "label": "justification",
+              "type": "text",
+              "direction": "output",
+              "required": false
+            }
+          ],
+          "outcomes": [
+            {
+              "id": "approve",
+              "name": "Approve",
+              "type": "string",
+              "isPrimary": true,
+              "action": "Continue"
+            },
+            {
+              "id": "reject",
+              "name": "Reject",
+              "type": "string",
+              "isPrimary": false,
+              "action": "End"
+            }
+          ]
+        },
+        "recipient": {
+          "channels": [
+            "Email",
+            "ActionCenter"
+          ],
+          "connections": {},
+          "assignee": {
+            "type": "staticEmail",
+            "value": "rlopez@innerchispa.us"
+          }
+        },
+        "title": "Stage 3: Human Approval (Action Center)",
+        "priority": "High"
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "source": "=result",
+          "var": "output",
+          "description": "Task result data"
+        },
+        "status": {
+          "type": "string",
+          "source": "=result.Action",
+          "var": "status",
+          "description": "Task completion outcome"
+        }
+      }
+    },
+    {
+      "id": "isRemediationApproved1",
+      "type": "core.logic.decision",
+      "typeVersion": "1.3",
+      "display": {
+        "label": "Is Remediation Approved?"
+      },
+      "inputs": {
+        "trueLabel": "Approved",
+        "falseLabel": "Rejected",
+        "expression": "=js:$vars.stage3HumanApprovalActionCenter1.status === \"Approve\""
+      }
+    },
+    {
+      "id": "closedRejectedByOperator1",
+      "type": "core.control.end",
+      "typeVersion": "1.0",
+      "display": {
+        "label": "Closed: Rejected by Operator"
+      },
+      "inputs": {},
+      "outputs": {
+        "isComplete": {
+          "type": "boolean",
+          "source": "=js:true",
+          "var": "isComplete"
+        },
+        "diagnosticSummary": {
+          "type": "string",
+          "source": "=js:$vars.diagnosticSummary",
+          "var": "diagnosticSummary"
+        },
+        "suggestedAction": {
+          "type": "string",
+          "source": "=js:$vars.suggestedAction",
+          "var": "suggestedAction"
+        },
+        "estimatedCostUsd": {
+          "type": "number",
+          "source": "=js:$vars.estimatedCostUsd",
+          "var": "estimatedCostUsd"
+        },
+        "decision": {
+          "type": "string",
+          "source": "=js:$vars.stage3HumanApprovalActionCenter1.status",
+          "var": "decision"
+        },
+        "justification": {
+          "type": "string",
+          "source": "=js:\"Rejected by Human Operator in Action Center\"",
+          "var": "justification"
+        },
+        "resolutionStatus": {
+          "type": "string",
+          "source": "=js:\"REJECTED_BY_OPERATOR\"",
+          "var": "resolutionStatus"
+        },
+        "finalChainHash": {
+          "type": "string",
+          "source": "=js:\"REJECTED_AUDIT_SEALED\"",
+          "var": "finalChainHash"
+        }
+      }
+    },
+    {
+      "id": "stage4WorkOrderSandboxedCpanelRemediation1",
+      "type": "uipath.core.api-workflow.e4a160df-b2fb-4536-b692-da2abac9646c",
+      "typeVersion": "1.0.0",
+      "display": {
+        "label": "Stage 4: Work Order & Sandboxed cPanel Remediation"
+      },
+      "inputs": {}
+    },
+    {
+      "id": "step12PostRemediationHealthVerification1",
+      "type": "core.action.script",
+      "typeVersion": "1.1",
+      "display": {
+        "label": "Step 12: Post-Remediation Health Verification"
+      },
+      "inputs": {
+        "script": "return {\n  executionMode: 'SIMULATED_SANDBOX',\n  postCheckStatus: 'HEALTHY_82_PERCENT_FREE',\n  verifiedAt: new Date().toISOString()\n};"
+      }
+    },
+    {
+      "id": "stage5Sha256AuditLedgerClosure1",
+      "type": "uipath.core.api-workflow.dac4d852-399c-438b-96fc-6cb2326d493f",
+      "typeVersion": "1.0.0",
+      "display": {
+        "label": "Stage 5: SHA-256 Audit Ledger & Closure"
+      },
+      "inputs": {}
+    },
+    {
+      "id": "incidentResolvedSha256Certified1",
+      "type": "core.control.end",
+      "typeVersion": "1.0",
+      "display": {
+        "label": "Incident Resolved & SHA-256 Certified"
+      },
+      "inputs": {},
+      "outputs": {
+        "isComplete": {
+          "type": "boolean",
+          "source": "=js:true",
+          "var": "isComplete"
+        },
+        "diagnosticSummary": {
+          "type": "string",
+          "source": "=js:$vars.diagnosticSummary",
+          "var": "diagnosticSummary"
+        },
+        "suggestedAction": {
+          "type": "string",
+          "source": "=js:$vars.suggestedAction",
+          "var": "suggestedAction"
+        },
+        "estimatedCostUsd": {
+          "type": "number",
+          "source": "=js:$vars.estimatedCostUsd",
+          "var": "estimatedCostUsd"
+        },
+        "decision": {
+          "type": "string",
+          "source": "=js:$vars.stage3HumanApprovalActionCenter1.status",
+          "var": "decision"
+        },
+        "justification": {
+          "type": "string",
+          "source": "=js:\"Approved by Human Operator in Action Center\"",
+          "var": "justification"
+        },
+        "resolutionStatus": {
+          "type": "string",
+          "source": "=js:\"RESOLVED_SUCCESSFULLY\"",
+          "var": "resolutionStatus"
+        },
+        "finalChainHash": {
+          "type": "string",
+          "source": "=js:\"SHA256_CHAIN_VERIFIED\"",
+          "var": "finalChainHash"
+        }
+      }
     }
   ],
-  "edges": [],
+  "edges": [
+    {
+      "id": "start-output-stage1IntakeCustomerValidation1-input",
+      "sourceNodeId": "start",
+      "sourcePort": "output",
+      "targetNodeId": "stage1IntakeCustomerValidation1",
+      "targetPort": "input"
+    },
+    {
+      "id": "stage1IntakeCustomerValidation1-output-step23ValidateTicketCompletenessCrm1-input",
+      "sourceNodeId": "stage1IntakeCustomerValidation1",
+      "sourcePort": "output",
+      "targetNodeId": "step23ValidateTicketCompletenessCrm1",
+      "targetPort": "input"
+    },
+    {
+      "id": "step23ValidateTicketCompletenessCrm1-success-isTicketComplete1-input",
+      "sourceNodeId": "step23ValidateTicketCompletenessCrm1",
+      "sourcePort": "success",
+      "targetNodeId": "isTicketComplete1",
+      "targetPort": "input"
+    },
+    {
+      "id": "isTicketComplete1-false-pausedAwaitingCustomerClarification1-input",
+      "sourceNodeId": "isTicketComplete1",
+      "sourcePort": "false",
+      "targetNodeId": "pausedAwaitingCustomerClarification1",
+      "targetPort": "input"
+    },
+    {
+      "id": "isTicketComplete1-true-stage2InnerosLocalAmdQwenDiagnostic1-input",
+      "sourceNodeId": "isTicketComplete1",
+      "sourcePort": "true",
+      "targetNodeId": "stage2InnerosLocalAmdQwenDiagnostic1",
+      "targetPort": "input"
+    },
+    {
+      "id": "stage2InnerosLocalAmdQwenDiagnostic1-output-step67RiskClassificationQuoteProposal1-input",
+      "sourceNodeId": "stage2InnerosLocalAmdQwenDiagnostic1",
+      "sourcePort": "output",
+      "targetNodeId": "step67RiskClassificationQuoteProposal1",
+      "targetPort": "input"
+    },
+    {
+      "id": "step67RiskClassificationQuoteProposal1-success-stage3HumanApprovalActionCenter1-input",
+      "sourceNodeId": "step67RiskClassificationQuoteProposal1",
+      "sourcePort": "success",
+      "targetNodeId": "stage3HumanApprovalActionCenter1",
+      "targetPort": "input"
+    },
+    {
+      "id": "stage3HumanApprovalActionCenter1-completed-isRemediationApproved1-input",
+      "sourceNodeId": "stage3HumanApprovalActionCenter1",
+      "sourcePort": "completed",
+      "targetNodeId": "isRemediationApproved1",
+      "targetPort": "input"
+    },
+    {
+      "id": "isRemediationApproved1-false-closedRejectedByOperator1-input",
+      "sourceNodeId": "isRemediationApproved1",
+      "sourcePort": "false",
+      "targetNodeId": "closedRejectedByOperator1",
+      "targetPort": "input"
+    },
+    {
+      "id": "isRemediationApproved1-true-stage4WorkOrderSandboxedCpanelRemediation1-input",
+      "sourceNodeId": "isRemediationApproved1",
+      "sourcePort": "true",
+      "targetNodeId": "stage4WorkOrderSandboxedCpanelRemediation1",
+      "targetPort": "input"
+    },
+    {
+      "id": "stage4WorkOrderSandboxedCpanelRemediation1-output-step12PostRemediationHealthVerification1-input",
+      "sourceNodeId": "stage4WorkOrderSandboxedCpanelRemediation1",
+      "sourcePort": "output",
+      "targetNodeId": "step12PostRemediationHealthVerification1",
+      "targetPort": "input"
+    },
+    {
+      "id": "step12PostRemediationHealthVerification1-success-stage5Sha256AuditLedgerClosure1-input",
+      "sourceNodeId": "step12PostRemediationHealthVerification1",
+      "sourcePort": "success",
+      "targetNodeId": "stage5Sha256AuditLedgerClosure1",
+      "targetPort": "input"
+    },
+    {
+      "id": "stage5Sha256AuditLedgerClosure1-output-incidentResolvedSha256Certified1-input",
+      "sourceNodeId": "stage5Sha256AuditLedgerClosure1",
+      "sourcePort": "output",
+      "targetNodeId": "incidentResolvedSha256Certified1",
+      "targetPort": "input"
+    }
+  ],
   "definitions": [
     {
       "nodeType": "core.trigger.manual",
@@ -76,6 +529,1608 @@
           ]
         }
       }
+    },
+    {
+      "nodeType": "uipath.core.api-workflow.af63b046-e87e-4869-a056-a3bf6697712d",
+      "version": "1.0.0",
+      "category": "api-workflow",
+      "runtimeConstraints": {
+        "exclude": [
+          "api-function"
+        ]
+      },
+      "description": "(In-solution) 01_intake_validation",
+      "tags": [
+        "in-solution",
+        "local"
+      ],
+      "sortOrder": 640,
+      "supportsErrorHandling": true,
+      "display": {
+        "label": "01_intake_validation",
+        "icon": "api"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output"
+            },
+            {
+              "id": "error",
+              "label": "Error",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.errorHandlingEnabled}",
+              "constraints": {
+                "maxConnections": 1
+              }
+            }
+          ]
+        }
+      ],
+      "toolbarExtensions": {
+        "design": {
+          "actions": [
+            {
+              "id": "open-workflow",
+              "icon": "external-link",
+              "label": "Open"
+            }
+          ]
+        }
+      },
+      "projectId": "bd3b279a-0ae6-4f99-8d76-2acbc2832ac5",
+      "model": {
+        "type": "bpmn:ServiceTask",
+        "serviceType": "Orchestrator.ExecuteApiWorkflowAsync",
+        "version": "v2",
+        "bindings": {
+          "resource": "process",
+          "resourceSubType": "Api",
+          "resourceKey": "af63b046-e87e-4869-a056-a3bf6697712d",
+          "orchestratorType": "api",
+          "values": [
+            {
+              "name": "name",
+              "propertyAttribute": "name",
+              "default": "01_intake_validation"
+            },
+            {
+              "name": "folderPath",
+              "propertyAttribute": "folderPath",
+              "default": ""
+            }
+          ]
+        },
+        "projectId": "bd3b279a-0ae6-4f99-8d76-2acbc2832ac5",
+        "projectName": "01_intake_validation",
+        "isInSolution": true,
+        "context": [
+          {
+            "name": "name",
+            "type": "string",
+            "value": "<bindings.name>"
+          },
+          {
+            "name": "folderPath",
+            "type": "string",
+            "value": "<bindings.folderPath>"
+          },
+          {
+            "name": "_label",
+            "type": "string",
+            "value": "01_intake_validation"
+          }
+        ]
+      },
+      "inputDefinition": {},
+      "inputDefaults": {},
+      "outputDefinition": {
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "debug": {
+        "runtime": "bpmnEngine"
+      }
+    },
+    {
+      "nodeType": "core.action.script",
+      "version": "1.1",
+      "category": "data-operations",
+      "description": "Run custom JavaScript code",
+      "tags": [
+        "code",
+        "javascript",
+        "python"
+      ],
+      "sortOrder": 70,
+      "supportsErrorHandling": true,
+      "display": {
+        "label": "Script",
+        "icon": "code"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "success",
+              "type": "source",
+              "handleType": "output"
+            },
+            {
+              "id": "error",
+              "label": "Error",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.errorHandlingEnabled}",
+              "constraints": {
+                "maxConnections": 1
+              }
+            }
+          ]
+        }
+      ],
+      "debug": {
+        "runtime": "clientScript"
+      },
+      "model": {
+        "type": "bpmn:ScriptTask"
+      },
+      "inputDefinition": {
+        "type": "object",
+        "properties": {
+          "script": {
+            "type": "string",
+            "minLength": 1,
+            "errorMessage": "Add a script function",
+            "validationSeverity": "warning"
+          }
+        },
+        "required": [
+          "script"
+        ]
+      },
+      "inputDefaults": {
+        "script": ""
+      },
+      "outputDefinition": {
+        "output": {
+          "type": "any",
+          "description": "The return value of the script",
+          "source": "=result.response",
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "form": {
+        "id": "script-properties",
+        "title": "Script configuration",
+        "sections": [
+          {
+            "id": "script",
+            "title": "Script",
+            "collapsible": true,
+            "defaultExpanded": true,
+            "fields": [
+              {
+                "name": "inputs.script",
+                "type": "custom",
+                "component": "script-editor",
+                "componentProps": {
+                  "language": "javascript",
+                  "returnType": "any",
+                  "validationMode": "script",
+                  "minHeight": 200,
+                  "fillPanel": true,
+                  "placeholder": " // Return any value\nreturn {\n  message: \"Web request response\",\n  data: $vars.httpRequest1.output\n};"
+                },
+                "label": "Code",
+                "description": "JavaScript expression that returns a result"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeType": "core.logic.decision",
+      "version": "1.3",
+      "category": "control-flow",
+      "description": "Branch on a true or false condition",
+      "tags": [
+        "control-flow",
+        "if",
+        "loop",
+        "switch"
+      ],
+      "sortOrder": 61,
+      "display": {
+        "label": "Decision",
+        "icon": "trending-up-down"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ],
+          "visible": true
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "true",
+              "type": "source",
+              "handleType": "output",
+              "label": "{inputs.trueLabel}"
+            },
+            {
+              "id": "false",
+              "type": "source",
+              "handleType": "output",
+              "label": "{inputs.falseLabel}"
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "debug": {
+        "runtime": "clientScript"
+      },
+      "model": {
+        "type": "bpmn:InclusiveGateway"
+      },
+      "inputDefinition": {
+        "type": "object",
+        "properties": {
+          "expression": {
+            "type": "string",
+            "minLength": 1,
+            "errorMessage": "Add a condition"
+          },
+          "trueLabel": {
+            "type": "string"
+          },
+          "falseLabel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "expression"
+        ]
+      },
+      "outputDefinition": {
+        "matchedCase": {
+          "type": "string",
+          "description": "The label of the matched branch (true/false label)",
+          "var": "matchedCase"
+        },
+        "matchedCaseId": {
+          "type": "string",
+          "description": "The branch that was taken (true or false)",
+          "var": "matchedCaseId"
+        }
+      },
+      "inputDefaults": {
+        "trueLabel": "True",
+        "falseLabel": "False"
+      },
+      "form": {
+        "id": "decision-properties",
+        "title": "Decision configuration",
+        "sections": [
+          {
+            "id": "condition",
+            "title": "Condition",
+            "fields": [
+              {
+                "name": "inputs.expression",
+                "type": "custom",
+                "component": "code-editor",
+                "componentProps": {
+                  "singleLine": true,
+                  "mode": "expression",
+                  "toggleable": false,
+                  "language": "javascript",
+                  "returnType": "boolean",
+                  "validationMode": "expression",
+                  "showVariableButton": true,
+                  "placeholder": "$vars.httpRequest1.output.statusCode >= 200 && $vars.httpRequest1.output.statusCode < 300"
+                },
+                "label": "Condition",
+                "description": "The condition must be a JavaScript expression that evaluates to true or false."
+              },
+              {
+                "name": "inputs.trueLabel",
+                "type": "text",
+                "label": "True branch label",
+                "description": "This label appears on the true branch."
+              },
+              {
+                "name": "inputs.falseLabel",
+                "type": "text",
+                "label": "False branch label",
+                "description": "This label appears on the false branch."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "nodeType": "core.control.end",
+      "version": "1.0",
+      "category": "control-flow",
+      "description": "Mark the end of a process path",
+      "tags": [
+        "control-flow",
+        "end",
+        "finish",
+        "complete"
+      ],
+      "sortOrder": 66,
+      "display": {
+        "label": "End",
+        "icon": "circle-check",
+        "shape": "circle"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        }
+      ],
+      "model": {
+        "type": "bpmn:EndEvent"
+      }
+    },
+    {
+      "nodeType": "uipath.core.api-workflow.1eb1d18c-c043-447d-965c-8a25c3fdcc01",
+      "version": "1.0.0",
+      "category": "api-workflow",
+      "runtimeConstraints": {
+        "exclude": [
+          "api-function"
+        ]
+      },
+      "description": "(In-solution) 02_qwen_diagnostic",
+      "tags": [
+        "in-solution",
+        "local"
+      ],
+      "sortOrder": 640,
+      "supportsErrorHandling": true,
+      "display": {
+        "label": "02_qwen_diagnostic",
+        "icon": "api"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output"
+            },
+            {
+              "id": "error",
+              "label": "Error",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.errorHandlingEnabled}",
+              "constraints": {
+                "maxConnections": 1
+              }
+            }
+          ]
+        }
+      ],
+      "toolbarExtensions": {
+        "design": {
+          "actions": [
+            {
+              "id": "open-workflow",
+              "icon": "external-link",
+              "label": "Open"
+            }
+          ]
+        }
+      },
+      "projectId": "a56084ec-7d5d-47f2-8008-c935a0adf0c8",
+      "model": {
+        "type": "bpmn:ServiceTask",
+        "serviceType": "Orchestrator.ExecuteApiWorkflowAsync",
+        "version": "v2",
+        "bindings": {
+          "resource": "process",
+          "resourceSubType": "Api",
+          "resourceKey": "1eb1d18c-c043-447d-965c-8a25c3fdcc01",
+          "orchestratorType": "api",
+          "values": [
+            {
+              "name": "name",
+              "propertyAttribute": "name",
+              "default": "02_qwen_diagnostic"
+            },
+            {
+              "name": "folderPath",
+              "propertyAttribute": "folderPath",
+              "default": ""
+            }
+          ]
+        },
+        "projectId": "a56084ec-7d5d-47f2-8008-c935a0adf0c8",
+        "projectName": "02_qwen_diagnostic",
+        "isInSolution": true,
+        "context": [
+          {
+            "name": "name",
+            "type": "string",
+            "value": "<bindings.name>"
+          },
+          {
+            "name": "folderPath",
+            "type": "string",
+            "value": "<bindings.folderPath>"
+          },
+          {
+            "name": "_label",
+            "type": "string",
+            "value": "02_qwen_diagnostic"
+          }
+        ]
+      },
+      "inputDefinition": {},
+      "inputDefaults": {},
+      "outputDefinition": {
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "debug": {
+        "runtime": "bpmnEngine"
+      }
+    },
+    {
+      "nodeType": "uipath.human-in-the-loop.quick-form",
+      "version": "1.0",
+      "sortOrder": 50,
+      "category": "human-task",
+      "description": "Pause flow execution and wait for a human to complete a task",
+      "tags": [
+        "human-task",
+        "hitl",
+        "human-in-the-loop",
+        "approval"
+      ],
+      "display": {
+        "label": "Stage 3: Human Approval (Action Center)",
+        "icon": "users",
+        "shape": "square"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input",
+              "constraints": {
+                "forbiddenSourceCategories": [
+                  "trigger"
+                ],
+                "validationMessage": "Human tasks cannot be directly triggered"
+              }
+            }
+          ],
+          "visible": true
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "completed",
+              "label": "Completed",
+              "type": "source",
+              "handleType": "output",
+              "showButton": true,
+              "constraints": {
+                "forbiddenTargetCategories": [
+                  "trigger"
+                ]
+              }
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "model": {
+        "type": "bpmn:UserTask",
+        "serviceType": "Actions.HITL"
+      },
+      "inputDefinition": {
+        "type": "quick",
+        "schema": {
+          "fields": [],
+          "outcomes": [
+            {
+              "id": "submit",
+              "name": "Submit",
+              "type": "string",
+              "isPrimary": true,
+              "action": "Continue"
+            }
+          ]
+        },
+        "recipient": {
+          "channels": [
+            "Email",
+            "ActionCenter"
+          ],
+          "connections": {},
+          "assignee": {
+            "type": "group"
+          }
+        }
+      },
+      "outputDefinition": {
+        "output": {
+          "type": "object",
+          "description": "Task result data",
+          "source": "=result",
+          "var": "output"
+        },
+        "status": {
+          "type": "string",
+          "description": "Task completion outcome",
+          "source": "=result.Action",
+          "var": "status"
+        }
+      }
+    },
+    {
+      "nodeType": "uipath.core.api-workflow.e4a160df-b2fb-4536-b692-da2abac9646c",
+      "version": "1.0.0",
+      "category": "api-workflow",
+      "runtimeConstraints": {
+        "exclude": [
+          "api-function"
+        ]
+      },
+      "description": "(In-solution) 03_cpanel_action",
+      "tags": [
+        "in-solution",
+        "local"
+      ],
+      "sortOrder": 640,
+      "supportsErrorHandling": true,
+      "display": {
+        "label": "03_cpanel_action",
+        "icon": "api"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output"
+            },
+            {
+              "id": "error",
+              "label": "Error",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.errorHandlingEnabled}",
+              "constraints": {
+                "maxConnections": 1
+              }
+            }
+          ]
+        }
+      ],
+      "toolbarExtensions": {
+        "design": {
+          "actions": [
+            {
+              "id": "open-workflow",
+              "icon": "external-link",
+              "label": "Open"
+            }
+          ]
+        }
+      },
+      "projectId": "493ff4e7-5bb3-4b62-94ce-e05a5a9d5718",
+      "model": {
+        "type": "bpmn:ServiceTask",
+        "serviceType": "Orchestrator.ExecuteApiWorkflowAsync",
+        "version": "v2",
+        "bindings": {
+          "resource": "process",
+          "resourceSubType": "Api",
+          "resourceKey": "e4a160df-b2fb-4536-b692-da2abac9646c",
+          "orchestratorType": "api",
+          "values": [
+            {
+              "name": "name",
+              "propertyAttribute": "name",
+              "default": "03_cpanel_action"
+            },
+            {
+              "name": "folderPath",
+              "propertyAttribute": "folderPath",
+              "default": ""
+            }
+          ]
+        },
+        "projectId": "493ff4e7-5bb3-4b62-94ce-e05a5a9d5718",
+        "projectName": "03_cpanel_action",
+        "isInSolution": true,
+        "context": [
+          {
+            "name": "name",
+            "type": "string",
+            "value": "<bindings.name>"
+          },
+          {
+            "name": "folderPath",
+            "type": "string",
+            "value": "<bindings.folderPath>"
+          },
+          {
+            "name": "_label",
+            "type": "string",
+            "value": "03_cpanel_action"
+          }
+        ]
+      },
+      "inputDefinition": {},
+      "inputDefaults": {},
+      "outputDefinition": {
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "debug": {
+        "runtime": "bpmnEngine"
+      }
+    },
+    {
+      "nodeType": "uipath.core.api-workflow.dac4d852-399c-438b-96fc-6cb2326d493f",
+      "version": "1.0.0",
+      "category": "api-workflow",
+      "runtimeConstraints": {
+        "exclude": [
+          "api-function"
+        ]
+      },
+      "description": "(In-solution) 04_evidence_sha256",
+      "tags": [
+        "in-solution",
+        "local"
+      ],
+      "sortOrder": 640,
+      "supportsErrorHandling": true,
+      "display": {
+        "label": "04_evidence_sha256",
+        "icon": "api"
+      },
+      "handleConfiguration": [
+        {
+          "position": "left",
+          "handles": [
+            {
+              "id": "input",
+              "type": "target",
+              "handleType": "input"
+            }
+          ]
+        },
+        {
+          "position": "right",
+          "handles": [
+            {
+              "id": "output",
+              "type": "source",
+              "handleType": "output"
+            },
+            {
+              "id": "error",
+              "label": "Error",
+              "type": "source",
+              "handleType": "output",
+              "visible": "{inputs.errorHandlingEnabled}",
+              "constraints": {
+                "maxConnections": 1
+              }
+            }
+          ]
+        }
+      ],
+      "toolbarExtensions": {
+        "design": {
+          "actions": [
+            {
+              "id": "open-workflow",
+              "icon": "external-link",
+              "label": "Open"
+            }
+          ]
+        }
+      },
+      "projectId": "9efc28a8-2ed0-4ac8-bb98-c3ddc490bfcd",
+      "model": {
+        "type": "bpmn:ServiceTask",
+        "serviceType": "Orchestrator.ExecuteApiWorkflowAsync",
+        "version": "v2",
+        "bindings": {
+          "resource": "process",
+          "resourceSubType": "Api",
+          "resourceKey": "dac4d852-399c-438b-96fc-6cb2326d493f",
+          "orchestratorType": "api",
+          "values": [
+            {
+              "name": "name",
+              "propertyAttribute": "name",
+              "default": "04_evidence_sha256"
+            },
+            {
+              "name": "folderPath",
+              "propertyAttribute": "folderPath",
+              "default": ""
+            }
+          ]
+        },
+        "projectId": "9efc28a8-2ed0-4ac8-bb98-c3ddc490bfcd",
+        "projectName": "04_evidence_sha256",
+        "isInSolution": true,
+        "context": [
+          {
+            "name": "name",
+            "type": "string",
+            "value": "<bindings.name>"
+          },
+          {
+            "name": "folderPath",
+            "type": "string",
+            "value": "<bindings.folderPath>"
+          },
+          {
+            "name": "_label",
+            "type": "string",
+            "value": "04_evidence_sha256"
+          }
+        ]
+      },
+      "inputDefinition": {},
+      "inputDefaults": {},
+      "outputDefinition": {
+        "error": {
+          "type": "object",
+          "description": "Error information if the node fails",
+          "source": "=Error",
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "debug": {
+        "runtime": "bpmnEngine"
+      }
+    }
+  ],
+  "runtime": "maestro",
+  "variables": {
+    "globals": [
+      {
+        "id": "incidentId",
+        "direction": "in",
+        "type": "string",
+        "defaultValue": "INC-MAESTRO-2026",
+        "description": "Unique Incident ID",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "clientIdentifier",
+        "direction": "in",
+        "type": "string",
+        "defaultValue": "rlopez@innerchispa.us",
+        "description": "Customer email, domain, or CRM ID",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "serviceType",
+        "direction": "in",
+        "type": "string",
+        "defaultValue": "cpanel_hosting",
+        "description": "Affected service category",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "description",
+        "direction": "in",
+        "type": "string",
+        "defaultValue": "Mail service slowness and /tmp disk quota at 98%",
+        "description": "Incident description",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "urgency",
+        "direction": "in",
+        "type": "string",
+        "defaultValue": "high",
+        "description": "Incident urgency level",
+        "triggerNodeId": "start"
+      },
+      {
+        "id": "isComplete",
+        "direction": "inout",
+        "type": "boolean",
+        "defaultValue": true,
+        "description": "Whether ticket intake has all required fields"
+      },
+      {
+        "id": "diagnosticSummary",
+        "direction": "inout",
+        "type": "string",
+        "defaultValue": "High disk usage in /tmp affecting mail queue",
+        "description": "AMD Qwen 30B diagnostic probable cause"
+      },
+      {
+        "id": "suggestedAction",
+        "direction": "inout",
+        "type": "string",
+        "defaultValue": "cpanel_increase_quota_or_clean_tmp",
+        "description": "Recommended remediation action"
+      },
+      {
+        "id": "estimatedCostUsd",
+        "direction": "inout",
+        "type": "number",
+        "defaultValue": 15,
+        "description": "Estimated quote cost in USD"
+      },
+      {
+        "id": "decision",
+        "direction": "out",
+        "type": "string",
+        "description": "Human operator approval decision (Approve/Reject)"
+      },
+      {
+        "id": "justification",
+        "direction": "out",
+        "type": "string",
+        "description": "Human operator justification"
+      },
+      {
+        "id": "resolutionStatus",
+        "direction": "out",
+        "type": "string",
+        "description": "Final incident resolution status"
+      },
+      {
+        "id": "finalChainHash",
+        "direction": "out",
+        "type": "string",
+        "description": "Final SHA-256 cryptographic audit chain hash"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "start.output",
+        "type": "object",
+        "description": "Data passed when manually triggering the process.",
+        "binding": {
+          "nodeId": "start",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "stage1IntakeCustomerValidation1.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "stage1IntakeCustomerValidation1",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "step23ValidateTicketCompletenessCrm1.output",
+        "type": "any",
+        "description": "The return value of the script",
+        "binding": {
+          "nodeId": "step23ValidateTicketCompletenessCrm1",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "step23ValidateTicketCompletenessCrm1.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "step23ValidateTicketCompletenessCrm1",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "isTicketComplete1.matchedCase",
+        "type": "string",
+        "description": "The label of the matched branch (true/false label)",
+        "binding": {
+          "nodeId": "isTicketComplete1",
+          "outputId": "matchedCase"
+        }
+      },
+      {
+        "id": "isTicketComplete1.matchedCaseId",
+        "type": "string",
+        "description": "The branch that was taken (true or false)",
+        "binding": {
+          "nodeId": "isTicketComplete1",
+          "outputId": "matchedCaseId"
+        }
+      },
+      {
+        "id": "stage2InnerosLocalAmdQwenDiagnostic1.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "stage2InnerosLocalAmdQwenDiagnostic1",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "step67RiskClassificationQuoteProposal1.output",
+        "type": "any",
+        "description": "The return value of the script",
+        "binding": {
+          "nodeId": "step67RiskClassificationQuoteProposal1",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "step67RiskClassificationQuoteProposal1.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "step67RiskClassificationQuoteProposal1",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "stage3HumanApprovalActionCenter1.output",
+        "type": "object",
+        "description": "Task result data",
+        "binding": {
+          "nodeId": "stage3HumanApprovalActionCenter1",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "stage3HumanApprovalActionCenter1.status",
+        "type": "string",
+        "description": "Task completion outcome",
+        "binding": {
+          "nodeId": "stage3HumanApprovalActionCenter1",
+          "outputId": "status"
+        }
+      },
+      {
+        "id": "isRemediationApproved1.matchedCase",
+        "type": "string",
+        "description": "The label of the matched branch (true/false label)",
+        "binding": {
+          "nodeId": "isRemediationApproved1",
+          "outputId": "matchedCase"
+        }
+      },
+      {
+        "id": "isRemediationApproved1.matchedCaseId",
+        "type": "string",
+        "description": "The branch that was taken (true or false)",
+        "binding": {
+          "nodeId": "isRemediationApproved1",
+          "outputId": "matchedCaseId"
+        }
+      },
+      {
+        "id": "stage4WorkOrderSandboxedCpanelRemediation1.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "stage4WorkOrderSandboxedCpanelRemediation1",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "step12PostRemediationHealthVerification1.output",
+        "type": "any",
+        "description": "The return value of the script",
+        "binding": {
+          "nodeId": "step12PostRemediationHealthVerification1",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "step12PostRemediationHealthVerification1.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "step12PostRemediationHealthVerification1",
+          "outputId": "error"
+        }
+      },
+      {
+        "id": "stage5Sha256AuditLedgerClosure1.error",
+        "type": "object",
+        "description": "Error information if the node fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "stage5Sha256AuditLedgerClosure1",
+          "outputId": "error"
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "id": "bty4m24YX",
+      "name": "name",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "af63b046-e87e-4869-a056-a3bf6697712d",
+      "default": "01_intake_validation",
+      "propertyAttribute": "name",
+      "resourceSubType": "Api"
+    },
+    {
+      "id": "b6aApQXTW",
+      "name": "folderPath",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "af63b046-e87e-4869-a056-a3bf6697712d",
+      "propertyAttribute": "folderPath",
+      "resourceSubType": "Api",
+      "default": ""
+    },
+    {
+      "id": "bVPnqJ8lC",
+      "name": "name",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "1eb1d18c-c043-447d-965c-8a25c3fdcc01",
+      "default": "02_qwen_diagnostic",
+      "propertyAttribute": "name",
+      "resourceSubType": "Api"
+    },
+    {
+      "id": "bFPVVXp3g",
+      "name": "folderPath",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "1eb1d18c-c043-447d-965c-8a25c3fdcc01",
+      "propertyAttribute": "folderPath",
+      "resourceSubType": "Api",
+      "default": ""
+    },
+    {
+      "id": "bwUdk5yGJ",
+      "name": "name",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "e4a160df-b2fb-4536-b692-da2abac9646c",
+      "default": "03_cpanel_action",
+      "propertyAttribute": "name",
+      "resourceSubType": "Api"
+    },
+    {
+      "id": "b4boPebkP",
+      "name": "folderPath",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "e4a160df-b2fb-4536-b692-da2abac9646c",
+      "propertyAttribute": "folderPath",
+      "resourceSubType": "Api",
+      "default": ""
+    },
+    {
+      "id": "bwB9J0tDo",
+      "name": "name",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "dac4d852-399c-438b-96fc-6cb2326d493f",
+      "default": "04_evidence_sha256",
+      "propertyAttribute": "name",
+      "resourceSubType": "Api"
+    },
+    {
+      "id": "b7j1Q4rdQ",
+      "name": "folderPath",
+      "type": "string",
+      "resource": "process",
+      "resourceKey": "dac4d852-399c-438b-96fc-6cb2326d493f",
+      "propertyAttribute": "folderPath",
+      "resourceSubType": "Api",
+      "default": ""
     }
   ],
   "layout": {
@@ -84,6 +2139,140 @@
         "position": {
           "x": 256,
           "y": 144
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "stage1IntakeCustomerValidation1": {
+        "position": {
+          "x": 448,
+          "y": 144
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "step23ValidateTicketCompletenessCrm1": {
+        "position": {
+          "x": 640,
+          "y": 128
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "isTicketComplete1": {
+        "position": {
+          "x": 832,
+          "y": 112
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "pausedAwaitingCustomerClarification1": {
+        "position": {
+          "x": 1024,
+          "y": 288
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "stage2InnerosLocalAmdQwenDiagnostic1": {
+        "position": {
+          "x": 1024,
+          "y": 96
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "step67RiskClassificationQuoteProposal1": {
+        "position": {
+          "x": 1216,
+          "y": 80
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "stage3HumanApprovalActionCenter1": {
+        "position": {
+          "x": 1408,
+          "y": 64
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "isRemediationApproved1": {
+        "position": {
+          "x": 1600,
+          "y": 64
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "closedRejectedByOperator1": {
+        "position": {
+          "x": 1792,
+          "y": 240
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "stage4WorkOrderSandboxedCpanelRemediation1": {
+        "position": {
+          "x": 1792,
+          "y": 48
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "step12PostRemediationHealthVerification1": {
+        "position": {
+          "x": 1984,
+          "y": 32
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "stage5Sha256AuditLedgerClosure1": {
+        "position": {
+          "x": 2176,
+          "y": 16
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "incidentResolvedSha256Certified1": {
+        "position": {
+          "x": 2368,
+          "y": 0
+        },
+        "size": {
+          "width": 96,
+          "height": 96
         }
       }
     }

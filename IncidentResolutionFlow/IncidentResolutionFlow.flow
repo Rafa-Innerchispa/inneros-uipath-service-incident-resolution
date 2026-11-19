@@ -206,6 +206,7 @@
             "type": "group"
           }
         },
+        "actionCatalogName": "IncidentApprovals",
         "title": "Stage 3: Human Approval (Action Center)",
         "priority": "High"
       },

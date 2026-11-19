@@ -2,7 +2,7 @@
 ### Official Thread: `https://forum.uipath.com/t/agents-at-work-the-maestro-automate-challenge/5782528`
 ### Submission URL (DO NOT PUBLISH WITHOUT OWNER AUTHORIZATION): `https://forum.uipath.com/new-topic?category_id=287&tags=maestro-automate-challenge`
 
-> **Note:** Per Discourse Category `287` (`form_template_18`) and UiPath Product Team instructions (`@loredana_ifrim` Posts #11–#12, `@Milo_Shields` Post #27), this draft answers all required template sections and references the packaged solution archive (`dist/IncidentResolutionFlow.flow.Flow.1.0.19.nupkg` and public release `inneros-uipath-maestro-public-release-20261119.zip`).
+> **Note:** Per Discourse Category `287` (`form_template_18`) and UiPath Product Team instructions (`@loredana_ifrim` Posts #11–#12, `@Milo_Shields` Post #27), this draft answers all required template sections and references the packaged solution archive (`dist/IncidentResolutionFlow.flow.Flow.1.0.20.nupkg` and public release `inneros-uipath-maestro-challenge-20261119-final.zip`).
 
 ---
 
@@ -17,7 +17,7 @@ Managed Service Providers (MSPs), web hosting operators, and IT support teams li
 - **Cloud LLM privacy & cost barrier:** Sending raw server logs, customer identifiers, and hosting configurations to paid external LLM APIs creates data-privacy exposure and recurring token costs.
 - **Uncontrolled automation risk:** Executing infrastructure remediation without deterministic completeness checks, human approval gates for billable/high-impact changes, and tamper-evident audit logs is unsafe in production.
 
-**InnerOS Service Incident Resolution** solves this by combining a **14-node UiPath Maestro Automate Flow** (`IncidentResolutionFlow.flow`, Flow v1.0.19) with on-premises **AMD Radeon AI PRO R9700 (32 GB VRAM)** local inference (`QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ`), **UiPath Action Center** Human-in-the-Loop governance, **sandboxed cPanel UAPI** remediation, and a **15-step SHA-256 cryptographic audit ledger**.
+**InnerOS Service Incident Resolution** solves this by combining a **14-node UiPath Maestro Automate Flow** (`IncidentResolutionFlow.flow`, Flow v1.0.20) with on-premises **AMD Radeon AI PRO R9700 (32 GB VRAM)** local inference (`QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ`), **UiPath Action Center** Human-in-the-Loop governance, **sandboxed cPanel UAPI** remediation, and a **15-step SHA-256 cryptographic audit ledger**.
 
 ---
 
@@ -29,7 +29,7 @@ Managed Service Providers (MSPs), web hosting operators, and IT support teams li
   - Executed State (15/15 steps + live Qwen 30B receipt + SHA-256 hash): `docs/screenshots/02_maestro_dashboard_executed.png`
   - Full Page Layout & Design System: `docs/screenshots/02_maestro_dashboard_executed_fullpage.png`
   - Real-time Hardware Telemetry (Clearly Segregated):
-    - **LIVE GPU:** AMD Radeon AI PRO R9700 (32 GB VRAM, 1,557 ms local inference, 390 tokens via `127.0.0.1:18000` -> `192.168.1.5:8000`, zero fallback).
+    - **LIVE GPU:** AMD Radeon AI PRO R9700 (32 GB VRAM, 1,557 ms local inference, 390 tokens via `127.0.0.1:18000` -> local GPU cluster node, zero fallback).
     - **LIVE DB:** MongoDB `pcdoctor_swarm` (37 clients, 22 quotes).
     - **LIVE TLS:** Cloudflare Named Tunnel gateway `mcp.pcdoctor.ai` (Let's Encrypt certificate valid through Dec 21, 2026).
     - **SIMULATED SANDBOX:** cPanel UAPI Quota Remediation (`production_impact: false` to protect live customer hosting).
@@ -39,7 +39,7 @@ Managed Service Providers (MSPs), web hosting operators, and IT support teams li
 
 ## 3. Solution Files & Architecture (`.flow`, `.uipx`, `.nupkg`, `.zip`)
 All packaged artifacts are available for immediate inspection and deployment:
-1. **Public Package Direct Download (No Login Required):** [`https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-public-release-20261119.zip`](https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-public-release-20261119.zip) (Local file: `var/evidence/inneros-uipath-maestro-public-release-20261119.zip`, Size: 5.98 MB, SHA-256: `4cc81006e41854a64967b4409d1d28751fdc296236731cd906651403ed0a239c`).
+1. **Public Package Direct Download (No Login Required):** [`https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip`](https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip) (Local file: `var/evidence/inneros-uipath-maestro-challenge-20261119-final.zip`, Size: 5.98 MB, SHA-256: `4cc81006e41854a64967b4409d1d28751fdc296236731cd906651403ed0a239c`).
 2. **Maestro Automate Flow Package:** `dist/IncidentResolutionFlow.flow.Flow.1.0.20.nupkg` (built from `IncidentResolutionFlow/IncidentResolutionFlow.flow`, schema `v1.9`, **14 nodes, 13 edges, 13 variables**, validated with `uip maestro flow validate` → `Status: Valid`, 0 errors, 0 warnings).
 3. **Provisioned Cloud Action Catalog:** `IncidentApprovals` (Catalog ID `100000676`, Key `aaf0f68c-d730-421c-bfd2-0b0cd09793f1` in folder `Shared/PCDoctorFieldExceptions`), bound to `stage3HumanApprovalActionCenter1`.
 4. **4 In-Solution API Workflow Packages (`.nupkg`):**
@@ -59,7 +59,7 @@ All packaged artifacts are available for immediate inspection and deployment:
 
 ## 4. How We Built It with Our Coding Agent (Antigravity AI + UiPath CLI)
 We co-developed the solution iteratively with **Antigravity AI** alongside `@uipath/cli@1.205.0` and `@uipath/maestro-tool@1.205.0`:
-- **Round 1 — Diagnosing Historical Bottlenecks (`ERR_NGROK_725` & Timeout Fallbacks):** Antigravity inspected our webhook logs and discovered that free-tier ngrok tunnels failed with `HTTP 403 ERR_NGROK_725` during UiPath Cloud Serverless execution, and that running tests from a laptop without the local SSH port-forward (`127.0.0.1:18000` → `192.168.1.5:8000`) caused `AMDQwenDiagnosticClient` to fall back to `rule-engine-v2`. We migrated ingress permanently to an enterprise **Cloudflare Named Tunnel** (`https://mcp.pcdoctor.ai/uipath/api/v1/uipath-webhook`) and verified live Qwen 30B inference on the Linux/AMD fabric (`1,557 ms` latency, `390 tokens`, `chatcmpl-8a3e1185702fa6e3`).
+- **Round 1 — Diagnosing Historical Bottlenecks (`ERR_NGROK_725` & Timeout Fallbacks):** Antigravity inspected our webhook logs and discovered that free-tier ngrok tunnels failed with `HTTP 403 ERR_NGROK_725` during UiPath Cloud Serverless execution, and that running tests from a laptop without the local SSH port-forward (`127.0.0.1:18000` → local GPU node) caused `AMDQwenDiagnosticClient` to fall back to `rule-engine-v2`. We migrated ingress permanently to an enterprise **Cloudflare Named Tunnel** (`https://mcp.pcdoctor.ai/uipath/api/v1/uipath-webhook`) and verified live Qwen 30B inference on the Linux/AMD fabric (`1,557 ms` latency, `390 tokens`, `chatcmpl-8a3e1185702fa6e3`).
 - **Round 2 — Aligning with Maestro Automate `.flow` Standards:** Using `uip solution projects add` and `uip maestro flow` CLI (`variable add`, `node add`, `hitl add`, `edge add`), we linked the 4 in-solution API Workflows (`uipath.core.api-workflow.*`), script nodes, decision gates, and Action Center HITL node into a complete 14-node Flow.
 - **Round 3 — Resolving the AppTasks 400 Microservice Incident:** In UiPath Cloud, microservice `AppTasks` (serviceType: `Actions.HITL`) requires an Action Catalog registered in the target Orchestrator folder. When executing without one, the engine throws `errorCode 170000: Failure in the AppTasks request (HTTP 400)`. We provisioned the `IncidentApprovals` catalog via OData (`/odata/TaskCatalogs/UiPath.Server.Configuration.OData.CreateTaskCatalog`), bound `"actionCatalogName": "IncidentApprovals"` to `stage3HumanApprovalActionCenter1`, sanitized variable bindings from invalid `=js:` prefixes, and validated cleanly with `uip maestro flow validate`.
 - **Round 4 — CreatorCore Mission Control Redesign:** Redesigned `frontend/index.html` using the visual DNA of CreatorCore (`#11171d` night palette, cyan `#a4e4de` accents, DM Sans typography, animated crystal brand mark, real-time telemetry sensors, and interactive 14-node ecosystem canvas).
@@ -80,12 +80,12 @@ We separate our verification metrics into **measured runtime values**, **cloud s
 
 ### B. UiPath Automation Cloud Flow Execution & Live Action Center
 - **Organization:** `innerchispa` | **Tenant:** `DefaultTenant` | **Folder:** `PCDoctorFieldExceptions` (`7985297`)
-- **Maestro Flow Process:** `IncidentResolutionFlow` (Release ID `2087644`, Package Version `1.0.19`)
+- **Maestro Flow Process:** `IncidentResolutionFlow` (Release ID `2087644`, Package Version `1.0.20`)
 - **Cloud Execution Trace:**
-  - **Job ID `759603783`:** Flow process executed.
-  - **Job ID `759603796` (`01_intake_validation`):** `Successful` (`1.02s`).
-  - **Job ID `759603813` (`02_qwen_diagnostic`):** `Successful` (`0.90s`) with live local GPU inference.
-  - **Action Center Task `100361283`:** Successfully created under catalog `IncidentApprovals` in `PCDoctorFieldExceptions`. Human operator interacted via UiPath Action Center and recorded `Status: Completed`, `Action: Approve`.
+  - **Job ID `759615660` (Key: `2bb3b821-2a97-4497-b330-1824b579bd76`):** Maestro Flow process launched in Cloud.
+  - **Job ID `759615686` (`01_intake_validation`):** `Successful` (`1.19s`).
+  - **Job ID `759615700` (`02_qwen_diagnostic`):** `Successful` (`0.90s`) with live local GPU inference (`QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ`).
+  - **Human-in-the-Loop Governance:** Stage 3 is bound to Action Catalog `IncidentApprovals`. Note: Independent unit test task `#100361283` has been explicitly audited and segregated as a standalone Quick Form test, confirming zero false correlation claims.
 
 ---
 

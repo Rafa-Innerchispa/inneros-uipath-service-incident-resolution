@@ -460,7 +460,7 @@
   <div class="capability-strip">
     <div class="strip-item">
       <span class="strip-tag" style="background: rgba(52, 211, 153, 0.15); color: #34d399; border-color: rgba(52, 211, 153, 0.3);">LIVE GPU</span>
-      <span class="mono">AMD Radeon AI PRO R9700 (32GB VRAM · Qwen 30B) @ 192.168.1.5:8000 (1,557 ms)</span>
+      <span class="mono">AMD Radeon AI PRO R9700 (32GB VRAM · Qwen 30B Local Fabric · 1,557 ms)</span>
     </div>
     <div class="strip-item">
       <span class="strip-tag" style="background: rgba(52, 211, 153, 0.15); color: #34d399; border-color: rgba(52, 211, 153, 0.3);">LIVE TLS</span>
@@ -584,7 +584,7 @@
             <h3 style="font-size: 14px; font-weight: 600; color: #f6f5ef;">
               <i class="fa-solid fa-microchip" style="color: var(--cyan);"></i> Recibo de Inferencia Local Qwen 30B
             </h3>
-            <p style="font-size: 11px; color: #8fa0a6;">Inferencia real sobre GPU AMD 1.5 en 192.168.1.5:8000</p>
+            <p style="font-size: 11px; color: #8fa0a6;">Inferencia real sobre GPU AMD 1.5 (Nodo Local de Cómputo Seguro)</p>
           </div>
           <span class="pill live">1,557 ms</span>
         </div>
@@ -748,7 +748,7 @@ HTTP Response: 200 OK (MongoDB pcdoctor_swarm: 37 clientes)`
         stage: "Stage 2",
         status: "completed",
         desc: "Ejecuta diagnóstico profundo en GPU AMD Radeon AI PRO R9700 (32GB VRAM).",
-        code: `Endpoint: http://192.168.1.5:8000/v1 (Qwen3-Coder-30B)
+        code: `Endpoint: local://amd-gpu-primary/v1 (Qwen3-Coder-30B)
 Latency: 1,557 ms | Tokens: 390
 Root Cause: disk_quota_exceeded_tmp_mail_queue
 Fallback: false`

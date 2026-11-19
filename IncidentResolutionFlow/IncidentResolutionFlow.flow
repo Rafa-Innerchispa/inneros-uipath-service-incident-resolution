@@ -127,49 +127,42 @@
         "label": "Stage 3: Human Approval (Action Center)"
       },
       "inputs": {
-        "type": "quick",
         "schema": {
-          "id": "0e772085-3fc4-4458-9c19-253fb4243c69",
           "fields": [
             {
               "id": "incidentid",
               "label": "incidentId",
               "type": "text",
               "direction": "input",
-              "binding": "=js:$vars.start.output.incidentId",
-              "value": "=js:$vars.start.output.incidentId"
+              "binding": "$vars.start.output.incidentId"
             },
             {
               "id": "clientidentifier",
               "label": "clientIdentifier",
               "type": "text",
               "direction": "input",
-              "binding": "=js:$vars.start.output.clientIdentifier",
-              "value": "=js:$vars.start.output.clientIdentifier"
+              "binding": "$vars.start.output.clientIdentifier"
             },
             {
               "id": "diagnosticsummary",
               "label": "diagnosticSummary",
               "type": "text",
               "direction": "input",
-              "binding": "=js:$vars.diagnosticSummary",
-              "value": "=js:$vars.diagnosticSummary"
+              "binding": "$vars.diagnosticSummary"
             },
             {
               "id": "suggestedaction",
               "label": "suggestedAction",
               "type": "text",
               "direction": "input",
-              "binding": "=js:$vars.suggestedAction",
-              "value": "=js:$vars.suggestedAction"
+              "binding": "$vars.suggestedAction"
             },
             {
               "id": "estimatedcostusd",
               "label": "estimatedCostUsd",
               "type": "text",
               "direction": "input",
-              "binding": "=js:String($vars.estimatedCostUsd)",
-              "value": "=js:String($vars.estimatedCostUsd)"
+              "binding": "$vars.estimatedCostUsd"
             },
             {
               "id": "decision",
@@ -210,8 +203,7 @@
           ],
           "connections": {},
           "assignee": {
-            "type": "staticEmail",
-            "value": "rlopez@innerchispa.us"
+            "type": "group"
           }
         },
         "title": "Stage 3: Human Approval (Action Center)",

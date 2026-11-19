@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "02_qwen_diagnostic",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "a56084ec-7d5d-47f2-8008-c935a0adf0c8",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "02_qwen_diagnostic"
+    },
+    "locks": [],
+    "key": "10f8f061-2e43-48b4-b6e4-bd0b55d906cf",
+    "files": []
+  }
+}

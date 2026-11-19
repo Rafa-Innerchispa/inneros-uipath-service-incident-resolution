@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "04_evidence_sha256",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "9efc28a8-2ed0-4ac8-bb98-c3ddc490bfcd",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "04_evidence_sha256"
+    },
+    "locks": [],
+    "key": "f5d72ee7-960c-4e0c-9d73-7457227ad770",
+    "files": []
+  }
+}

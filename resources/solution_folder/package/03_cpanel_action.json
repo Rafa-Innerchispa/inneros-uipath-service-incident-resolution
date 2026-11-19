@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "03_cpanel_action",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "493ff4e7-5bb3-4b62-94ce-e05a5a9d5718",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "03_cpanel_action"
+    },
+    "locks": [],
+    "key": "84d11d07-ea48-49f4-96bb-2d06064158bb",
+    "files": []
+  }
+}

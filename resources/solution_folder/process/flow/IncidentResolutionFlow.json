@@ -1,0 +1,120 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "IncidentResolutionFlow",
+    "kind": "process",
+    "type": "flow",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "96853a58-d073-4bc7-9b0c-2a5a5641d816",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "IncidentResolutionFlow"
+      }
+    ],
+    "runtimeDependencies": [
+      {
+        "bindingType": "process",
+        "bindingKey": "af63b046-e87e-4869-a056-a3bf6697712d",
+        "bindingValues": {
+          "folderPath": {
+            "defaultValue": "",
+            "isExpression": false
+          },
+          "name": {
+            "defaultValue": "01_intake_validation",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "Stage 1: Intake & Customer Validation",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Process"
+      },
+      {
+        "bindingType": "process",
+        "bindingKey": "1eb1d18c-c043-447d-965c-8a25c3fdcc01",
+        "bindingValues": {
+          "folderPath": {
+            "defaultValue": "",
+            "isExpression": false
+          },
+          "name": {
+            "defaultValue": "02_qwen_diagnostic",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "Stage 2: InnerOS & Local AMD Qwen Diagnostic",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Process"
+      },
+      {
+        "bindingType": "process",
+        "bindingKey": "e4a160df-b2fb-4536-b692-da2abac9646c",
+        "bindingValues": {
+          "folderPath": {
+            "defaultValue": "",
+            "isExpression": false
+          },
+          "name": {
+            "defaultValue": "03_cpanel_action",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "Stage 4: Work Order & Sandboxed cPanel Remediation",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Process"
+      },
+      {
+        "bindingType": "process",
+        "bindingKey": "dac4d852-399c-438b-96fc-6cb2326d493f",
+        "bindingValues": {
+          "folderPath": {
+            "defaultValue": "",
+            "isExpression": false
+          },
+          "name": {
+            "defaultValue": "04_evidence_sha256",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "Stage 5: SHA-256 Audit Ledger & Closure",
+          "bindingsVersion": "2.2",
+          "solutionsSupport": "true"
+        },
+        "resourceKind": "Process"
+      }
+    ],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "runtimeProfile": "Standard",
+      "type": "Flow",
+      "name": "IncidentResolutionFlow",
+      "package": {
+        "key": "03ab4ee8-ab32-45a4-bfb6-0700c788ba02"
+      },
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180
+    },
+    "locks": [],
+    "key": "94f6ee4a-1112-49ef-a726-e7be41fc535f",
+    "files": []
+  }
+}

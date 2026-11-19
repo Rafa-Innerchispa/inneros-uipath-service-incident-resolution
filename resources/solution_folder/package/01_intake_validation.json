@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "01_intake_validation",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "bd3b279a-0ae6-4f99-8d76-2acbc2832ac5",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "01_intake_validation"
+    },
+    "locks": [],
+    "key": "29a60504-103b-4069-9351-97eb7f68bdd3",
+    "files": []
+  }
+}

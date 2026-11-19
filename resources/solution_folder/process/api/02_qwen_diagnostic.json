@@ -1,0 +1,41 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "02_qwen_diagnostic",
+    "kind": "process",
+    "type": "api",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "a56084ec-7d5d-47f2-8008-c935a0adf0c8",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "02_qwen_diagnostic"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Api",
+      "name": "02_qwen_diagnostic",
+      "package": {
+        "key": "10f8f061-2e43-48b4-b6e4-bd0b55d906cf"
+      },
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180,
+      "entryPoints": "{\n  \"$schema\": \"https://cloud.uipath.com/draft/2024-12/entry-point\",\n  \"$id\": \"entry-points.json\",\n  \"entryPoints\": [\n    {\n      \"filePath\": \"content/Workflow.json\",\n      \"uniqueId\": \"9d8a1540-797a-4eaa-b6b6-d60957ed4689\",\n      \"type\": \"Api\",\n      \"input\": null,\n      \"output\": null\n    }\n  ]\n}\n",
+      "entryPointName": "content/Workflow.json",
+      "entryPointUniqueId": "9d8a1540-797a-4eaa-b6b6-d60957ed4689"
+    },
+    "locks": [],
+    "key": "1eb1d18c-c043-447d-965c-8a25c3fdcc01",
+    "files": []
+  }
+}

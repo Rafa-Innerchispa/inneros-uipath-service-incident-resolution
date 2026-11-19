@@ -1,0 +1,41 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "03_cpanel_action",
+    "kind": "process",
+    "type": "api",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "493ff4e7-5bb3-4b62-94ce-e05a5a9d5718",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "03_cpanel_action"
+      }
+    ],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "type": "Api",
+      "name": "03_cpanel_action",
+      "package": {
+        "key": "84d11d07-ea48-49f4-96bb-2d06064158bb"
+      },
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180,
+      "entryPoints": "{\n  \"$schema\": \"https://cloud.uipath.com/draft/2024-12/entry-point\",\n  \"$id\": \"entry-points.json\",\n  \"entryPoints\": [\n    {\n      \"filePath\": \"content/Workflow.json\",\n      \"uniqueId\": \"e543e540-9026-4e3f-83a8-66f3cc3c161d\",\n      \"type\": \"Api\",\n      \"input\": null,\n      \"output\": null\n    }\n  ]\n}\n",
+      "entryPointName": "content/Workflow.json",
+      "entryPointUniqueId": "e543e540-9026-4e3f-83a8-66f3cc3c161d"
+    },
+    "locks": [],
+    "key": "e4a160df-b2fb-4536-b692-da2abac9646c",
+    "files": []
+  }
+}

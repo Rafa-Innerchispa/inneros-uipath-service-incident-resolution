@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "IncidentResolutionFlow",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "96853a58-d073-4bc7-9b0c-2a5a5641d816",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "IncidentResolutionFlow"
+    },
+    "locks": [],
+    "key": "03ab4ee8-ab32-45a4-bfb6-0700c788ba02",
+    "files": []
+  }
+}

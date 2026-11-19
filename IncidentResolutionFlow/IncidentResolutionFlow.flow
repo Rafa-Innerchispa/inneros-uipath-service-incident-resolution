@@ -198,17 +198,19 @@
         },
         "recipient": {
           "channels": [
-            "Email",
             "ActionCenter"
           ],
           "connections": {},
           "assignee": {
-            "type": "group"
+            "type": "user",
+            "value": "rafagye@gmail.com"
           }
         },
         "actionCatalogName": "IncidentApprovals",
         "title": "Stage 3: Human Approval (Action Center)",
-        "priority": "High"
+        "priority": "High",
+        "type": "quick",
+        "taskCatalogName": "IncidentApprovals"
       },
       "outputs": {
         "output": {

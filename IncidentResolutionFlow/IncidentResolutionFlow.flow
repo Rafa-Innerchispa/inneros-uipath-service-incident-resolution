@@ -120,11 +120,11 @@
       }
     },
     {
-      "id": "stage3HumanApprovalActionCenter1",
+      "id": "quickApproval1",
       "type": "uipath.human-in-the-loop.quick-form",
       "typeVersion": "1.0",
       "display": {
-        "label": "Stage 3: Human Approval (Action Center)"
+        "label": "Quick Approval"
       },
       "inputs": {
         "type": "quick",
@@ -184,7 +184,7 @@
           "description": "Task completion outcome"
         }
       },
-      "uniqueId": "aadaeb82-a902-4a8e-b54b-1e5f67a7b173"
+      "uniqueId": "a1c7a1cf-2dc7-4443-a0b8-f2a6abcb57ad"
     },
     {
       "id": "isRemediationApproved1",
@@ -196,7 +196,7 @@
       "inputs": {
         "trueLabel": "Approved",
         "falseLabel": "Rejected",
-        "expression": "=js:$vars.stage3HumanApprovalActionCenter1.status === \"Approve\""
+        "expression": "=js:$vars.quickApproval1.status === \"Approve\""
       }
     },
     {
@@ -230,7 +230,7 @@
         },
         "decision": {
           "type": "string",
-          "source": "=js:$vars.stage3HumanApprovalActionCenter1.status",
+          "source": "=js:$vars.quickApproval1.status",
           "var": "decision"
         },
         "justification": {
@@ -310,7 +310,7 @@
         },
         "decision": {
           "type": "string",
-          "source": "=js:$vars.stage3HumanApprovalActionCenter1.status",
+          "source": "=js:$vars.quickApproval1.status",
           "var": "decision"
         },
         "justification": {
@@ -375,15 +375,15 @@
       "targetPort": "input"
     },
     {
-      "id": "step67RiskClassificationQuoteProposal1-success-stage3HumanApprovalActionCenter1-input",
+      "id": "step67RiskClassificationQuoteProposal1-success-quickApproval1-input",
       "sourceNodeId": "step67RiskClassificationQuoteProposal1",
       "sourcePort": "success",
-      "targetNodeId": "stage3HumanApprovalActionCenter1",
+      "targetNodeId": "quickApproval1",
       "targetPort": "input"
     },
     {
-      "id": "stage3HumanApprovalActionCenter1-completed-isRemediationApproved1-input",
-      "sourceNodeId": "stage3HumanApprovalActionCenter1",
+      "id": "quickApproval1-completed-isRemediationApproved1-input",
+      "sourceNodeId": "quickApproval1",
       "sourcePort": "completed",
       "targetNodeId": "isRemediationApproved1",
       "targetPort": "input"
@@ -1119,7 +1119,7 @@
         "approval"
       ],
       "display": {
-        "label": "Stage 3: Human Approval (Action Center)",
+        "label": "Quick Approval",
         "icon": "users",
         "shape": "square"
       },
@@ -1585,30 +1585,6 @@
         "type": "number",
         "defaultValue": 15,
         "description": "Estimated quote cost in USD"
-      },
-      {
-        "id": "decision",
-        "direction": "out",
-        "type": "string",
-        "description": "Human operator approval decision (Approve/Reject)"
-      },
-      {
-        "id": "justification",
-        "direction": "out",
-        "type": "string",
-        "description": "Human operator justification"
-      },
-      {
-        "id": "resolutionStatus",
-        "direction": "out",
-        "type": "string",
-        "description": "Final incident resolution status"
-      },
-      {
-        "id": "finalChainHash",
-        "direction": "out",
-        "type": "string",
-        "description": "Final SHA-256 cryptographic audit chain hash"
       }
     ],
     "nodes": [
@@ -1830,20 +1806,20 @@
         }
       },
       {
-        "id": "stage3HumanApprovalActionCenter1.output",
+        "id": "quickApproval1.output",
         "type": "object",
         "description": "Task result data",
         "binding": {
-          "nodeId": "stage3HumanApprovalActionCenter1",
+          "nodeId": "quickApproval1",
           "outputId": "output"
         }
       },
       {
-        "id": "stage3HumanApprovalActionCenter1.status",
+        "id": "quickApproval1.status",
         "type": "string",
         "description": "Task completion outcome",
         "binding": {
-          "nodeId": "stage3HumanApprovalActionCenter1",
+          "nodeId": "quickApproval1",
           "outputId": "status"
         }
       },
@@ -2159,16 +2135,6 @@
           "height": 96
         }
       },
-      "stage3HumanApprovalActionCenter1": {
-        "position": {
-          "x": 1408,
-          "y": 64
-        },
-        "size": {
-          "width": 96,
-          "height": 96
-        }
-      },
       "isRemediationApproved1": {
         "position": {
           "x": 1600,
@@ -2223,6 +2189,16 @@
         "position": {
           "x": 2368,
           "y": 0
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        }
+      },
+      "quickApproval1": {
+        "position": {
+          "x": 1408,
+          "y": 64
         },
         "size": {
           "width": 96,

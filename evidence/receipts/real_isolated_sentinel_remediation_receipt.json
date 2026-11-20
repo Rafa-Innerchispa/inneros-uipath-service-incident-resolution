@@ -1,0 +1,137 @@
+{
+  "demonstration_id": "DEMO-HOSTING-REAL-1795152168",
+  "scenario": "REAL_ISOLATED_HOSTING_REMEDIATION",
+  "target_url": "https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json",
+  "domain": "innerchispa.us",
+  "execution_mode": "LIVE_TEST",
+  "production_impact": false,
+  "before_http_status": 404,
+  "after_http_status": 200,
+  "server_telemetry": {
+    "quota_limit_mb": 81920,
+    "quota_used_mb": 52627.23,
+    "inodes_used": 522600,
+    "server": "LiteSpeed"
+  },
+  "qwen_diagnosis": {
+    "model": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ",
+    "latency_ms": 1878,
+    "suggested_action": "cpanel_increase_quota_or_clean_tmp"
+  },
+  "hitl_approval": {
+    "operator": "rlopez@innerchispa.us",
+    "decision": "Approve",
+    "justification": "Autorizada la creaci\u00f3n del recurso centinela en carpeta de pruebas aislada /uipath_sentinel_test/ sin impacto en producci\u00f3n."
+  },
+  "final_chain_hash": "b6a512169529f8523dbb18df520835a7d5a61d782f9e767419488fdc76753de8",
+  "steps_count": 5,
+  "audit_chain": [
+    {
+      "step": 1,
+      "name": "Initial State & Server Telemetry",
+      "quota": {
+        "megabytes_remain": 29292.77,
+        "inode_limit": "0",
+        "megabytes_used": 52627.23,
+        "under_inode_limit": "1",
+        "under_quota_overall": "1",
+        "backup_warning_threshold_pct": 90,
+        "inodes_used": 522600,
+        "inodes_remain": "0",
+        "under_backup_threshold": 1,
+        "megabyte_limit": 81920,
+        "under_megabyte_limit": "1"
+      },
+      "probe": {
+        "url": "https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json",
+        "status_code": 404,
+        "server": "LiteSpeed",
+        "content_type": "text/html",
+        "latency_ms": 294,
+        "body": null,
+        "healthy": false,
+        "timestamp": "2026-11-20T05:22:44Z"
+      },
+      "timestamp": "2026-11-20T05:22:44Z",
+      "step_hash": "1a375ba95ffdde173b5ca49dfea2816ba350d96b29a2ad7dc7e0f059607bce86"
+    },
+    {
+      "step": 2,
+      "name": "Local Qwen 30B Diagnostic Inference",
+      "model": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ",
+      "source": "amd_1.5_qwen_local",
+      "latency_ms": 1878,
+      "diagnostic": {
+        "probable_cause": "El recurso sentinel especificado no existe en el servidor, lo que indica una posible configuraci\u00f3n incorrecta del endpoint de monitoreo o una falla en la implementaci\u00f3n del servicio de salud.",
+        "technical_category": "disk_quota",
+        "classification": "requires_approval",
+        "suggested_action": "cpanel_increase_quota_or_clean_tmp",
+        "estimated_resolution_minutes": 30,
+        "requires_quote": true,
+        "estimated_cost_usd": 15.0
+      },
+      "timestamp": "2026-11-20T05:22:46Z",
+      "prev_hash": "1a375ba95ffdde173b5ca49dfea2816ba350d96b29a2ad7dc7e0f059607bce86",
+      "step_hash": "58adc37a135fb40ec65e8e9ebcb653d0a8ed867e2baf25388407849af3345cf0"
+    },
+    {
+      "task_title": "Autorizaci\u00f3n de Remediaci\u00f3n de Sentinel en Hosting Aislado",
+      "target_account": "pcdoctor",
+      "target_domain": "innerchispa.us",
+      "target_path": "/home/pcdoctor/public_html/innerchispa.us/uipath_sentinel_test/sentinel_status.json",
+      "isolation_verified": true,
+      "production_impact": false,
+      "action": "deploy_isolated_sentinel_resource",
+      "operator": "rlopez@innerchispa.us",
+      "decision": "Approve",
+      "justification": "Autorizada la creaci\u00f3n del recurso centinela en carpeta de pruebas aislada /uipath_sentinel_test/ sin impacto en producci\u00f3n.",
+      "timestamp": "2026-11-20T05:22:46Z",
+      "prev_hash": "58adc37a135fb40ec65e8e9ebcb653d0a8ed867e2baf25388407849af3345cf0",
+      "step": 3,
+      "step_hash": "12140d4bfe5d379daa6e291eb8e4d36d7e51933b0dec286ea68f1f0f4ff35579"
+    },
+    {
+      "step": 4,
+      "name": "cPanel UAPI Isolated Resource Creation",
+      "mkdir_result": "mkdir",
+      "save_status": {
+        "status": 1,
+        "messages": null,
+        "metadata": {},
+        "data": {
+          "to_charset": "utf-8",
+          "path": "/home/pcdoctor/public_html/innerchispa.us/uipath_sentinel_test/sentinel_status.json",
+          "from_charset": "utf-8"
+        },
+        "errors": null,
+        "warnings": null
+      },
+      "file_path": "/home/pcdoctor/public_html/innerchispa.us/uipath_sentinel_test/sentinel_status.json",
+      "timestamp": "2026-11-20T05:22:47Z",
+      "prev_hash": "12140d4bfe5d379daa6e291eb8e4d36d7e51933b0dec286ea68f1f0f4ff35579",
+      "step_hash": "09aa803cae012caef6715c47d6e8662e75b47955177934cb002402f3d2bdd75a"
+    },
+    {
+      "step": 5,
+      "name": "Post-Remediation Verification & Audit Closure",
+      "post_probe": {
+        "url": "https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json",
+        "status_code": 200,
+        "server": "LiteSpeed",
+        "content_type": "application/json",
+        "latency_ms": 224,
+        "body": "{\n  \"service\": \"inneros-uipath-sentinel\",\n  \"status\": \"HEALTHY\",\n  \"environment\": \"isolated_lab_test\",\n  \"domain\": \"innerchispa.us\",\n  \"managed_by\": \"UiPath Maestro + AMD Qwen 30B\",\n  \"deployed_at\": \"2026-11-20T05:22:47Z\",\n  \"operator_approved\": true,\n  \"remediation_type\": \"automated_sentinel_restoration\",\n  \"server_quota_mb\": 52627.23,\n  \"authorization_receipt\": \"12140d4bfe5d379daa6e291eb8e4d36d7e51933b0dec286ea68f1f0f4ff35579\"\n}",
+        "healthy": true,
+        "timestamp": "2026-11-20T05:22:48Z"
+      },
+      "before_status": 404,
+      "after_status": 200,
+      "status_transition": "HTTP 404 -> HTTP 200",
+      "response_time_ms": 224,
+      "timestamp": "2026-11-20T05:22:48Z",
+      "prev_hash": "09aa803cae012caef6715c47d6e8662e75b47955177934cb002402f3d2bdd75a",
+      "step_hash": "b6a512169529f8523dbb18df520835a7d5a61d782f9e767419488fdc76753de8"
+    }
+  ],
+  "completed_at": "2026-11-20T05:22:48Z"
+}

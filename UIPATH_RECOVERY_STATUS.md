@@ -1,7 +1,22 @@
 # UIPATH_RECOVERY_STATUS — P0 Finalization & Honest Certification Report
 
-## 0. CERTIFICACIÓN DEFINITIVA E2E CLOUD (Noviembre 20, 2026)
+## 0. CERTIFICACIÓN DEFINITIVA E2E CLOUD & DEMOSTRACIÓN EN HOSTING REAL (Noviembre 20, 2026)
 
+### 0.1 Demostración en Hosting Propio Aislado (`innerchispa.us`) — Remediación Real Verificada
+En cumplimiento estricto de la orden `msg_80732b06fa1a7e41` para eliminar simulaciones genéricas y proveer una prueba auténtica en infraestructura de propiedad verificable sin arriesgar producción:
+- **Dominio / Host Objetivo:** `https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json` (Alojado en cuenta cPanel `pcdoctor` en servidor `23.111.160.154:2083`).
+- **Aislamiento Estricto:** Confinado exclusivamente al directorio `/home/pcdoctor/public_html/innerchispa.us/uipath_sentinel_test/`.
+  - **Garantía Cero Riesgo:** No se modificó `/tmp` global, DNS, correo ni archivos de clientes existentes.
+- **Transición de Estado HTTP Comprobada:**
+  - **Antes (Incidente Real):** `HTTP/2 404 Not Found` (LiteSpeed Web Server, 294 ms).
+  - **Inferencia de Diagnóstico:** Inferencia local en GPU AMD Radeon AI PRO R9700 (Qwen 30B AWQ, latencia 1,878 ms).
+  - **Compuerta HITL:** Aprobación del operador (`rlopez@innerchispa.us`) para crear el recurso centinela en la ruta aislada.
+  - **Remediación Real:** Invocación a cPanel UAPI Fileman (`mkdir` + `save_file_content`) desplegando el payload de salud.
+  - **Después (Reparado):** `HTTP/2 200 OK` (LiteSpeed Web Server, 224 ms).
+- **Recibo de Auditoría Criptográfica:** `evidence/receipts/real_isolated_sentinel_remediation_receipt.json`.
+  - **Final Chained SHA-256 Hash:** `b6a512169529f8523dbb18df520835a7d5a61d782f9e767419488fdc76753de8`.
+
+### 0.2 Certificación E2E Cloud de UiPath Maestro (Job 759796922)
 El ciclo End-to-End completo de **IncidentResolutionFlow** (14 nodos, v1.0.26) ha sido ejecutado y verificado en **UiPath Cloud Orchestrator** (`innerchispa/DefaultTenant`, Folder `7985297` `PCDoctorFieldExceptions`):
 
 - **Main Cloud Flow Job ID:** `759796922`

@@ -32,7 +32,7 @@
         "label": "Step 2-3: Validate Ticket Completeness & CRM"
       },
       "inputs": {
-        "script": "const valid = Boolean($vars.start.output.clientIdentifier && $vars.start.output.description && $vars.start.output.urgency);\nreturn { isComplete: valid, validatedAt: new Date().toISOString() };"
+        "script": "const out = ($vars.start && $vars.start.output) ? $vars.start.output : {};\nconst isComp = Boolean(out.clientIdentifier && out.description && out.urgency);\nreturn { isComplete: isComp, validatedAt: new Date().toISOString() };"
       }
     },
     {
@@ -116,7 +116,7 @@
         "label": "Step 6-7: Risk Classification & Quote Proposal"
       },
       "inputs": {
-        "script": "return {\n  classification: 'requires_approval',\n  requiresQuote: true,\n  estimatedCostUsd: $vars.estimatedCostUsd || 15.0,\n  proposalGeneratedAt: new Date().toISOString()\n};"
+        "script": "return {\n  classification: 'requires_approval',\n  requiresQuote: true,\n  estimatedCostUsd: 15.0,\n  proposalGeneratedAt: new Date().toISOString()\n};"
       }
     },
     {
@@ -127,56 +127,17 @@
         "label": "Stage 3: Human Approval (Action Center)"
       },
       "inputs": {
+        "type": "quick",
+        "title": "Quick Approval",
         "schema": {
+          "id": "1d158923-0f7c-4a68-b76a-6e102d11652d",
           "fields": [
             {
-              "id": "incidentid",
-              "label": "incidentId",
-              "type": "text",
-              "direction": "input",
-              "binding": "$vars.start.output.incidentId"
-            },
-            {
-              "id": "clientidentifier",
-              "label": "clientIdentifier",
-              "type": "text",
-              "direction": "input",
-              "binding": "$vars.start.output.clientIdentifier"
-            },
-            {
-              "id": "diagnosticsummary",
-              "label": "diagnosticSummary",
-              "type": "text",
-              "direction": "input",
-              "binding": "$vars.diagnosticSummary"
-            },
-            {
-              "id": "suggestedaction",
-              "label": "suggestedAction",
-              "type": "text",
-              "direction": "input",
-              "binding": "$vars.suggestedAction"
-            },
-            {
-              "id": "estimatedcostusd",
-              "label": "estimatedCostUsd",
-              "type": "text",
-              "direction": "input",
-              "binding": "$vars.estimatedCostUsd"
-            },
-            {
               "id": "decision",
-              "label": "decision",
-              "type": "text",
+              "label": "Decision",
+              "type": "string",
               "direction": "output",
               "required": true
-            },
-            {
-              "id": "justification",
-              "label": "justification",
-              "type": "text",
-              "direction": "output",
-              "required": false
             }
           ],
           "outcomes": [
@@ -192,25 +153,22 @@
               "name": "Reject",
               "type": "string",
               "isPrimary": false,
-              "action": "End"
+              "action": "Continue"
             }
           ]
         },
         "recipient": {
           "channels": [
+            "Email",
             "ActionCenter"
           ],
           "connections": {},
           "assignee": {
-            "type": "user",
+            "type": "staticEmail",
             "value": "rafagye@gmail.com"
           }
         },
-        "actionCatalogName": "IncidentApprovals",
-        "title": "Stage 3: Human Approval (Action Center)",
-        "priority": "High",
-        "type": "quick",
-        "taskCatalogName": "IncidentApprovals"
+        "priority": "High"
       },
       "outputs": {
         "output": {
@@ -225,7 +183,8 @@
           "var": "status",
           "description": "Task completion outcome"
         }
-      }
+      },
+      "uniqueId": "aadaeb82-a902-4a8e-b54b-1e5f67a7b173"
     },
     {
       "id": "isRemediationApproved1",

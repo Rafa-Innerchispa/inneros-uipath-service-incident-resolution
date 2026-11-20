@@ -29,17 +29,17 @@ Managed Service Providers (MSPs), web hosting operators, and IT support teams li
   - Executed State (15/15 steps + live Qwen 30B receipt + SHA-256 hash): `docs/screenshots/02_maestro_dashboard_executed.png`
   - Full Page Layout & Design System: `docs/screenshots/02_maestro_dashboard_executed_fullpage.png`
   - Real-time Hardware Telemetry (Clearly Segregated):
-    - **LIVE GPU:** AMD Radeon AI PRO R9700 (32 GB VRAM, 1,557 ms local inference, 390 tokens via `127.0.0.1:18000` -> local GPU cluster node, zero fallback).
-    - **LIVE DB:** MongoDB `pcdoctor_swarm` (37 clients, 22 quotes).
+    - **LIVE TEST:** Real isolated hosting sentinel remediation on `innerchispa.us` (`https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json`, HTTP 404 -> HTTP 200, cPanel UAPI Fileman, 224 ms latency, zero customer impact, receipt `real_isolated_sentinel_remediation_receipt.json`).
+    - **RECORDED CLOUD FLOW:** Main 14-node Flow Job `759796922` (`Release 2087644`, v1.0.26) completed `Successful`, with Action Center Quick Form Task `100364655` approved by operator (`rlopez@innerchispa.us`).
+    - **LIVE GPU:** AMD Radeon AI PRO R9700 (32 GB VRAM, 1,878 ms local inference, AWQ 30B via `127.0.0.1:18000` -> local GPU cluster node, zero fallback).
     - **LIVE TLS:** Cloudflare Named Tunnel gateway `mcp.pcdoctor.ai` (Let's Encrypt certificate valid through Dec 21, 2026).
-    - **SIMULATED SANDBOX:** cPanel UAPI Quota Remediation (`production_impact: false` to protect live customer hosting).
-    - **DETERMINISTIC VERIFICATION:** 15-step SHA-256 cryptographic hash chain (`bfbd5fd590787a40d1ba1f57160492670ee7e...`).
+    - **DETERMINISTIC VERIFICATION:** 15-step SHA-256 cryptographic hash chain (`b6a512169529f8523dbb18df520835a7d5a61d782f9e767419488fdc76753de8`).
 
 ---
 
 ## 3. Solution Files & Architecture (`.flow`, `.uipx`, `.nupkg`, `.zip`)
 All packaged artifacts are available for immediate inspection and deployment:
-1. **Public Package Direct Download (No Login Required):** [`https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip`](https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip) (Local file: `var/evidence/inneros-uipath-maestro-challenge-20261119-final.zip`, Size: 5.98 MB, SHA-256: `4cc81006e41854a64967b4409d1d28751fdc296236731cd906651403ed0a239c`).
+1. **Public Package Direct Download (No Login Required):** [`https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip`](https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip) (Local file: `var/evidence/inneros-uipath-maestro-challenge-20261119-final.zip`, Size: 12.30 MB, SHA-256: `d7c1cde51f439ba3c1af91161a4029b9e393d0aedabd5703bcda659e168a5405`).
 2. **Maestro Automate Flow Package:** `dist/IncidentResolutionFlow.flow.Flow.1.0.26.nupkg` (built from `IncidentResolutionFlow/IncidentResolutionFlow.flow`, schema `v1.9`, **14 nodes, 13 edges, 13 variables**, validated with `uip maestro flow validate` → `Status: Valid`, 0 errors, 0 warnings).
 3. **Provisioned Cloud Action Catalog:** `IncidentApprovals` (Catalog ID `100000676`, Key `aaf0f68c-d730-421c-bfd2-0b0cd09793f1` in folder `Shared/PCDoctorFieldExceptions`), bound to `stage3HumanApprovalActionCenter1`.
 4. **4 In-Solution API Workflow Packages (`.nupkg`):**

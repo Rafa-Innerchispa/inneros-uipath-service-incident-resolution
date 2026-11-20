@@ -1,4 +1,31 @@
 # UIPATH_RECOVERY_STATUS — P0 Finalization & Honest Certification Report
+
+## 0. CERTIFICACIÓN DEFINITIVA E2E CLOUD (Noviembre 20, 2026)
+
+El ciclo End-to-End completo de **IncidentResolutionFlow** (14 nodos, v1.0.26) ha sido ejecutado y verificado en **UiPath Cloud Orchestrator** (`innerchispa/DefaultTenant`, Folder `7985297` `PCDoctorFieldExceptions`):
+
+- **Main Cloud Flow Job ID:** `759796922`
+  - **Job Key:** `b8d2f074-3845-45c3-b18b-719921045c09`
+  - **Estado Final:** `State: Successful`, `SubState: None`, `Info: Job finished.`
+  - **Inicio:** `2026-11-20T04:28:22Z` | **Fin:** `2026-11-20T04:40:24.6Z`
+- **Traza de Ejecución Completa (14 Nodos / 4 Subjobs + HITL Humano):**
+  1. `start` (Trigger manual con payload de incidente de hosting cPanel).
+  2. `stage1IntakeCustomerValidation1` -> Subjob `759796935` (`01_intake_validation`): **`Successful`** (`04:28:24Z`).
+  3. `step23ValidateTicketCompletenessCrm1` (Script JS de validación CRM): **`Passed`**.
+  4. `isTicketComplete1` (Decisión lógica): Rama `true` tomada.
+  5. `stage2InnerosLocalAmdQwenDiagnostic1` -> Subjob `759796948` (`02_qwen_diagnostic`): **`Successful`** (`04:28:28Z`). Inferencia de IA en hardware propio AMD Radeon AI PRO R9700 (Qwen 30B).
+  6. `step67RiskClassificationQuoteProposal1` (Script JS de cotización/riesgo): **`Passed`**.
+  7. `quickApproval1` (Stage 3 HITL Quick Form) -> **Action Center Task ID `100364655`**:
+     - `CreatorJobKey`: `b8d2f074-3845-45c3-b18b-719921045c09` (Correlación 1:1 exacta).
+     - Decisión humana auténtica: **`Approve`** (`2026-11-20T04:40:18Z`).
+  8. `isRemediationApproved1` (Decisión lógica): Rama `Approved` tomada.
+  9. `stage4WorkOrderSandboxedCpanelRemediation1` -> Subjob `759800549` (`03_cpanel_action`): **`Successful`** (`04:40:21Z`). Remediación segura en sandbox sin alterar cuentas productivas.
+  10. `step12PostRemediationHealthVerification1` (Verificación de salud post-remediación): **`Passed`**.
+  11. `stage5Sha256AuditLedgerClosure1` -> Subjob `759800582` (`04_evidence_sha256`): **`Successful`** (`04:40:23Z`). Generación de hash criptográfico inmutable.
+  12. `incidentResolvedSha256Certified1` (End Event terminal): **Alcanzado a las `04:40:24.6Z`**.
+
+---
+
 **Project:** InnerOS Service Incident Resolution (`Rafa-Innerchispa/inneros-uipath-service-incident-resolution`)  
 **Branch:** `feat/uipath-maestro-automate-2026`  
 **InnerOS Task ID:** `ops_cacba787e98d`  

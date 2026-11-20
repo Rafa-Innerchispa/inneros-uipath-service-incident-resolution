@@ -2,7 +2,7 @@
 ### Official Thread: `https://forum.uipath.com/t/agents-at-work-the-maestro-automate-challenge/5782528`
 ### Submission URL (DO NOT PUBLISH WITHOUT OWNER AUTHORIZATION): `https://forum.uipath.com/new-topic?category_id=287&tags=maestro-automate-challenge`
 
-> **Note:** Per Discourse Category `287` (`form_template_18`) and UiPath Product Team instructions (`@loredana_ifrim` Posts #11–#12, `@Milo_Shields` Post #27), this draft answers all required template sections and references the packaged solution archive (`dist/IncidentResolutionFlow.flow.Flow.1.0.20.nupkg` and public release `inneros-uipath-maestro-challenge-20261119-final.zip`).
+> **Note:** Per Discourse Category `287` (`form_template_18`) and UiPath Product Team instructions (`@loredana_ifrim` Posts #11–#12, `@Milo_Shields` Post #27), this draft answers all required template sections and references the packaged solution archive (`dist/IncidentResolutionFlow.flow.Flow.1.0.26.nupkg` and public release `inneros-uipath-maestro-challenge-20261119-final.zip`).
 
 ---
 
@@ -17,7 +17,7 @@ Managed Service Providers (MSPs), web hosting operators, and IT support teams li
 - **Cloud LLM privacy & cost barrier:** Sending raw server logs, customer identifiers, and hosting configurations to paid external LLM APIs creates data-privacy exposure and recurring token costs.
 - **Uncontrolled automation risk:** Executing infrastructure remediation without deterministic completeness checks, human approval gates for billable/high-impact changes, and tamper-evident audit logs is unsafe in production.
 
-**InnerOS Service Incident Resolution** solves this by combining a **14-node UiPath Maestro Automate Flow** (`IncidentResolutionFlow.flow`, Flow v1.0.20) with on-premises **AMD Radeon AI PRO R9700 (32 GB VRAM)** local inference (`QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ`), **UiPath Action Center** Human-in-the-Loop governance, **sandboxed cPanel UAPI** remediation, and a **15-step SHA-256 cryptographic audit ledger**.
+**InnerOS Service Incident Resolution** solves this by combining a **14-node UiPath Maestro Automate Flow** (`IncidentResolutionFlow.flow`, Flow v1.0.26) with on-premises **AMD Radeon AI PRO R9700 (32 GB VRAM)** local inference (`QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ`), **UiPath Action Center** Human-in-the-Loop governance, **sandboxed cPanel UAPI** remediation, and a **15-step SHA-256 cryptographic audit ledger**.
 
 ---
 
@@ -40,7 +40,7 @@ Managed Service Providers (MSPs), web hosting operators, and IT support teams li
 ## 3. Solution Files & Architecture (`.flow`, `.uipx`, `.nupkg`, `.zip`)
 All packaged artifacts are available for immediate inspection and deployment:
 1. **Public Package Direct Download (No Login Required):** [`https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip`](https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip) (Local file: `var/evidence/inneros-uipath-maestro-challenge-20261119-final.zip`, Size: 5.98 MB, SHA-256: `4cc81006e41854a64967b4409d1d28751fdc296236731cd906651403ed0a239c`).
-2. **Maestro Automate Flow Package:** `dist/IncidentResolutionFlow.flow.Flow.1.0.20.nupkg` (built from `IncidentResolutionFlow/IncidentResolutionFlow.flow`, schema `v1.9`, **14 nodes, 13 edges, 13 variables**, validated with `uip maestro flow validate` → `Status: Valid`, 0 errors, 0 warnings).
+2. **Maestro Automate Flow Package:** `dist/IncidentResolutionFlow.flow.Flow.1.0.26.nupkg` (built from `IncidentResolutionFlow/IncidentResolutionFlow.flow`, schema `v1.9`, **14 nodes, 13 edges, 13 variables**, validated with `uip maestro flow validate` → `Status: Valid`, 0 errors, 0 warnings).
 3. **Provisioned Cloud Action Catalog:** `IncidentApprovals` (Catalog ID `100000676`, Key `aaf0f68c-d730-421c-bfd2-0b0cd09793f1` in folder `Shared/PCDoctorFieldExceptions`), bound to `stage3HumanApprovalActionCenter1`.
 4. **4 In-Solution API Workflow Packages (`.nupkg`):**
    - `InnerOSIncidentResolutionSolution.Api.workflows_01_intake_validation.1.0.16.nupkg`

@@ -30,9 +30,21 @@ En auditoría rigurosa ordenada por el Owner para eliminar cualquier aprobación
   - **Circuito A (Cloud Flow UiPath):** `IncidentResolutionFlow` (14 nodos, Job `759796922`, Task Action Center `#100364655` aprobada por operador humano). El subjob `03_cpanel_action` operó en modo `SIMULATED_SANDBOX` para protección de producción.
   - **Circuito B (Experimento en Hosting Real):** Remediación aislada en `innerchispa.us` mediante cPanel UAPI Fileman con compuerta de rechazo/aprobación auditada localmente.
   - **Honestidad Técnica:** No se afirma falsamente que el Job Cloud 759796922 haya ejecutado la mutación directa en el hosting cPanel de producción; se presentan como dos arquitecturas complementarias y verificadas independientemente.
-- **Unificación de SHA-256:** El paquete definitivo `inneros-uipath-maestro-challenge-20261119-final.zip` cuenta con hash SHA-256 verificado bit a bit unificado en documentación, frontend y servidor: `c843f31624f1d9b7a1a18ac4e5bb16d0a1831e7e20ab2e8850783331c014168a`.
+- **Unificación de SHA-256:** El paquete definitivo `inneros-uipath-maestro-challenge-20261119-final.zip` cuenta con hash SHA-256 verificado bit a bit unificado en documentación, frontend y servidor: `62468147a9ab78890c09de1ffb838145515608ab5bae23d66d076e1a5b0e3c15`.
 
-### 0.3 Certificación E2E Cloud de UiPath Maestro (Job 759796922)
+### 0.3 Reconstrucción Visual Cinemática y Auditoría Multi-Resolución (Noviembre 24, 2026 — ORDEN P0)
+En cumplimiento estricto del mandato de reconstrucción premium al estándar visual de CreatorCore:
+- **Núcleo de Cristal 3D en Three.js / WebGL:** Se implementó un canvas 3D interactivo con un icosaedro facetado translúcido (`MeshPhysicalMaterial`), iluminación duotono cian (`#a4e4de`) y violeta (`#bab4ef`), y 5 nodos orbitales interactivos.
+- **Topología Interactiva de 14 Nodos:** Canvas SVG interactivo con controles de Zoom (`+`, `-`, `Reset`), filtros de subjobs cloud/HITL, y panel inspector lateral que despliega entradas, salidas sanitizadas, estado real y hash criptográfico al hacer clic.
+- **Demostración Guiada (6 Etapas):** Recorrido interactivo y secuencial sincronizado con consola terminal en vivo y nodos de la topología.
+- **Sonda HTTPS Live Segura:** Botón interactivo que ejecuta `fetch()` a `innerchispa.us` e interpreta `HTTP 404` como el estado de reposo seguro verificado (cero mutaciones no autorizadas).
+- **Auditoría de Consola JavaScript:** 0 errores, 0 excepciones no capturadas comprobadas con Chrome DevTools.
+- **Capturas Oficiales en 3 Resoluciones Verificadas:**
+  1. Escritorio Estándar (1440 × 900): `docs/screenshots/03_mission_control_rebuilt_1440x900.png`
+  2. Escritorio Amplio (1920 × 1080): `docs/screenshots/04_mission_control_rebuilt_1920x1080.png`
+  3. Móvil Smartphone (390 × 844): `docs/screenshots/05_mission_control_rebuilt_390x844_mobile.png`
+
+### 0.4 Certificación E2E Cloud de UiPath Maestro (Job 759796922)
 El ciclo End-to-End completo de **IncidentResolutionFlow** (14 nodos, v1.0.26) ha sido ejecutado y verificado en **UiPath Cloud Orchestrator** (`innerchispa/DefaultTenant`, Folder `7985297` `PCDoctorFieldExceptions`):
 
 - **Main Cloud Flow Job ID:** `759796922`

@@ -25,9 +25,11 @@ Managed Service Providers (MSPs), web hosting operators, and IT support teams li
 - **Public Interactive Mission Control (No Login Required):** [`https://mcp.pcdoctor.ai/uipath/mission-control`](https://mcp.pcdoctor.ai/uipath/mission-control)
 - **Direct Walkthrough Video Link (`.mp4`):** [`https://mcp.pcdoctor.ai/uipath/demo_walkthrough.mp4`](https://mcp.pcdoctor.ai/uipath/demo_walkthrough.mp4) (also included in repository at `docs/screenshots/demo_walkthrough.mp4`, script at `docs/VIDEO_DEMO_SCRIPT_EN.md`).
 - **CreatorCore-Class Mission Control Operator Dashboard:** `frontend/index.html`
-  - Initial State: `docs/screenshots/01_maestro_dashboard_initial.png`
+  - Rebuilt Cinematic AI Mission Control (Desktop 1440x900): `docs/screenshots/03_mission_control_rebuilt_1440x900.png`
+  - Rebuilt Full-Page Ultra-Wide View (1920x1080): `docs/screenshots/04_mission_control_rebuilt_1920x1080.png`
+  - Rebuilt Smartphone Mobile View (390x844): `docs/screenshots/05_mission_control_rebuilt_390x844_mobile.png`
+  - Initial Baseline State: `docs/screenshots/01_maestro_dashboard_initial.png`
   - Executed State (15/15 steps + live Qwen 30B receipt + SHA-256 hash): `docs/screenshots/02_maestro_dashboard_executed.png`
-  - Full Page Layout & Design System: `docs/screenshots/02_maestro_dashboard_executed_fullpage.png`
   - Real-time Hardware Telemetry (Clearly Segregated):
     - **RECORDED HOSTING EXPERIMENT:** Standalone real-hosting sentinel remediation on `innerchispa.us` (`https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json`, HTTP 404 -> HTTP 200, cPanel UAPI Fileman, 224 ms latency, zero customer impact, receipt `real_isolated_sentinel_remediation_receipt.json`).
     - **REJECTION & SECURITY GATE SUITE:** Verified via `tests/test_gated_hosting_remediation.py` (Rejection strictly blocks writes with 0 mutations, keeping HTTP 404; Approval authorizes isolated remediation, verified via receipt `gated_hosting_remediation_receipt.json`).
@@ -40,7 +42,7 @@ Managed Service Providers (MSPs), web hosting operators, and IT support teams li
 
 ## 3. Solution Files & Architecture (`.flow`, `.uipx`, `.nupkg`, `.zip`)
 All packaged artifacts are available for immediate inspection and deployment:
-1. **Public Package Direct Download (No Login Required):** [`https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip`](https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip) (Local file: `var/evidence/inneros-uipath-maestro-challenge-20261119-final.zip`, Size: 12.3 MB, SHA-256: `c843f31624f1d9b7a1a18ac4e5bb16d0a1831e7e20ab2e8850783331c014168a`).
+1. **Public Package Direct Download (No Login Required):** [`https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip`](https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip) (Local file: `var/evidence/inneros-uipath-maestro-challenge-20261119-final.zip`, Size: 14.8 MB, SHA-256: `62468147a9ab78890c09de1ffb838145515608ab5bae23d66d076e1a5b0e3c15`).
 2. **Maestro Automate Flow Package:** `dist/IncidentResolutionFlow.flow.Flow.1.0.26.nupkg` (built from `IncidentResolutionFlow/IncidentResolutionFlow.flow`, schema `v1.9`, **14 nodes, 13 edges, 13 variables**, validated with `uip maestro flow validate` → `Status: Valid`, 0 errors, 0 warnings).
 3. **Provisioned Cloud Action Catalog:** `IncidentApprovals` (Catalog ID `100000676`, Key `aaf0f68c-d730-421c-bfd2-0b0cd09793f1` in folder `Shared/PCDoctorFieldExceptions`), bound to `stage3HumanApprovalActionCenter1`.
 4. **4 In-Solution API Workflow Packages (`.nupkg`):**

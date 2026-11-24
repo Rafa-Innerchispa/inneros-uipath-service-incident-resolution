@@ -1,13 +1,24 @@
 """
-Gated Hosting Remediation & Human Approval Verification Test Suite.
+Gated Hosting Remediation & Local Policy Gate Verification Test Suite.
 InnerOS — UiPath Maestro Challenge 2026.
 
+DISCLAIMER & INTEGRITY NOTICE:
+- Mode: LOCAL_POLICY_GATE_EVALUATION
+- This test suite evaluates local execution gate enforcement logic (blocking writes on REJECT,
+  permitting strictly quarantined writes on APPROVE) using structured policy evaluation fixtures
+  and genuine cPanel Fileman UAPI operations inside an isolated lab path (/uipath_sentinel_test/).
+- It does NOT claim live API verification against UiPath Cloud Orchestrator OData endpoints.
+  Cloud Orchestrator Flow (14 nodes, Job 759796922) and this isolated hosting sentinel suite
+  represent two independently audited circuits.
+
 Security Invariants Tested:
-1. REJECTION GATE: An operator decision of 'Reject' or unauthenticated request MUST
-   strictly abort execution, block all cPanel writes, and preserve HTTP 404.
-2. APPROVAL GATE: Only an explicit, authenticated 'Approve' decision allows writing to
-   the isolated test folder /uipath_sentinel_test/, resulting in verified HTTP 200.
-3. ISOLATION: Production files, /tmp global, DNS, mail, and customer directories are NEVER touched.
+1. REJECTION GATE: A decision of 'Reject' or unauthenticated request MUST strictly abort execution,
+   block all cPanel writes, and preserve HTTP 404.
+2. APPROVAL GATE: Only an explicit, authorized 'Approve' decision allows writing to the isolated
+   test folder /uipath_sentinel_test/, resulting in verified HTTP 200.
+3. SAFE DELETION: Never blindly delete files. Only delete if verified as an InnerOS sentinel asset.
+   If the baseline is already HTTP 404, ZERO delete operations are performed.
+4. ISOLATION: Production files, /tmp global, DNS, mail, and customer directories are NEVER touched.
 """
 
 from __future__ import annotations
@@ -40,6 +51,7 @@ TEST_FOLDER = "uipath_sentinel_test"
 SENTINEL_FILENAME = "sentinel_status.json"
 FULL_FILE_PATH = f"{PARENT_DOCROOT}/{TEST_FOLDER}/{SENTINEL_FILENAME}"
 AUTHORIZED_OPERATORS = {"rlopez@innerchispa.us", "admin@innerchispa.us", "operations@pcdoctor.com.ec"}
+SENTINEL_PROVENANCE_SIGNATURE = "inneros-uipath-sentinel"
 
 
 def probe_sentinel_url() -> Dict[str, Any]:
@@ -87,6 +99,34 @@ def probe_sentinel_url() -> Dict[str, Any]:
         }
 
 
+def safe_delete_sentinel_file(client: CPanelClient) -> Tuple[bool, str]:
+    """
+    Safely deletes the sentinel file ONLY if it exists and provenance is cryptographically/semantically verified.
+    If the file does not exist (HTTP 404), ZERO delete operations are executed.
+    If the file exists but lacks the InnerOS sentinel signature, deletion is REFUSED.
+    """
+    probe = probe_sentinel_url()
+    if probe.get("status_code") == 404:
+        return False, "Sentinel endpoint is already clean HTTP 404. No delete operation needed."
+
+    if probe.get("status_code") == 200:
+        body_text = probe.get("body") or ""
+        try:
+            body_json = json.loads(body_text)
+            if (
+                body_json.get("service") == SENTINEL_PROVENANCE_SIGNATURE
+                and body_json.get("environment") == "isolated_lab_test"
+            ):
+                del_res = client.delete_file(FULL_FILE_PATH)
+                return True, f"Verified InnerOS sentinel asset deleted cleanly: {del_res}"
+            else:
+                raise PermissionError("Target file exists but lacks InnerOS sentinel provenance signature. Deletion aborted!")
+        except json.JSONDecodeError:
+            raise PermissionError("Target file exists but is not valid JSON sentinel. Deletion aborted for safety!")
+
+    return False, f"Unexpected probe status {probe.get('status_code')}. No deletion executed."
+
+
 class GatedHostingRemediationEngine:
     def __init__(self, cpanel_client: Optional[CPanelClient] = None):
         self.client = cpanel_client or CPanelClient()
@@ -98,7 +138,7 @@ class GatedHostingRemediationEngine:
     ) -> Dict[str, Any]:
         """
         Enforces strict authorization gate before mutating any hosting file.
-        Rejects or missing signatures GUARANTEE that zero writes take place.
+        Rejection or missing signatures GUARANTEE that zero writes take place.
         """
         decision = approval_record.get("decision", "").strip().upper()
         operator = approval_record.get("approver") or approval_record.get("operator")
@@ -157,7 +197,7 @@ class GatedHostingRemediationEngine:
         mkdir_res = self.client.mkdir(PARENT_DOCROOT, TEST_FOLDER)
 
         payload_data = {
-            "service": "inneros-uipath-sentinel",
+            "service": SENTINEL_PROVENANCE_SIGNATURE,
             "status": "HEALTHY",
             "environment": "isolated_lab_test",
             "domain": "innerchispa.us",
@@ -197,27 +237,25 @@ def run_gated_tests() -> Dict[str, Any]:
     print("=" * 75)
     print("INNEROS UIPATH MAESTRO — GATED HOSTING REMEDIATION TEST SUITE")
     print("Target Domain: innerchispa.us | Path: /uipath_sentinel_test/")
+    print("Mode: LOCAL_POLICY_GATE_EVALUATION (Decoupled from Cloud Orchestrator Flow)")
     print("=" * 75)
 
     client = CPanelClient()
     engine = GatedHostingRemediationEngine(cpanel_client=client)
-    qwen = AMDQwenDiagnosticClient()
     quota_info = client.get_quota_info()
     test_results = {}
 
     # -----------------------------------------------------------------
-    # STEP 0: ENSURE INITIAL CLEAN BASELINE (HTTP 404)
+    # STEP 0: ENSURE INITIAL CLEAN BASELINE (HTTP 404) WITH PROVENANCE CHECK
     # -----------------------------------------------------------------
     print("\n[Baseline Setup] Verifying baseline state on innerchispa.us...")
-    try:
-        client.delete_file(FULL_FILE_PATH)
-    except Exception:
-        pass
+    deleted, reason = safe_delete_sentinel_file(client)
+    print(f" -> Safe Clean Check: {reason}")
 
     baseline_probe = probe_sentinel_url()
     print(f" -> Baseline HTTP Status: {baseline_probe.get('status_code')} (Expected: 404)")
     assert baseline_probe.get("status_code") == 404, f"Baseline must be 404, got {baseline_probe.get('status_code')}"
-    print(" -> PASS: Baseline HTTP 404 confirmed.")
+    print(" -> PASS: Baseline HTTP 404 confirmed. Safe repose state active.")
 
     # -----------------------------------------------------------------
     # TEST 1: OPERATOR REJECTS -> STRICT BLOCK & NO WRITE
@@ -226,17 +264,17 @@ def run_gated_tests() -> Dict[str, Any]:
     print("TEST 1: OPERATOR DECISION IS 'REJECT' (NEGATIVE SECURITY GATE)")
     print("-" * 60)
 
-    reject_decision_record = {
-        "task_id": "task_act_test_reject_100364999",
+    reject_decision_fixture = {
+        "task_id": "fixture_policy_gate_eval_reject_test",
         "decision": "REJECT",
         "approver": "rlopez@innerchispa.us",
-        "justification": "Operador rechazó la remediación por mantenimiento programado.",
+        "justification": "Operador rechazó la remediación por ventana de mantenimiento.",
         "is_authorized_for_execution": False,
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 
-    print(f" -> Submitting Rejection Record: decision='{reject_decision_record['decision']}', authorized={reject_decision_record['is_authorized_for_execution']}")
-    reject_execution_result = engine.execute_gated_remediation(reject_decision_record, quota_info)
+    print(f" -> Submitting Rejection Fixture: decision='{reject_decision_fixture['decision']}', authorized={reject_decision_fixture['is_authorized_for_execution']}")
+    reject_execution_result = engine.execute_gated_remediation(reject_decision_fixture, quota_info)
 
     print(f" -> Gate Status: {reject_execution_result['gate_status']}")
     print(f" -> Status: {reject_execution_result['status']}")
@@ -266,8 +304,8 @@ def run_gated_tests() -> Dict[str, Any]:
     print("TEST 2: OPERATOR DECISION IS 'APPROVE' (POSITIVE SECURITY GATE)")
     print("-" * 60)
 
-    approve_decision_record = {
-        "task_id": "task_act_test_approve_100364655",
+    approve_decision_fixture = {
+        "task_id": "fixture_policy_gate_eval_approve_test",
         "decision": "APPROVE",
         "approver": "rlopez@innerchispa.us",
         "justification": "Autorizada la creación del recurso centinela en carpeta aislada /uipath_sentinel_test/ sin impacto en producción.",
@@ -275,8 +313,8 @@ def run_gated_tests() -> Dict[str, Any]:
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
 
-    print(f" -> Submitting Approval Record: decision='{approve_decision_record['decision']}', authorized={approve_decision_record['is_authorized_for_execution']}")
-    approve_execution_result = engine.execute_gated_remediation(approve_decision_record, quota_info)
+    print(f" -> Submitting Approval Fixture: decision='{approve_decision_fixture['decision']}', authorized={approve_decision_fixture['is_authorized_for_execution']}")
+    approve_execution_result = engine.execute_gated_remediation(approve_decision_fixture, quota_info)
 
     print(f" -> Gate Status: {approve_execution_result['gate_status']}")
     print(f" -> Status: {approve_execution_result['status']}")
@@ -313,6 +351,8 @@ def run_gated_tests() -> Dict[str, Any]:
 
     receipt = {
         "suite": "GatedHostingRemediationTestSuite",
+        "mode": "LOCAL_POLICY_GATE_EVALUATION",
+        "disclaimer": "This suite evaluates local policy gate enforcement logic using structured evaluation fixtures. It does not claim live roundtrip API verification against UiPath Cloud Orchestrator OData endpoints.",
         "domain": "innerchispa.us",
         "isolated_path": FULL_FILE_PATH,
         "server_telemetry": {
@@ -333,15 +373,14 @@ def run_gated_tests() -> Dict[str, Any]:
     print(f" -> Chain Hash: {chain_hash}")
 
     # -----------------------------------------------------------------
-    # STEP 4: CLEANUP REVERSIBILITY
+    # STEP 4: CLEANUP REVERSIBILITY WITH PROVENANCE CHECK
     # -----------------------------------------------------------------
-    print("\n[Cleanup] Reverting test file for safety and reversibility...")
-    try:
-        client.delete_file(FULL_FILE_PATH)
-        final_cleanup_probe = probe_sentinel_url()
-        print(f" -> Post-cleanup HTTP Status: {final_cleanup_probe.get('status_code')} (Reverted to 404)")
-    except Exception as e:
-        print(f" -> Cleanup note: {e}")
+    print("\n[Cleanup] Reverting test file for safety and reversibility (Provenance-checked)...")
+    del_ok, del_msg = safe_delete_sentinel_file(client)
+    print(f" -> Cleanup result: {del_msg}")
+    final_cleanup_probe = probe_sentinel_url()
+    print(f" -> Post-cleanup HTTP Status: {final_cleanup_probe.get('status_code')} (Reverted to 404)")
+    assert final_cleanup_probe.get("status_code") == 404, "Cleanup failed to restore baseline 404!"
 
     return receipt
 

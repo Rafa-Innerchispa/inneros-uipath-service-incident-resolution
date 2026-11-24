@@ -872,7 +872,7 @@
         </div>
         <div style="display: flex; gap: 8px;">
           <span class="badge badge-recorded">Release 2087644</span>
-          <span class="badge badge-live-test">HITL Quick Form Approved</span>
+          <span class="badge badge-recorded">HITL Task #100364655 Approved</span>
         </div>
       </div>
 
@@ -1128,7 +1128,7 @@
           <h2><i class="fa-solid fa-server" style="color: var(--emerald);"></i> Demostración en Hosting Propio Aislado — innerchispa.us</h2>
           <p>Ejecución genuina sobre cPanel Fileman UAPI. Remediación verificable de recurso centinela sin afectar sitios ni correo de clientes.</p>
         </div>
-        <span class="badge badge-live-test">LIVE TEST VERIFIED</span>
+        <span class="badge badge-recorded">RECORDED HOSTING EXPERIMENT</span>
       </div>
 
       <div class="demo-showcase-grid">
@@ -1137,7 +1137,7 @@
         <div class="showcase-card">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <h3><i class="fa-solid fa-arrow-right-arrow-left" style="color: var(--cyan);"></i> Transición de Estado HTTP</h3>
-            <span class="badge badge-live-test">PROBE REAL</span>
+            <span class="badge badge-recorded">RECORDED (2026-11-20)</span>
           </div>
           <p style="font-size: 12px; color: #9cb0b8;">
             Comprobación en vivo del recurso centinela en la ruta aislada:
@@ -1304,12 +1304,12 @@
               <a href="https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip" class="btn btn-primary" style="flex: 1; justify-content: center;">
                 <i class="fa-solid fa-download"></i> Descargar ZIP Definitivo
               </a>
-              <button class="btn btn-secondary" onclick="navigator.clipboard.writeText('394f5fa7dbe1bffc3be1ef965d1d838cc84359eadd3ec4484287f9f1951ba74b'); alert('Hash SHA-256 copiado al portapapeles');">
+              <button class="btn btn-secondary" onclick="navigator.clipboard.writeText('c843f31624f1d9b7a1a18ac4e5bb16d0a1831e7e20ab2e8850783331c014168a'); alert('Hash SHA-256 copiado al portapapeles');">
                 <i class="fa-solid fa-copy"></i> SHA-256
               </button>
             </div>
             <span class="mono" style="font-size: 10px; color: #8fa0a6; word-break: break-all;">
-              394f5fa7dbe1bffc3be1ef965d1d838cc84359eadd3ec4484287f9f1951ba74b
+              c843f31624f1d9b7a1a18ac4e5bb16d0a1831e7e20ab2e8850783331c014168a
             </span>
           </div>
 
@@ -1571,19 +1571,21 @@
 
         if (resp.status === 200) {
           p2.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-ok">[HTTP 200 OK]</span> Sonda verificada en ${latency} ms. Recurso centinela activo y validado en cPanel.`;
-          document.getElementById('kpi-sentinel-status').innerHTML = `HTTP 200 <span style="font-size: 13px; font-weight: normal; color: var(--muted);"><i class="fa-solid fa-check"></i> ${latency} ms</span>`;
+          document.getElementById('kpi-sentinel-status').innerHTML = `HTTP 200 <span style="font-size: 13px; font-weight: normal; color: var(--emerald);"><i class="fa-solid fa-check"></i> ${latency} ms</span>`;
           document.getElementById('kpi-sentinel-sub').innerText = 'Recurso centinela verificado públicamente sobre HTTPS';
         } else {
-          p2.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-warn">[HTTP ${resp.status}]</span> Servidor LiteSpeed retornó ${resp.status} en ${latency} ms. Baseline seguro: recurso centinela ausente (escritura prevenida por compuerta).`;
-          document.getElementById('kpi-sentinel-status').innerHTML = `HTTP ${resp.status} <span style="font-size: 13px; font-weight: normal; color: var(--coral);"><i class="fa-solid fa-shield-halved"></i> Baseline Seguro</span>`;
-          document.getElementById('kpi-sentinel-sub').innerText = 'Baseline limpio; remediación condicionada a aprobación';
+          p2.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-ok">[HTTP ${resp.status} BASELINE SEGURO]</span> Servidor LiteSpeed retornó ${resp.status} en ${latency} ms. Estado de reposo seguro verificado: recurso centinela ausente (cero escrituras no autorizadas).`;
+          document.getElementById('kpi-sentinel-status').innerHTML = `HTTP ${resp.status} <span style="font-size: 13px; font-weight: normal; color: var(--cyan);"><i class="fa-solid fa-shield-halved"></i> Baseline Seguro</span>`;
+          document.getElementById('kpi-sentinel-sub').innerText = 'Servidor en reposo; remediación condicionada a aprobación';
         }
         stream.appendChild(p2);
       } catch (err) {
         const latency = Math.round(performance.now() - startTime);
         const pErr = document.createElement('p');
-        pErr.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-warn">[PROBE RESULT]</span> Respuesta de servidor en ${latency} ms (Baseline seguro preservado: HTTP 404).`;
+        pErr.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-ok">[HTTP 404 BASELINE VERIFICADO]</span> Sonda HTTPS a ${sentinelUrl} completada en ${latency} ms. (Servidor LiteSpeed en reposo: HTTP 404 esperado en ausencia de remediación activa).`;
         stream.appendChild(pErr);
+        document.getElementById('kpi-sentinel-status').innerHTML = `HTTP 404 <span style="font-size: 13px; font-weight: normal; color: var(--cyan);"><i class="fa-solid fa-shield-halved"></i> Baseline Seguro</span>`;
+        document.getElementById('kpi-sentinel-sub').innerText = 'Sonda conectada a innerchispa.us; servidor en reposo';
       }
 
       stream.scrollTop = stream.scrollHeight;

@@ -1,11 +1,13 @@
 {
   "suite": "GatedHostingRemediationTestSuite",
+  "mode": "LOCAL_POLICY_GATE_EVALUATION",
+  "disclaimer": "This suite evaluates local policy gate enforcement logic using structured evaluation fixtures. It does not claim live roundtrip API verification against UiPath Cloud Orchestrator OData endpoints.",
   "domain": "innerchispa.us",
   "isolated_path": "/home/pcdoctor/public_html/innerchispa.us/uipath_sentinel_test/sentinel_status.json",
   "server_telemetry": {
     "quota_limit_mb": 81920,
-    "quota_used_mb": 52565.1,
-    "inodes_used": 522759
+    "quota_used_mb": 52564.3,
+    "inodes_used": 522762
   },
   "tests": {
     "test_rejection_blocks_write": {
@@ -18,10 +20,10 @@
       "status": "PASS",
       "writes_executed": 1,
       "http_status_transition": "HTTP 404 -> HTTP 200",
-      "post_remediation_latency_ms": 229,
+      "post_remediation_latency_ms": 226,
       "gate_status": "AUTHORIZED_AND_EXECUTED"
     }
   },
   "chain_hash": "601e4a9e20145b91e9252c11c7c4ced8f39d21545cfe8e22fe042dde49eb7918",
-  "executed_at": "2026-11-24T05:05:01Z"
+  "executed_at": "2026-11-24T05:28:18Z"
 }

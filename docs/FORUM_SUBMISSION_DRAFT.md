@@ -40,7 +40,7 @@ Managed Service Providers (MSPs), web hosting operators, and IT support teams li
 
 ## 3. Solution Files & Architecture (`.flow`, `.uipx`, `.nupkg`, `.zip`)
 All packaged artifacts are available for immediate inspection and deployment:
-1. **Public Package Direct Download (No Login Required):** [`https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip`](https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip) (Local file: `var/evidence/inneros-uipath-maestro-challenge-20261119-final.zip`, Size: 12.31 MB, SHA-256: `394f5fa7dbe1bffc3be1ef965d1d838cc84359eadd3ec4484287f9f1951ba74b`).
+1. **Public Package Direct Download (No Login Required):** [`https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip`](https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip) (Local file: `var/evidence/inneros-uipath-maestro-challenge-20261119-final.zip`, Size: 12.3 MB, SHA-256: `c843f31624f1d9b7a1a18ac4e5bb16d0a1831e7e20ab2e8850783331c014168a`).
 2. **Maestro Automate Flow Package:** `dist/IncidentResolutionFlow.flow.Flow.1.0.26.nupkg` (built from `IncidentResolutionFlow/IncidentResolutionFlow.flow`, schema `v1.9`, **14 nodes, 13 edges, 13 variables**, validated with `uip maestro flow validate` → `Status: Valid`, 0 errors, 0 warnings).
 3. **Provisioned Cloud Action Catalog:** `IncidentApprovals` (Catalog ID `100000676`, Key `aaf0f68c-d730-421c-bfd2-0b0cd09793f1` in folder `Shared/PCDoctorFieldExceptions`), bound to `stage3HumanApprovalActionCenter1`.
 4. **4 In-Solution API Workflow Packages (`.nupkg`):**

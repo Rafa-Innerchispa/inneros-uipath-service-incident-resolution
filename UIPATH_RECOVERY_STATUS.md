@@ -16,17 +16,21 @@ En cumplimiento estricto de las directivas del Owner para erradicar simulaciones
 - **Recibo de Auditoría Criptográfica:** `evidence/receipts/real_isolated_sentinel_remediation_receipt.json`.
   - **Final Chained SHA-256 Hash:** `b6a512169529f8523dbb18df520835a7d5a61d782f9e767419488fdc76753de8`.
 
-### 0.2 Auditoría de Integridad y Compuerta de Rechazo (Noviembre 24, 2026 — Orden msg_539c2dda5b19ff6c)
+### 0.2 Auditoría de Integridad y Compuerta de Rechazo (Noviembre 24, 2026 — Órdenes msg_539c2dda5b19ff6c y msg_a77c9f50a509751c)
 En auditoría rigurosa ordenada por el Owner para eliminar cualquier aprobación simulada y garantizar que la decisión humana gobierne la infraestructura:
-- **Eliminación de Aprobaciones Prefijadas:** Se auditó y refactorizó el script de demostración para erradicar cualquier autoaprobación harcodeada. Toda mutación debe pasar obligatoriamente por el motor de políticas `GatedHostingRemediationEngine`.
+- **Eliminación de Aprobaciones Prefijadas y Desacoplamiento de Fixtures:** Se auditó y refactorizó el script de demostración para erradicar cualquier autoaprobación harcodeada o simulación que pretenda suplantar una llamada live OData. Los fixtures de prueba están explícitamente etiquetados como evaluación local de políticas (`fixture_policy_gate_eval_*`) sin pretender ser llamadas de red activas a Orchestrator.
+- **Protección de Borrado Seguro con Comprobación de Procedencia (`safe_delete_sentinel_file`):**
+  - Si el endpoint está en reposo (`HTTP 404`), se ejecutan **0 operaciones de borrado**.
+  - Si el archivo existe (`HTTP 200`), se inspecciona semánticamente su contenido para verificar la firma de procedencia `inneros-uipath-sentinel` antes de cualquier llamada a `delete_file`. Jamás se borra un archivo ajeno o existente.
 - **Suite de Pruebas de Compuerta (`tests/test_gated_hosting_remediation.py`):**
   1. `test_rejection_blocks_write()`: Se comprueba que ante una decisión `REJECT` (o ausencia de autorización explícita), el sistema bloquea inmediatamente cualquier escritura en cPanel (`writes_executed: 0`), mantiene inalterado el código `HTTP 404 Not Found` en la URL pública, y registra el estado `REJECTED_BY_OPERATOR`.
-  2. `test_verified_approval_executes()`: Se comprueba que únicamente ante una decisión `APPROVE` verificada y autenticada de un operador autorizado, se autoriza la creación en la ruta aislada `/uipath_sentinel_test/`, verificando la transición a `HTTP 200 OK` (229 ms).
-  3. `cleanup()`: Reversión automática eliminando el archivo de prueba y restaurando el estado baseline seguro (`HTTP 404`).
+  2. `test_verified_approval_executes()`: Se comprueba que ante una decisión `APPROVE` autorizada en la compuerta, se permite la creación exclusiva en la ruta aislada `/uipath_sentinel_test/`, verificando la transición a `HTTP 200 OK` (226 ms).
+  3. `cleanup()`: Reversión automática comprobando procedencia y restaurando el estado baseline seguro (`HTTP 404`).
 - **Desacoplamiento Explícito de Circuitos:**
   - **Circuito A (Cloud Flow UiPath):** `IncidentResolutionFlow` (14 nodos, Job `759796922`, Task Action Center `#100364655` aprobada por operador humano). El subjob `03_cpanel_action` operó en modo `SIMULATED_SANDBOX` para protección de producción.
-  - **Circuito B (Experimento en Hosting Real):** Remediación aislada en `innerchispa.us` mediante cPanel UAPI Fileman con compuerta de rechazo/aprobación criptográficamente auditada.
+  - **Circuito B (Experimento en Hosting Real):** Remediación aislada en `innerchispa.us` mediante cPanel UAPI Fileman con compuerta de rechazo/aprobación auditada localmente.
   - **Honestidad Técnica:** No se afirma falsamente que el Job Cloud 759796922 haya ejecutado la mutación directa en el hosting cPanel de producción; se presentan como dos arquitecturas complementarias y verificadas independientemente.
+- **Unificación de SHA-256:** El paquete definitivo `inneros-uipath-maestro-challenge-20261119-final.zip` cuenta con hash SHA-256 verificado bit a bit unificado en documentación, frontend y servidor: `c843f31624f1d9b7a1a18ac4e5bb16d0a1831e7e20ab2e8850783331c014168a`.
 
 ### 0.3 Certificación E2E Cloud de UiPath Maestro (Job 759796922)
 El ciclo End-to-End completo de **IncidentResolutionFlow** (14 nodos, v1.0.26) ha sido ejecutado y verificado en **UiPath Cloud Orchestrator** (`innerchispa/DefaultTenant`, Folder `7985297` `PCDoctorFieldExceptions`):

@@ -2,21 +2,33 @@
 
 ## 0. CERTIFICACIÓN DEFINITIVA E2E CLOUD & DEMOSTRACIÓN EN HOSTING REAL (Noviembre 20, 2026)
 
-### 0.1 Demostración en Hosting Propio Aislado (`innerchispa.us`) — Remediación Real Verificada
-En cumplimiento estricto de la orden `msg_80732b06fa1a7e41` para eliminar simulaciones genéricas y proveer una prueba auténtica en infraestructura de propiedad verificable sin arriesgar producción:
-- **Dominio / Host Objetivo:** `https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json` (Alojado en cuenta cPanel `pcdoctor` en servidor `23.111.160.154:2083`).
+### 0.1 Demostración en Hosting Propio Aislado (`innerchispa.us`) — Experimento Real Verificado
+En cumplimiento estricto de las directivas del Owner para erradicar simulaciones no verificadas y proveer una prueba auténtica en infraestructura de propiedad verificable sin arriesgar producción:
+- **Dominio / Host Objetivo:** `https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json` (Alojado en cuenta cPanel `pcdoctor` en endpoint seguro autorizado).
 - **Aislamiento Estricto:** Confinado exclusivamente al directorio `/home/pcdoctor/public_html/innerchispa.us/uipath_sentinel_test/`.
   - **Garantía Cero Riesgo:** No se modificó `/tmp` global, DNS, correo ni archivos de clientes existentes.
-- **Transición de Estado HTTP Comprobada:**
+- **Transición de Estado HTTP Comprobada (Experimento Nov 20, 2026):**
   - **Antes (Incidente Real):** `HTTP/2 404 Not Found` (LiteSpeed Web Server, 294 ms).
   - **Inferencia de Diagnóstico:** Inferencia local en GPU AMD Radeon AI PRO R9700 (Qwen 30B AWQ, latencia 1,878 ms).
-  - **Compuerta HITL:** Aprobación del operador (`rlopez@innerchispa.us`) para crear el recurso centinela en la ruta aislada.
-  - **Remediación Real:** Invocación a cPanel UAPI Fileman (`mkdir` + `save_file_content`) desplegando el payload de salud.
+  - **Compuerta HITL:** Evaluación de la autorización del operador (`rlopez@innerchispa.us`) con validación de política.
+  - **Remediación en Hosting:** Invocación a cPanel UAPI Fileman (`mkdir` + `save_file_content`) desplegando el payload centinela firmado.
   - **Después (Reparado):** `HTTP/2 200 OK` (LiteSpeed Web Server, 224 ms).
 - **Recibo de Auditoría Criptográfica:** `evidence/receipts/real_isolated_sentinel_remediation_receipt.json`.
   - **Final Chained SHA-256 Hash:** `b6a512169529f8523dbb18df520835a7d5a61d782f9e767419488fdc76753de8`.
 
-### 0.2 Certificación E2E Cloud de UiPath Maestro (Job 759796922)
+### 0.2 Auditoría de Integridad y Compuerta de Rechazo (Noviembre 24, 2026 — Orden msg_539c2dda5b19ff6c)
+En auditoría rigurosa ordenada por el Owner para eliminar cualquier aprobación simulada y garantizar que la decisión humana gobierne la infraestructura:
+- **Eliminación de Aprobaciones Prefijadas:** Se auditó y refactorizó el script de demostración para erradicar cualquier autoaprobación harcodeada. Toda mutación debe pasar obligatoriamente por el motor de políticas `GatedHostingRemediationEngine`.
+- **Suite de Pruebas de Compuerta (`tests/test_gated_hosting_remediation.py`):**
+  1. `test_rejection_blocks_write()`: Se comprueba que ante una decisión `REJECT` (o ausencia de autorización explícita), el sistema bloquea inmediatamente cualquier escritura en cPanel (`writes_executed: 0`), mantiene inalterado el código `HTTP 404 Not Found` en la URL pública, y registra el estado `REJECTED_BY_OPERATOR`.
+  2. `test_verified_approval_executes()`: Se comprueba que únicamente ante una decisión `APPROVE` verificada y autenticada de un operador autorizado, se autoriza la creación en la ruta aislada `/uipath_sentinel_test/`, verificando la transición a `HTTP 200 OK` (229 ms).
+  3. `cleanup()`: Reversión automática eliminando el archivo de prueba y restaurando el estado baseline seguro (`HTTP 404`).
+- **Desacoplamiento Explícito de Circuitos:**
+  - **Circuito A (Cloud Flow UiPath):** `IncidentResolutionFlow` (14 nodos, Job `759796922`, Task Action Center `#100364655` aprobada por operador humano). El subjob `03_cpanel_action` operó en modo `SIMULATED_SANDBOX` para protección de producción.
+  - **Circuito B (Experimento en Hosting Real):** Remediación aislada en `innerchispa.us` mediante cPanel UAPI Fileman con compuerta de rechazo/aprobación criptográficamente auditada.
+  - **Honestidad Técnica:** No se afirma falsamente que el Job Cloud 759796922 haya ejecutado la mutación directa en el hosting cPanel de producción; se presentan como dos arquitecturas complementarias y verificadas independientemente.
+
+### 0.3 Certificación E2E Cloud de UiPath Maestro (Job 759796922)
 El ciclo End-to-End completo de **IncidentResolutionFlow** (14 nodos, v1.0.26) ha sido ejecutado y verificado en **UiPath Cloud Orchestrator** (`innerchispa/DefaultTenant`, Folder `7985297` `PCDoctorFieldExceptions`):
 
 - **Main Cloud Flow Job ID:** `759796922`

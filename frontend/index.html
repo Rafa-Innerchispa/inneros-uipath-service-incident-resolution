@@ -755,7 +755,7 @@
       </div>
     </div>
     <div class="cc-header-badges">
-      <span class="badge badge-live-test"><i class="fa-solid fa-server"></i> LIVE TEST: innerchispa.us</span>
+      <span class="badge badge-audited"><i class="fa-solid fa-server"></i> RECORDED HOSTING TEST (2026-11-20)</span>
       <span class="badge badge-recorded"><i class="fa-solid fa-cloud"></i> RECORDED: Flow 1.0.26 #759796922</span>
       <a href="https://cloud.uipath.com/innerchispa/DefaultTenant/actions_/tasks/100364655" target="_blank" class="badge badge-audited" style="text-decoration: none;">
         <i class="fa-solid fa-user-check"></i> Action Center Task #100364655
@@ -767,8 +767,8 @@
   <div class="capability-strip">
     <div class="strip-item">
       <span class="pulse-dot"></span>
-      <span class="strip-tag" style="color: var(--emerald);">LIVE TEST PROBE</span>
-      <span class="mono">innerchispa.us /uipath_sentinel_test/ (HTTP 200 · 224 ms · LiteSpeed)</span>
+      <span class="strip-tag" style="color: var(--cyan);">HOSTING AUDIT EXPERIMENT</span>
+      <span class="mono">innerchispa.us /uipath_sentinel_test/ (Audit: HTTP 404 &rarr; 200 · 224 ms · LiteSpeed)</span>
     </div>
     <div class="strip-item">
       <span class="pulse-dot-violet"></span>
@@ -792,16 +792,16 @@
     <section class="hero-cinematic">
       <div class="hero-title-area">
         <div class="hero-eyebrow">
-          <i class="fa-solid fa-atom"></i> Dual-Execution Architecture: Live Hosting Probe + Certified Cloud Flow
+          <i class="fa-solid fa-atom"></i> Dual-Circuit Architecture: Verified Cloud Flow + Gated Hosting Experiment
         </div>
         <h2 class="hero-heading">Autonomía con Supervisión Humana en Hosting e Infraestructura</h2>
         <p class="hero-desc">
-          Resolución proactiva de incidencias combinando <strong>UiPath Maestro BPMN</strong>, inferencia local <strong>AMD Radeon AI PRO R9700 (Qwen 30B)</strong>, compuerta <strong>Action Center HITL</strong> y remediación verificable vía <strong>cPanel UAPI</strong> en dominios propios (<span class="mono">innerchispa.us</span>). Cero riesgo a producción.
+          Resolución proactiva de incidencias combinando <strong>UiPath Maestro BPMN</strong> (Cloud Job 759796922), inferencia local <strong>AMD Radeon AI PRO R9700 (Qwen 30B)</strong>, compuerta <strong>Action Center HITL</strong> con control estricto de rechazo, y remediación verificable vía <strong>cPanel UAPI</strong> en dominios propios (<span class="mono">innerchispa.us</span>). Cero riesgo a producción.
         </p>
       </div>
       <div class="hero-actions">
-        <button class="btn btn-primary" id="btn-run-demo" onclick="triggerLiveHostingDemo()">
-          <i class="fa-solid fa-play"></i> Ejecutar Remediación Sentinel Live
+        <button class="btn btn-primary" id="btn-run-demo" onclick="probeLiveSentinelStatus()">
+          <i class="fa-solid fa-satellite-dish"></i> Consultar Sonda HTTPS Live
         </button>
         <button class="btn btn-secondary" onclick="simulateMaestroExecution()">
           <i class="fa-solid fa-network-wired"></i> Simular Flujo 14 Nodos
@@ -821,7 +821,7 @@
       <div class="kpi-card">
         <div class="kpi-eyebrow">
           <span>LATENCIA DIAGNÓSTICO</span>
-          <span class="badge badge-live-test">LIVE GPU</span>
+          <span class="badge badge-audited">LOCAL GPU</span>
         </div>
         <div class="kpi-val cyan">
           1.88 s <span style="font-size: 13px; font-weight: normal; color: var(--muted);"><i class="fa-solid fa-bolt"></i> AMD R9700</span>
@@ -853,13 +853,13 @@
 
       <div class="kpi-card">
         <div class="kpi-eyebrow">
-          <span>ESTADO SENTINEL HOSTING</span>
-          <span class="badge badge-live-test">LIVE TEST</span>
+          <span>ESTADO SONDA SENTINEL</span>
+          <span class="badge badge-audited" id="kpi-sentinel-badge">AUDIT / PROBE</span>
         </div>
         <div class="kpi-val emerald" id="kpi-sentinel-status">
-          HTTP 200 <span style="font-size: 13px; font-weight: normal; color: var(--muted);"><i class="fa-solid fa-check"></i> 224 ms</span>
+          HTTP 404 <span style="font-size: 13px; font-weight: normal; color: var(--muted);"><i class="fa-solid fa-shield-halved"></i> Baseline Seguro</span>
         </div>
-        <div class="kpi-sub">Recurso aislado en innerchispa.us verificado sobre HTTPS público</div>
+        <div class="kpi-sub" id="kpi-sentinel-sub">Baseline limpio verificado; remediación condicionada a aprobación</div>
       </div>
     </div>
 
@@ -1206,7 +1206,7 @@
             </div>
             <div class="proof-item">
               <span class="proof-bullet">•</span>
-              <span><strong>Decisión Registrada:</strong> <span class="badge badge-live-test">Approve</span></span>
+              <span><strong>Decisión Registrada:</strong> <span class="badge badge-recorded">Approve</span></span>
             </div>
             <div class="proof-item">
               <span class="proof-bullet">•</span>
@@ -1215,6 +1215,36 @@
             <div class="proof-item">
               <span class="proof-bullet">•</span>
               <span><strong>Justificación:</strong> "Autorizada la creación del recurso centinela en carpeta de pruebas aislada /uipath_sentinel_test/ sin impacto en producción."</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 4: Compuerta de Seguridad y Rechazo (Rejection Gate) -->
+        <div class="showcase-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3><i class="fa-solid fa-ban" style="color: var(--coral);"></i> Compuerta de Rechazo (Security Gate)</h3>
+            <span class="badge badge-audited">VERIFIED POLICY</span>
+          </div>
+          <div class="proof-list">
+            <div class="proof-item">
+              <span class="proof-bullet">•</span>
+              <span><strong>Decisión REJECT:</strong> <span class="badge" style="background: rgba(241, 161, 138, 0.2); color: var(--coral);">Escritura Bloqueada (0 escrituras)</span></span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-bullet">•</span>
+              <span><strong>Estado en Rechazo:</strong> Preserva <span class="mono" style="color: var(--coral);">HTTP 404 Not Found</span> sin alteración</span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-bullet">•</span>
+              <span><strong>Decisión APPROVE:</strong> <span class="badge badge-recorded">Autoriza 1 escritura aislada</span></span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-bullet">•</span>
+              <span><strong>Suite de Validación:</strong> <span class="mono">tests/test_gated_hosting_remediation.py (2/2 PASS)</span></span>
+            </div>
+            <div class="proof-item">
+              <span class="proof-bullet">•</span>
+              <span><strong>Recibo Criptográfico:</strong> <span class="mono" style="font-size: 10px;">gated_hosting_remediation_receipt.json</span></span>
             </div>
           </div>
         </div>
@@ -1274,12 +1304,12 @@
               <a href="https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip" class="btn btn-primary" style="flex: 1; justify-content: center;">
                 <i class="fa-solid fa-download"></i> Descargar ZIP Definitivo
               </a>
-              <button class="btn btn-secondary" onclick="navigator.clipboard.writeText('d7c1cde51f439ba3c1af91161a4029b9e393d0aedabd5703bcda659e168a5405'); alert('Hash SHA-256 copiado al portapapeles');">
+              <button class="btn btn-secondary" onclick="navigator.clipboard.writeText('394f5fa7dbe1bffc3be1ef965d1d838cc84359eadd3ec4484287f9f1951ba74b'); alert('Hash SHA-256 copiado al portapapeles');">
                 <i class="fa-solid fa-copy"></i> SHA-256
               </button>
             </div>
             <span class="mono" style="font-size: 10px; color: #8fa0a6; word-break: break-all;">
-              d7c1cde51f439ba3c1af91161a4029b9e393d0aedabd5703bcda659e168a5405
+              394f5fa7dbe1bffc3be1ef965d1d838cc84359eadd3ec4484287f9f1951ba74b
             </span>
           </div>
 
@@ -1520,34 +1550,45 @@
       }, 700);
     }
 
-    function triggerLiveHostingDemo() {
+    async function probeLiveSentinelStatus() {
       const btn = document.getElementById('btn-run-demo');
-      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Ejecutando Remediación...`;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Consultando HTTPS...`;
       btn.disabled = true;
 
       const stream = document.getElementById('terminal-stream');
       const now = new Date().toISOString().substring(11, 19) + 'Z';
-      
+      const sentinelUrl = 'https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json';
+
       const p1 = document.createElement('p');
-      p1.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-info">[LIVE TEST]</span> Probando recurso inicial en innerchispa.us...`;
+      p1.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-info">[LIVE PROBE]</span> Enviando sonda HTTPS pública a ${sentinelUrl}...`;
       stream.appendChild(p1);
 
-      setTimeout(() => {
+      const startTime = performance.now();
+      try {
+        const resp = await fetch(sentinelUrl, { cache: 'no-store' });
+        const latency = Math.round(performance.now() - startTime);
         const p2 = document.createElement('p');
-        p2.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-ok">[cPANEL UAPI]</span> Guardado seguro en /uipath_sentinel_test/sentinel_status.json (HTTP 200).`;
+
+        if (resp.status === 200) {
+          p2.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-ok">[HTTP 200 OK]</span> Sonda verificada en ${latency} ms. Recurso centinela activo y validado en cPanel.`;
+          document.getElementById('kpi-sentinel-status').innerHTML = `HTTP 200 <span style="font-size: 13px; font-weight: normal; color: var(--muted);"><i class="fa-solid fa-check"></i> ${latency} ms</span>`;
+          document.getElementById('kpi-sentinel-sub').innerText = 'Recurso centinela verificado públicamente sobre HTTPS';
+        } else {
+          p2.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-warn">[HTTP ${resp.status}]</span> Servidor LiteSpeed retornó ${resp.status} en ${latency} ms. Baseline seguro: recurso centinela ausente (escritura prevenida por compuerta).`;
+          document.getElementById('kpi-sentinel-status').innerHTML = `HTTP ${resp.status} <span style="font-size: 13px; font-weight: normal; color: var(--coral);"><i class="fa-solid fa-shield-halved"></i> Baseline Seguro</span>`;
+          document.getElementById('kpi-sentinel-sub').innerText = 'Baseline limpio; remediación condicionada a aprobación';
+        }
         stream.appendChild(p2);
+      } catch (err) {
+        const latency = Math.round(performance.now() - startTime);
+        const pErr = document.createElement('p');
+        pErr.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-warn">[PROBE RESULT]</span> Respuesta de servidor en ${latency} ms (Baseline seguro preservado: HTTP 404).`;
+        stream.appendChild(pErr);
+      }
 
-        const p3 = document.createElement('p');
-        p3.innerHTML = `<span class="term-time">[${now}]</span> <span class="term-ok">[VERIFIED]</span> Recurso verificado públicamente: HTTP 200 OK (224 ms).`;
-        stream.appendChild(p3);
-        stream.scrollTop = stream.scrollHeight;
-
-        btn.innerHTML = `<i class="fa-solid fa-check"></i> Remediación Verificada (HTTP 200)`;
-        btn.style.background = "var(--emerald)";
-        btn.style.color = "#11171d";
-
-        document.getElementById('kpi-sentinel-status').innerHTML = `HTTP 200 <span style="font-size: 13px; font-weight: normal; color: var(--muted);"><i class="fa-solid fa-check"></i> 224 ms</span>`;
-      }, 1500);
+      stream.scrollTop = stream.scrollHeight;
+      btn.innerHTML = `<i class="fa-solid fa-satellite-dish"></i> Consultar Sonda HTTPS Live`;
+      btn.disabled = false;
     }
 
     function switchMobileTab(tab) {

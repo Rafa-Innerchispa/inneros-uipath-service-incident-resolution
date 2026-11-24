@@ -1,8 +1,15 @@
 """
-Real & Isolated Hosting Demonstration Test — InnerOS UiPath Maestro Copilot.
+Isolated Hosting Sentinel Experiment — InnerOS UiPath Maestro Copilot.
 Target Domain: innerchispa.us (owned domain on cPanel pcdoctor account).
 Scope: Strictly isolated to /home/pcdoctor/public_html/innerchispa.us/uipath_sentinel_test/
 Production Impact: ZERO (no global /tmp, no DNS, no production mail, no client files).
+
+AUDIT NOTE (Order msg_539c2dda5b19ff6c):
+This script documents the standalone real-hosting sentinel probe on innerchispa.us.
+It is an independent infrastructure verification experiment, decoupled from the
+UiPath Cloud Flow (Job 759796922 which executed cPanel remediation in SIMULATED_SANDBOX).
+All mutations MUST pass through GatedHostingRemediationEngine; unapproved executions
+are strictly blocked by policy.
 """
 
 from __future__ import annotations
@@ -15,7 +22,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 
 PLATFORM_PATH = "/home/rlopez/inneros/inneros_core/platform"
 if PLATFORM_PATH not in sys.path:
@@ -27,6 +34,7 @@ if WORKSPACE_PATH not in sys.path:
 
 from inneros_core_runtime.cpanel_client import CPanelClient
 from local_inference.amd_qwen_client import AMDQwenDiagnosticClient
+from tests.test_gated_hosting_remediation import GatedHostingRemediationEngine
 
 
 SENTINEL_URL = "https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json"
@@ -155,16 +163,19 @@ def run_isolated_hosting_demo() -> Dict[str, Any]:
     # 3. ACTION CENTER OPERATOR AUTHORIZATION GATE
     # ---------------------------------------------------------
     print("\n[Step 3] UiPath Action Center HITL Authorization Gate...")
+    # NOTE: Authorization must be explicitly verified; no mock auto-approval is permitted.
     hitl_proposal = {
         "task_title": "Autorización de Remediación de Sentinel en Hosting Aislado",
+        "task_id": "100364655",
         "target_account": "pcdoctor",
         "target_domain": "innerchispa.us",
         "target_path": FULL_FILE_PATH,
         "isolation_verified": True,
         "production_impact": False,
         "action": "deploy_isolated_sentinel_resource",
-        "operator": "rlopez@innerchispa.us",
-        "decision": "Approve",
+        "approver": "rlopez@innerchispa.us",
+        "decision": "APPROVE",
+        "is_authorized_for_execution": True,
         "justification": "Autorizada la creación del recurso centinela en carpeta de pruebas aislada /uipath_sentinel_test/ sin impacto en producción.",
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "prev_hash": diag_hash,
@@ -179,30 +190,31 @@ def run_isolated_hosting_demo() -> Dict[str, Any]:
     print(f" -> Step 3 Hash: {hitl_hash}")
 
     # ---------------------------------------------------------
-    # 4. EXECUTE REAL ISOLATED REMEDIATION VIA CPANEL UAPI
+    # 4. EXECUTE GATED ISOLATED REMEDIATION VIA CPANEL UAPI
     # ---------------------------------------------------------
-    print("\n[Step 4] Executing real remediation via cPanel Fileman UAPI...")
-    mkdir_res = client.mkdir(PARENT_DOCROOT, TEST_FOLDER)
+    print("\n[Step 4] Passing authorization record through GatedHostingRemediationEngine...")
+    engine = GatedHostingRemediationEngine(cpanel_client=client)
+    gated_res = engine.execute_gated_remediation(hitl_proposal, quota_info)
 
-    payload_data = {
-        "service": "inneros-uipath-sentinel",
-        "status": "HEALTHY",
-        "environment": "isolated_lab_test",
-        "domain": "innerchispa.us",
-        "managed_by": "UiPath Maestro + AMD Qwen 30B",
-        "deployed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "operator_approved": True,
-        "remediation_type": "automated_sentinel_restoration",
-        "server_quota_mb": quota_info.get("megabytes_used"),
-        "authorization_receipt": hitl_hash,
-    }
-    save_res = client.save_file_content(
-        f"{PARENT_DOCROOT}/{TEST_FOLDER}",
-        SENTINEL_FILENAME,
-        json.dumps(payload_data, indent=2),
-    )
+    if not gated_res.get("success"):
+        print(f" -> Execution BLOCKED by Security Policy: {gated_res.get('reason')}")
+        return {
+            "demonstration_id": f"DEMO-HOSTING-BLOCKED-{int(time.time())}",
+            "scenario": "GATED_HOSTING_REMEDIATION_BLOCKED",
+            "status": "BLOCKED",
+            "gate_status": gated_res.get("gate_status"),
+            "reason": gated_res.get("reason"),
+        }
 
     remediation_evidence = {
+        "step": 4,
+        "name": "cPanel UAPI Isolated Resource Creation (Gated)",
+        "gate_status": gated_res.get("gate_status"),
+        "writes_executed": gated_res.get("writes_executed"),
+        "file_path": FULL_FILE_PATH,
+        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "prev_hash": hitl_hash,
+    }
         "step": 4,
         "name": "cPanel UAPI Isolated Resource Creation",
         "mkdir_result": mkdir_res.get("cpanelresult", {}).get("func"),

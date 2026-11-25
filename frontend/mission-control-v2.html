@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InnerOS | Mission Control</title>
+<meta name="description" content="InnerOS Mission Control: local AI diagnostics, governed incident resolution and verifiable infrastructure operations.">
+<meta name="theme-color" content="#11171d">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--ink:#192127;--paper:#f5f4ef;--muted:#626d74;--line:#d9ded9;--night:#11171d;--cyan:#a4e4de;--coral:#f1a18a;--violet:#bab4ef;--radius:5px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.7 'DM Sans',Arial,sans-serif}button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #6e8bde;outline-offset:4px}
+.wrap{max-width:1290px;width:calc(100% - 84px);margin:0 auto}
+header{background:var(--night);color:#f7f8f4;position:sticky;top:0;z-index:10;border-bottom:1px solid #ffffff20}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{font-size:24px;font-weight:700;letter-spacing:-.065em;display:flex;gap:11px;align-items:center}.brand img{width:38px;height:38px;object-fit:contain}.brand em{font-style:normal;color:var(--cyan)}
+.navlinks{display:flex;gap:30px;align-items:center;color:#b8c5c8;font-size:13px}.navlinks a:hover{color:var(--cyan)}
+.lang{display:flex;align-items:center;border:1px solid #aababa55;border-radius:4px;padding:3px}.lang button{border:0;color:#acbbbf;background:none;padding:5px 9px;font-size:12px}.lang button[aria-pressed=true]{background:#effaf7;color:#182c2c}
+.hero{isolation:isolate;position:relative;overflow:hidden;min-height:690px;display:flex;align-items:center;background:var(--night);color:#f6f5ef}
+.hero-copy{position:relative;z-index:2;width:min(600px,55%);padding:85px 0 100px}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700;color:#89bfb8}
+h1,h2,h3{font-weight:600;line-height:1.1;letter-spacing:-.058em;margin:0}
+h1{font-size:clamp(56px,6.3vw,94px);max-width:740px;margin:20px 0 27px}h1 em{font-style:normal;color:var(--cyan)}
+.hero p{font-size:17px;color:#b9c9cd;line-height:1.8;max-width:485px;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.button{display:inline-flex;justify-content:space-between;align-items:center;gap:32px;padding:14px 20px;border:1px solid var(--cyan);border-radius:3px;background:var(--cyan);color:#172624;font-size:13px;font-weight:700;min-height:50px}.button.secondary{background:#ffffff08;color:#f2f4f2;border-color:#93aba755}.button:hover{filter:brightness(1.08)}
+.hero-art{position:absolute;right:0;top:0;width:84%;height:100%;z-index:0;overflow:hidden}.hero-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;animation:art-breathe 16s ease-in-out infinite alternate}
+.hero-art:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#11171d 0%,#11171dfb 14%,#11171dd9 27%,#11171d50 58%,#11171d20 100%),linear-gradient(0deg,#11171dba,transparent 27%);z-index:1;pointer-events:none}
+@keyframes art-breathe{from{transform:scale(1)}to{transform:scale(1.035) translateY(-3px)}}
+.hero-proof{display:flex;align-items:center;gap:12px;margin-top:59px;font-size:11px;color:#93aaa9}.hero-proof:before{content:'';width:28px;height:1px;background:var(--cyan)}
+.hero-caption{position:absolute;bottom:24px;right:35px;color:#9db5b4;font-size:10px;z-index:3}
+.rail{background:#e9ede8;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.09em;color:#657671;text-transform:uppercase}
+.rail-inner{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;padding:19px 0}
+.section{padding:105px 0;border-bottom:1px solid var(--line)}.section-top{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:40px;margin-bottom:43px}
+h2{font-size:clamp(38px,4vw,58px);max-width:660px;margin-top:15px}h2 em{font-style:normal;color:#528d89}.section-top p{max-width:415px;color:var(--muted);margin:0;justify-self:end}
+.tabs{display:flex;gap:11px;margin:0 0 22px}.tab{border:1px solid #bdcbc8;background:transparent;border-radius:3px;padding:12px 17px;font-size:12px;font-weight:700;color:#4e605e}.tab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:white}
+.run{background:#fff;border:1px solid var(--line);display:grid;grid-template-columns:1.15fr .85fr;min-height:356px}
+.run-main{padding:40px 47px}.run-side{padding:42px 44px;background:#f0f2ee;border-left:1px solid var(--line)}
+.run h3{font-size:clamp(28px,2.65vw,39px);margin:13px 0 18px}.run-copy{max-width:560px;color:var(--muted);font-size:14px}.run-meta{margin:0;display:grid}.run-meta div{padding:12px 0;display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #d5dfd9;font-size:13px}.run-meta dt{color:#7a8989}.run-meta dd{margin:0;text-align:right;font-weight:700}.run-disclaimer{padding:13px 16px;background:#e3ece6;border-left:3px solid #6d9e93;font-size:12px;margin-top:26px;line-height:1.65}
+.track{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:41px 0 26px}.track button{border:0;background:transparent;position:relative;text-align:center;padding:0 3px;font-size:12px;color:#586965}.track button:before{content:'';width:13px;height:13px;border-radius:50%;display:block;margin:0 auto 15px;background:#9bd3c4;box-shadow:0 0 0 3px #e9f5ee}.track button:not(:first-child):after{content:'';position:absolute;height:1px;top:6px;right:50%;width:100%;background:#9dbeb4;z-index:-1}.track button[aria-pressed=true]:before{background:#2c8378;box-shadow:0 0 0 5px #b3dfd4}.track button[aria-pressed=true]{font-weight:700;color:#1b574f}
+.step-result{min-height:72px;background:#eef2ef;border-left:3px solid #5d9e90;padding:14px 18px;font-size:13px;line-height:1.65;color:#536561}
+.step-result strong{color:var(--ink)}.step-result small{display:block;color:#748782}
+.monitor{display:grid;grid-template-columns:1fr 1fr;gap:25px}.panel{padding:37px;background:#fff;border:1px solid var(--line);min-width:0}
+.probe-result{margin-top:21px;padding:20px;border:1px solid var(--line);background:#f4f6f2;font-size:13px;min-height:84px}.probe-result strong{display:block;font-size:19px;letter-spacing:-.04em}.probe-result code{overflow-wrap:anywhere}
+.panel p{color:var(--muted);font-size:14px;max-width:580px}
+.panel .button{margin-top:18px}.label{font-size:10px;text-transform:uppercase;letter-spacing:.15em;color:#528d89;font-weight:700}
+details{background:#fff;border:1px solid var(--line);padding:26px;margin-top:13px}summary{cursor:pointer;font-weight:700}details p{font-size:13px;color:var(--muted)}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f3f0;padding:18px;font-size:11px;line-height:1.7}.evidence-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}.evidence-links a{border-bottom:1px solid #508e83;font-size:12px;font-weight:700;padding-bottom:4px}.footer{padding:45px 0;display:flex;justify-content:space-between;color:#6c7879;font-size:12px;gap:30px}.core-icon{display:none}
+@media(max-width:990px){.navlinks{gap:14px}.hero{min-height:650px}.hero-copy{width:75%}.hero-art{width:100%;opacity:.75}.hero-art:before{background:linear-gradient(90deg,#11171d 0%,#11171df0 40%,#11171d54 100%)}}
+@media(max-width:740px){.wrap{width:calc(100% - 42px)}.nav{height:auto;min-height:72px;flex-wrap:wrap;padding:13px 0}.navlinks{order:3;width:100%;display:flex;justify-content:space-between;padding-bottom:6px}.navlinks a{font-size:11px}.hero{min-height:720px;align-items:flex-end}.hero-copy{width:100%;padding:250px 0 65px}.hero-art{height:65%;top:0;opacity:.9}.hero-art:before{background:linear-gradient(0deg,#11171d 2%,#11171d44 60%,#11171d19 100%)}h1{font-size:clamp(48px,11vw,70px)}.hero p{font-size:15px}.hero-proof{margin-top:30px}.hero-caption{display:none}.rail-inner{gap:13px;font-size:10px}.section{padding:74px 0}.section-top,.run,.monitor{grid-template-columns:1fr}.section-top{gap:18px}.section-top p{justify-self:start}.run-main,.run-side,.panel{padding:26px}.run-side{border-left:0;border-top:1px solid var(--line)}.tabs{flex-wrap:wrap}.tab{flex:1}.track button{font-size:10px}.footer{display:block}.footer span{display:block;margin-top:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-art img{animation:none}.button:hover{filter:none}}
+</style>
+</head>
+<body>
+<a href="#main" class="sr-only" data-i18n="skip">Skip to main content</a>
+<header><div class="wrap nav">
+<a class="brand" href="#main" aria-label="InnerOS Home"><img src="https://creatorcore.ai/assets/creatorcore-motion/core-mark.webp" alt=""><span>Inner<em>OS</em></span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="#runs" data-i18n="navRuns">Verified runs</a><a href="#monitor" data-i18n="navLive">Live monitor</a><a href="#evidence" data-i18n="navEvidence">Evidence</a></nav>
+<div class="lang" role="group" aria-label="Language"><button id="en" aria-pressed="true" type="button">EN</button><button id="es" aria-pressed="false" type="button">ES</button></div>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap">
+<div class="hero-copy">
+<div class="eyebrow" data-i18n="kicker">INNEROS · AUTONOMOUS OPERATIONS</div>
+<h1 id="hero-title"><span data-i18n="heroOne">AI that acts.</span><br><em data-i18n="heroTwo">Humans in control.</em></h1>
+<p data-i18n="heroDesc">Local intelligence diagnoses infrastructure events. Human approval governs actions. Every result is backed by evidence.</p>
+<div class="actions"><a class="button" href="#runs"><span data-i18n="ctaRuns">Explore a verified run</span><span aria-hidden="true">↗</span></a><a class="button secondary" href="#monitor"><span data-i18n="ctaLive">Check hosting now</span><span aria-hidden="true">↗</span></a></div>
+<div class="hero-proof" data-i18n="proof">Built with AMD local AI · UiPath Maestro · InnerChispa</div>
+</div></div>
+<div class="hero-art" aria-hidden="true"><img src="https://creatorcore.ai/assets/creatorcore-motion/security-home.webp" alt="" fetchpriority="high"></div>
+<span class="hero-caption" data-i18n="artCaption">CreatorCore Living Lab · visual concept, not live telemetry</span>
+</section>
+<div class="rail"><div class="wrap rail-inner"><span>INNEROS</span><span>AMD QWEN 30B</span><span>UIPATH MAESTRO</span><span>HUMAN-IN-THE-LOOP</span><span>SHA-256 EVIDENCE</span></div></div>
+<section class="section" id="runs" aria-labelledby="runs-title"><div class="wrap">
+<div class="section-top"><div><div class="eyebrow" data-i18n="runsEyebrow">THE WORK, NOT THE SLIDES</div><h2 id="runs-title" data-i18n="runsTitle">See what actually happened.</h2></div><p data-i18n="runsIntro">Two independently recorded experiments. Select one to inspect the events and evidence. We do not pretend they were one execution.</p></div>
+<div class="tabs" role="tablist" aria-label="Verified execution selection"><button class="tab" id="tab-cloud" role="tab" aria-selected="true" aria-controls="run-panel" data-run="cloud" data-i18n="cloudTab">UiPath Cloud execution</button><button class="tab" id="tab-hosting" role="tab" aria-selected="false" aria-controls="run-panel" data-run="hosting" data-i18n="hostingTab">Real hosting test</button></div>
+<article class="run" id="run-panel" role="tabpanel" aria-labelledby="tab-cloud">
+<div class="run-main">
+<div class="eyebrow" id="run-kicker">HISTORICAL · VERIFIED</div><h3 id="run-title">UiPath Maestro · Job #759796922</h3>
+<p class="run-copy" id="run-copy"></p>
+<div class="track" id="timeline" aria-label="Run timeline"></div>
+<div class="step-result" id="step-result" aria-live="polite"></div>
+<div class="run-disclaimer" id="run-disclaimer"></div>
+</div>
+<aside class="run-side"><div class="eyebrow" data-i18n="evidenceSummary">RUN EVIDENCE</div><dl class="run-meta">
+<div><dt data-i18n="type">Type</dt><dd id="run-type">Cloud orchestration</dd></div><div><dt data-i18n="result">Result</dt><dd id="run-status">Successful</dd></div><div><dt data-i18n="recorded">Recorded</dt><dd id="run-date">2026-11-20 UTC</dd></div><div><dt data-i18n="approval">Approval</dt><dd id="run-approval">Action Center #100364655</dd></div><div><dt data-i18n="change">Real hosting write</dt><dd id="run-write">No · simulated stage</dd></div></dl>
+<p class="small" id="run-meta-copy"></p>
+<a id="run-evidence-link" class="button secondary" href="#evidence"><span data-i18n="viewEvidence">Review evidence</span> ↗</a>
+</aside>
+</article></div></section>
+<section class="section" id="monitor" aria-labelledby="monitor-title"><div class="wrap">
+<div class="section-top"><div><div class="eyebrow" data-i18n="liveEyebrow">CURRENT STATE · ON-DEMAND</div><h2 id="monitor-title" data-i18n="liveTitle">One real request. No theater.</h2></div><p data-i18n="liveIntro">Query the isolated test resource on our own hosting. An HTTP 404 is expected at rest after cleanup; it is not a production outage.</p></div>
+<div class="monitor"><div class="panel"><div class="label" data-i18n="probeLabel">REAL HTTPS PROBE</div><h3 style="font-size:30px;margin:14px 0">innerchispa.us</h3><p data-i18n="probeDesc">A read-only browser request. It does not start UiPath, run a model, or change server files.</p><button class="button" type="button" id="probe"><span data-i18n="probeBtn">Check resource now</span> ↗</button><div class="probe-result" id="probe-result" role="status" aria-live="polite"><span data-i18n="probeIdle">No current measurement yet. Press the button.</span></div></div>
+<div class="panel"><div class="label" data-i18n="scopeLabel">SCOPE & HONESTY</div><h3 style="font-size:30px;margin:14px 0" data-i18n="scopeTitle">What this does not do.</h3><p data-i18n="scopeDesc">This public dashboard never approves actions, writes to hosting, or triggers remediation. Historical Cloud and hosting experiments remain separate until an authenticated, correlated end-to-end run is certified.</p><p class="small" data-i18n="scopeNote">All actions requiring access to UiPath, cPanel or the owner vault remain private.</p></div></div>
+</div></section>
+<section class="section" id="evidence" aria-labelledby="evidence-title"><div class="wrap">
+<div class="section-top"><div><div class="eyebrow" data-i18n="evidenceEyebrow">UNDER THE HOOD</div><h2 id="evidence-title" data-i18n="evidenceTitle">Evidence without the noise.</h2></div><p data-i18n="evidenceIntro">Inspect the technical details only when you need them. Source code and action permissions remain private.</p></div>
+<details><summary data-i18n="techCloud">UiPath Cloud: 14-node Maestro workflow</summary><p data-i18n="techCloudDesc">Run 759796922 (release 2087644, v1.0.26) finished successfully. Human Quick Form task #100364655 was approved. The cPanel step executed in SIMULATED_SANDBOX, not on live hosting.</p><pre>Flow: IncidentResolutionFlow v1.0.26
+Job: 759796922
+Human task: 100364655
+Stage 4: SIMULATED_SANDBOX
+Final state: Successful</pre></details>
+<details><summary data-i18n="techHosting">Real hosting: isolated sentinel experiment</summary><p data-i18n="techHostingDesc">The independent local test used cPanel UAPI to create a sentinel resource under /uipath_sentinel_test/, yielding HTTP 404 → 200. The temporary resource was cleaned up. This was not the Stage 4 action of Cloud Job 759796922.</p><pre>Domain: innerchispa.us
+Test scope: /uipath_sentinel_test/
+Before: HTTP 404
+After: HTTP 200
+Current baseline after cleanup: HTTP 404 (expected)</pre></details>
+<details><summary data-i18n="techIntegrity">Integrity: SHA-256 receipts</summary><p data-i18n="techIntegrityDesc">This page shows recorded hash identifiers; verify them against the original downloaded evidence, not against the appearance of this dashboard.</p><pre>Hosting experimental chain:
+b6a512169529f8523dbb18df520835a7d5a61d782f9e767419488fdc76753de8
+
+Local policy-gate evaluation:
+601e4a9e20145b91e9252c11c7c4ced8f39d21545cfe8e22fe042dde49eb7918</pre><button class="button secondary" type="button" id="copy-hash"><span data-i18n="copy">Copy hosting hash</span> ↗</button><span id="copy-status" aria-live="polite" style="margin-left:13px;font-size:12px"></span></details>
+<div class="evidence-links"><a href="https://mcp.pcdoctor.ai/uipath/demo_walkthrough.mp4" target="_blank" rel="noopener" data-i18n="video">Recorded walkthrough ↗</a><a href="https://mcp.pcdoctor.ai/uipath/download/inneros-uipath-maestro-challenge-20261119-final.zip" target="_blank" rel="noopener" data-i18n="zip">Download source/evidence ZIP ↗</a><a href="https://cloud.uipath.com/innerchispa/DefaultTenant/actions_/tasks/100364655" target="_blank" rel="noopener" data-i18n="actionCenter">Action Center (login required) ↗</a></div>
+<p class="small" data-i18n="evidenceWarning">These links refer to recorded artifacts and may require authentication. File availability and integrity must be validated during staging review.</p>
+</div></section>
+</main>
+<footer><div class="wrap footer"><strong>InnerOS · <span data-i18n="footerOne">Built by InnerChispa</span></strong><span data-i18n="footerTwo">2026 · Read-only demonstration · Human-governed AI</span></div></footer>
+<script>
+(function(){
+'use strict';
+var T={
+en:{
+skip:'Skip to main content',navRuns:'Verified runs',navLive:'Live monitor',navEvidence:'Evidence',kicker:'INNEROS · AUTONOMOUS OPERATIONS',heroOne:'AI that acts.',heroTwo:'Humans in control.',heroDesc:'Local intelligence diagnoses infrastructure events. Human approval governs actions. Every result is backed by evidence.',ctaRuns:'Explore a verified run',ctaLive:'Check hosting now',proof:'Built with AMD local AI · UiPath Maestro · InnerChispa',artCaption:'CreatorCore Living Lab · visual concept, not live telemetry',runsEyebrow:'THE WORK, NOT THE SLIDES',runsTitle:'See what actually happened.',runsIntro:'Two independently recorded experiments. Select one to inspect the events and evidence. We do not pretend they were one execution.',cloudTab:'UiPath Cloud execution',hostingTab:'Real hosting test',evidenceSummary:'RUN EVIDENCE',type:'Type',result:'Result',recorded:'Recorded',approval:'Approval',change:'Real hosting write',viewEvidence:'Review evidence',liveEyebrow:'CURRENT STATE · ON-DEMAND',liveTitle:'One real request. No theater.',liveIntro:'Query the isolated test resource on our own hosting. An HTTP 404 is expected at rest after cleanup; it is not a production outage.',probeLabel:'REAL HTTPS PROBE',probeDesc:'A read-only browser request. It does not start UiPath, run a model, or change server files.',probeBtn:'Check resource now',probeIdle:'No current measurement yet. Press the button.',scopeLabel:'SCOPE & HONESTY',scopeTitle:'What this does not do.',scopeDesc:'This public dashboard never approves actions, writes to hosting, or triggers remediation. Historical Cloud and hosting experiments remain separate until an authenticated, correlated end-to-end run is certified.',scopeNote:'All actions requiring access to UiPath, cPanel or the owner vault remain private.',evidenceEyebrow:'UNDER THE HOOD',evidenceTitle:'Evidence without the noise.',evidenceIntro:'Inspect the technical details only when you need them. Source code and action permissions remain private.',techCloud:'UiPath Cloud: 14-node Maestro workflow',techCloudDesc:'Run 759796922 (release 2087644, v1.0.26) finished successfully. Human Quick Form task #100364655 was approved. The cPanel step executed in SIMULATED_SANDBOX, not on live hosting.',techHosting:'Real hosting: isolated sentinel experiment',techHostingDesc:'The independent local test used cPanel UAPI to create a sentinel resource under /uipath_sentinel_test/, yielding HTTP 404 → 200. The temporary resource was cleaned up. This was not the Stage 4 action of Cloud Job 759796922.',techIntegrity:'Integrity: SHA-256 receipts',techIntegrityDesc:'This page shows recorded hash identifiers; verify them against the original downloaded evidence, not against the appearance of this dashboard.',copy:'Copy hosting hash',video:'Recorded walkthrough ↗',zip:'Download source/evidence ZIP ↗',actionCenter:'Action Center (login required) ↗',evidenceWarning:'These links refer to recorded artifacts and may require authentication. File availability and integrity must be validated during staging review.',footerOne:'Built by InnerChispa',footerTwo:'2026 · Read-only demonstration · Human-governed AI',
+steps:['Detect','Diagnose','Approve','Execute','Verify'],
+cloud:{kicker:'RECORDED · CLOUD ORCHESTRATION',title:'UiPath Maestro · Job #759796922',copy:'A 14-node workflow completed in UiPath Cloud with local AMD Qwen diagnostic inference and a genuine Action Center approval. Its remediation stage was simulated.',disclaimer:'Important: this job did NOT change the real hosting. The independent hosting test is shown in the other tab.',type:'Cloud orchestration',status:'Successful',date:'2026-11-20 UTC',approval:'Task #100364655',write:'No · sandbox action',meta:'Recorded event times, not a live execution.',events:['Ticket intake completed (subjob 759796935).','Local Qwen diagnosis completed (subjob 759796948).','Human Quick Form task #100364655 approved.','cPanel action ran in SIMULATED_SANDBOX (759800549).','SHA-256 evidence chain finalized (759800582).']},
+hosting:{kicker:'RECORDED · INDEPENDENT LIVE HOSTING TEST',title:'Isolated cPanel sentinel · innerchispa.us',copy:'A separate local test used real cPanel API calls inside an isolated test directory. It demonstrated the server transition from HTTP 404 to 200, then restored the clean baseline.',disclaimer:'Important: this test was not caused by or approved within the certified UiPath Cloud Job #759796922. Local policy gate tests do not constitute UiPath-authenticated authorization.',type:'Local isolated experiment',status:'HTTP 404 → 200',date:'2026-11-20 UTC',approval:'Local gate fixture',write:'Yes · isolated test only',meta:'Temporary test resource removed after verification.',events:['Isolated sentinel was absent: HTTP 404.','AMD Qwen analyzed the recorded hosting signal.','Local gate policy tests evaluated approval/rejection.','cPanel UAPI wrote a test-only sentinel file.','HTTP 200 was observed; cleanup restored HTTP 404.']},
+probeBusy:'Querying server…',probe404:'HTTP 404 · EXPECTED SAFE BASELINE',probe200:'HTTP 200 · TEST RESOURCE PRESENT',probeOther:'HTTP response',probeError:'Cannot verify status from this browser. Network or CORS restrictions may prevent reading the response.',probeWhen:'Checked at',probeMs:'Elapsed',probeRaw:'Target',copied:'Copied',copyFail:'Copy unavailable: select the hash manually.'
+},
+es:{
+skip:'Ir al contenido principal',navRuns:'Ejecuciones verificadas',navLive:'Monitor en vivo',navEvidence:'Evidencias',kicker:'INNEROS · OPERACIONES AUTÓNOMAS',heroOne:'IA que actúa.',heroTwo:'Humanos al mando.',heroDesc:'La inteligencia local diagnostica eventos de infraestructura. La autorización humana gobierna las acciones. Cada resultado tiene evidencias.',ctaRuns:'Explorar una ejecución',ctaLive:'Consultar hosting ahora',proof:'Construido con IA local AMD · UiPath Maestro · InnerChispa',artCaption:'CreatorCore Living Lab · concepto visual, no telemetría en vivo',runsEyebrow:'HECHOS, NO PRESENTACIONES',runsTitle:'Mira lo que realmente ocurrió.',runsIntro:'Dos experimentos registrados de forma independiente. Selecciona uno para revisar eventos y evidencias. No fingimos que fueron la misma ejecución.',cloudTab:'Ejecución UiPath Cloud',hostingTab:'Prueba real de hosting',evidenceSummary:'EVIDENCIA DE LA EJECUCIÓN',type:'Tipo',result:'Resultado',recorded:'Registrado',approval:'Autorización',change:'Escritura real en hosting',viewEvidence:'Revisar evidencias',liveEyebrow:'ESTADO ACTUAL · BAJO DEMANDA',liveTitle:'Una consulta real. Sin teatro.',liveIntro:'Consulta el recurso aislado de prueba en nuestro hosting. HTTP 404 es esperado después de limpiar el centinela; no representa una caída de producción.',probeLabel:'CONSULTA HTTPS REAL',probeDesc:'Solicitud de solo lectura desde el navegador. No inicia UiPath, no ejecuta un modelo ni cambia archivos del servidor.',probeBtn:'Consultar recurso ahora',probeIdle:'Todavía no hay una medición actual. Pulsa el botón.',scopeLabel:'ALCANCE Y TRANSPARENCIA',scopeTitle:'Lo que esto no hace.',scopeDesc:'Este panel público nunca aprueba acciones, escribe en hosting ni inicia reparaciones. Las pruebas históricas de Cloud y hosting permanecen separadas hasta certificar una ejecución integral auténtica.',scopeNote:'Las acciones que requieren acceso a UiPath, cPanel o al Vault permanecen privadas.',evidenceEyebrow:'DETALLES TÉCNICOS',evidenceTitle:'Evidencias sin saturación.',evidenceIntro:'Consulta detalles técnicos solo cuando los necesites. El código fuente y los permisos de acción siguen siendo privados.',techCloud:'UiPath Cloud: flujo Maestro de 14 nodos',techCloudDesc:'La ejecución 759796922 (release 2087644, v1.0.26) finalizó correctamente. El humano aprobó la tarea Quick Form #100364655. La etapa cPanel se ejecutó como SIMULATED_SANDBOX, no en el hosting real.',techHosting:'Hosting real: experimento aislado de centinela',techHostingDesc:'La prueba local independiente empleó cPanel UAPI para crear un recurso en /uipath_sentinel_test/, con transición HTTP 404 → 200. Después se eliminó el recurso temporal. No fue la etapa 4 de la ejecución Cloud 759796922.',techIntegrity:'Integridad: recibos SHA-256',techIntegrityDesc:'Esta página muestra identificadores hash registrados; verifícalos contra las evidencias descargadas, no contra la apariencia del panel.',copy:'Copiar hash del hosting',video:'Video de recorrido grabado ↗',zip:'Descargar ZIP del proyecto/evidencias ↗',actionCenter:'Action Center (requiere acceso) ↗',evidenceWarning:'Los enlaces llevan a artefactos registrados y algunos pueden exigir autenticación. Se comprobará su disponibilidad e integridad durante la revisión en staging.',footerOne:'Construido por InnerChispa',footerTwo:'2026 · Demostración de solo lectura · IA gobernada por humanos',
+steps:['Detectar','Diagnosticar','Aprobar','Ejecutar','Verificar'],
+cloud:{kicker:'REGISTRADO · ORQUESTACIÓN CLOUD',title:'UiPath Maestro · Job #759796922',copy:'Flujo de 14 nodos completado en UiPath Cloud con diagnóstico local AMD Qwen y aprobación humana auténtica en Action Center. La etapa de remediación fue simulada.',disclaimer:'Importante: este Job NO modificó el hosting real. La prueba independiente del hosting está en la otra pestaña.',type:'Orquestación Cloud',status:'Exitoso',date:'2026-11-20 UTC',approval:'Tarea #100364655',write:'No · acción simulada',meta:'Marcas temporales registradas, no una ejecución actual.',events:['Ingreso del ticket completado (subjob 759796935).','Diagnóstico local Qwen completado (subjob 759796948).','Quick Form humana #100364655 aprobada.','Acción cPanel ejecutada en SIMULATED_SANDBOX (759800549).','Cadena de evidencia SHA-256 finalizada (759800582).']},
+hosting:{kicker:'REGISTRADO · PRUEBA REAL INDEPENDIENTE',title:'Centinela cPanel aislado · innerchispa.us',copy:'Una prueba local separada utilizó llamadas reales a la API cPanel dentro de una carpeta exclusiva. Demostró la transición HTTP 404 a 200 y restauró el estado limpio después.',disclaimer:'Importante: esta prueba no fue causada ni aprobada dentro del Job certificado UiPath Cloud #759796922. Las pruebas de compuerta local no equivalen a autorización autenticada de UiPath.',type:'Experimento local aislado',status:'HTTP 404 → 200',date:'2026-11-20 UTC',approval:'Fixture de compuerta local',write:'Sí · solo laboratorio aislado',meta:'Recurso de prueba temporal retirado tras verificar.',events:['El centinela aislado estaba ausente: HTTP 404.','AMD Qwen analizó la señal registrada del hosting.','Las pruebas de compuerta local evaluaron aprobación/rechazo.','cPanel UAPI escribió un archivo centinela de prueba.','Se observó HTTP 200; la limpieza restauró HTTP 404.']},
+probeBusy:'Consultando servidor…',probe404:'HTTP 404 · ESTADO SEGURO ESPERADO',probe200:'HTTP 200 · RECURSO DE PRUEBA PRESENTE',probeOther:'Respuesta HTTP',probeError:'No se puede verificar desde este navegador. Las restricciones de red o CORS pueden impedir leer la respuesta.',probeWhen:'Comprobado a las',probeMs:'Duración',probeRaw:'Destino',copied:'Copiado',copyFail:'No se pudo copiar: selecciona manualmente el hash.'
+}};
+var currentLang='en',currentRun='cloud',currentStep=0,probeState=null;
+try{currentLang=localStorage.getItem('inneros.mission.lang')==='es'?'es':'en'}catch(e){}
+function tr(k){return T[currentLang][k]||T.en[k]||k}
+function setLang(lang){
+ currentLang=lang==='es'?'es':'en';document.documentElement.lang=currentLang;
+ try{localStorage.setItem('inneros.mission.lang',currentLang)}catch(e){}
+ document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=tr(el.dataset.i18n)});
+ ['en','es'].forEach(function(k){document.getElementById(k).setAttribute('aria-pressed',String(k===currentLang))});
+ renderRun();renderProbe();
+}
+function renderRun(){
+ var data=T[currentLang][currentRun];
+ ['kicker','title','copy','disclaimer'].forEach(function(k){document.getElementById('run-'+k).textContent=data[k]});
+ ['type','status','date','approval'].forEach(function(k){document.getElementById('run-'+k).textContent=data[k]});
+ document.getElementById('run-write').textContent=data.write;
+ document.getElementById('run-meta-copy').textContent=data.meta;
+ document.querySelectorAll('[data-run]').forEach(function(b){var a=b.dataset.run===currentRun;b.setAttribute('aria-selected',String(a));if(a)document.getElementById('run-panel').setAttribute('aria-labelledby',b.id)});
+ var timeline=document.getElementById('timeline');timeline.textContent='';
+ T[currentLang].steps.forEach(function(step,i){var b=document.createElement('button');b.type='button';b.textContent=step;b.setAttribute('aria-pressed',String(currentStep===i));b.addEventListener('click',function(){currentStep=i;renderRun()});timeline.appendChild(b)});
+ var res=document.getElementById('step-result');res.textContent='';var strong=document.createElement('strong');strong.textContent=T[currentLang].steps[currentStep]+': ';res.appendChild(strong);res.appendChild(document.createTextNode(data.events[currentStep]));
+}
+function renderProbe(){
+ var el=document.getElementById('probe-result');el.textContent='';
+ if(!probeState){el.textContent=tr('probeIdle');return}
+ var strong=document.createElement('strong');strong.textContent=probeState.error?tr('probeError'):probeState.status===404?tr('probe404'):probeState.status===200?tr('probe200'):tr('probeOther')+' '+probeState.status;el.appendChild(strong);
+ var line=document.createElement('span');line.textContent=tr('probeWhen')+': '+probeState.time+' · '+tr('probeMs')+': '+probeState.ms+' ms';el.appendChild(line);
+ var target=document.createElement('div');target.style.cssText='font-size:11px;color:#778580;overflow-wrap:anywhere';target.textContent=tr('probeRaw')+': '+probeState.url;el.appendChild(target);
+}
+async function probe(){
+ var url='https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json';var button=document.getElementById('probe');button.disabled=true;button.querySelector('span').textContent=tr('probeBusy');var start=performance.now();
+ try{var res=await fetch(url,{cache:'no-store',mode:'cors',signal:AbortSignal.timeout(10000)});probeState={status:res.status,ms:Math.round(performance.now()-start),time:new Date().toISOString(),url:url};}
+ catch(e){probeState={error:true,ms:Math.round(performance.now()-start),time:new Date().toISOString(),url:url};}
+ button.disabled=false;button.querySelector('span').textContent=tr('probeBtn');renderProbe();
+}
+document.getElementById('en').addEventListener('click',function(){setLang('en')});document.getElementById('es').addEventListener('click',function(){setLang('es')});
+document.querySelectorAll('[data-run]').forEach(function(b){b.addEventListener('click',function(){currentRun=b.dataset.run;currentStep=0;renderRun()})});
+document.getElementById('probe').addEventListener('click',probe);
+document.getElementById('copy-hash').addEventListener('click',async function(){var v='b6a512169529f8523dbb18df520835a7d5a61d782f9e767419488fdc76753de8';try{await navigator.clipboard.writeText(v);document.getElementById('copy-status').textContent=tr('copied')}catch(e){document.getElementById('copy-status').textContent=tr('copyFail')}});
+setLang(currentLang);
+})();
+</script>
+</body>
+</html>

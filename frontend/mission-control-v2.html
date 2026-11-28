@@ -46,6 +46,26 @@ details{background:#fff;border:1px solid var(--line);padding:26px;margin-top:13p
 @media(max-width:990px){.navlinks{gap:14px}.hero{min-height:650px}.hero-copy{width:75%}.hero-art{width:100%;opacity:.75}.hero-art:before{background:linear-gradient(90deg,#11171d 0%,#11171df0 40%,#11171d54 100%)}}
 @media(max-width:740px){.wrap{width:calc(100% - 42px)}.nav{height:auto;min-height:72px;flex-wrap:wrap;padding:13px 0}.navlinks{order:3;width:100%;display:flex;justify-content:space-between;padding-bottom:6px}.navlinks a{font-size:11px}.hero{min-height:720px;align-items:flex-end}.hero-copy{width:100%;padding:250px 0 65px}.hero-art{height:65%;top:0;opacity:.9}.hero-art:before{background:linear-gradient(0deg,#11171d 2%,#11171d44 60%,#11171d19 100%)}h1{font-size:clamp(48px,11vw,70px)}.hero p{font-size:15px}.hero-proof{margin-top:30px}.hero-caption{display:none}.rail-inner{gap:13px;font-size:10px}.section{padding:74px 0}.section-top,.run,.monitor{grid-template-columns:1fr}.section-top{gap:18px}.section-top p{justify-self:start}.run-main,.run-side,.panel{padding:26px}.run-side{border-left:0;border-top:1px solid var(--line)}.tabs{flex-wrap:wrap}.tab{flex:1}.track button{font-size:10px}.footer{display:block}.footer span{display:block;margin-top:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-art img{animation:none}.button:hover{filter:none}}
+
+/* Mission Control: illustrative motion, never a representation of live telemetry. */
+.hero-art{--motion-x:0px;--motion-y:0px;--motion-rx:0deg;--motion-ry:0deg;perspective:1250px}
+.hero-art img{transform:translate3d(var(--motion-x),var(--motion-y),0) rotateX(var(--motion-rx)) rotateY(var(--motion-ry)) scale(1.045);will-change:transform;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.hero-art .motion-field{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:.82}
+.hero-art .motion-orbit{position:absolute;left:64%;top:42%;width:clamp(190px,27vw,390px);aspect-ratio:1;border:1px solid #a4e4de40;border-radius:50%;transform:translate(-50%,-50%) rotate(12deg);box-shadow:0 0 65px #a4e4de12,inset 0 0 44px #b6b2ef10;animation:mission-orbit 22s linear infinite}
+.hero-art .motion-orbit:nth-child(2){width:clamp(130px,20vw,280px);border-color:#bab4ef45;animation-direction:reverse;animation-duration:16s}
+.hero-art .motion-orbit:before{content:'';position:absolute;top:13%;left:14%;width:9px;height:9px;border-radius:50%;background:#a4e4de;box-shadow:0 0 17px #a4e4de,0 0 40px #a4e4de}
+.hero-art .motion-orbit:nth-child(2):before{background:#f1a18a;box-shadow:0 0 17px #f1a18a}
+.hero-art .motion-signal{position:absolute;left:72%;top:26%;width:7px;height:7px;background:#f1a18a;border-radius:50%;box-shadow:0 0 16px #f1a18a;animation:mission-signal 4.8s ease-in-out infinite}
+.hero-art .motion-signal:nth-child(4){left:80%;top:68%;background:#bab4ef;box-shadow:0 0 16px #bab4ef;animation-delay:-2.1s}
+.motion-toggle{position:absolute;z-index:5;right:34px;bottom:46px;min-height:36px;background:#11171dcf;border:1px solid #a4e4de77;border-radius:40px;color:#e4f4f0;font:600 11px/1.3 'DM Sans',Arial,sans-serif;padding:9px 13px;backdrop-filter:blur(10px);cursor:pointer}
+.motion-toggle:hover{border-color:#a4e4de}
+@keyframes mission-orbit{to{transform:translate(-50%,-50%) rotate(372deg)}}
+@keyframes mission-signal{0%,100%{opacity:.25;transform:scale(.65)}50%{opacity:1;transform:scale(1.5)}}
+.hero-art.motion-paused img{transform:scale(1.045)!important;transition:transform .6s ease}
+.hero-art.motion-paused .motion-field *{animation-play-state:paused!important}
+@media(max-width:740px){.hero-art .motion-orbit{left:72%;top:35%}.motion-toggle{bottom:16px;right:16px}.hero-art .motion-field{opacity:.62}}
+@media(prefers-reduced-motion:reduce){.hero-art img{animation:none!important;transform:none!important;transition:none!important}.hero-art .motion-field *{animation:none!important}.hero-art .motion-signal{opacity:.7}}
+
 </style>
 </head>
 <body>
@@ -64,7 +84,7 @@ details{background:#fff;border:1px solid var(--line);padding:26px;margin-top:13p
 <div class="actions"><a class="button" href="#runs"><span data-i18n="ctaRuns">Explore a verified run</span><span aria-hidden="true">↗</span></a><a class="button secondary" href="#monitor"><span data-i18n="ctaLive">Check hosting now</span><span aria-hidden="true">↗</span></a></div>
 <div class="hero-proof" data-i18n="proof">Built with AMD local AI · UiPath Maestro · InnerChispa</div>
 </div></div>
-<div class="hero-art" aria-hidden="true"><img src="https://creatorcore.ai/assets/creatorcore-motion/security-home.webp" alt="" fetchpriority="high"></div>
+<div class="hero-art" aria-hidden="true"><img src="https://creatorcore.ai/assets/creatorcore-motion/security-home.webp" alt="" fetchpriority="high"><div class="motion-field" aria-hidden="true"><div class="motion-orbit"></div><div class="motion-orbit"></div><div class="motion-signal"></div><div class="motion-signal"></div></div></div><button class="motion-toggle" type="button" id="motion-toggle" aria-pressed="false" aria-label="Pause visual effects">Pause effects</button>
 <span class="hero-caption" data-i18n="artCaption">CreatorCore Living Lab · visual concept, not live telemetry</span>
 </section>
 <div class="rail"><div class="wrap rail-inner"><span>INNEROS</span><span>AMD QWEN 30B</span><span>UIPATH MAESTRO</span><span>HUMAN-IN-THE-LOOP</span><span>SHA-256 EVIDENCE</span></div></div>
@@ -169,6 +189,40 @@ document.querySelectorAll('[data-run]').forEach(function(b){b.addEventListener('
 document.getElementById('probe').addEventListener('click',probe);
 document.getElementById('copy-hash').addEventListener('click',async function(){var v='b6a512169529f8523dbb18df520835a7d5a61d782f9e767419488fdc76753de8';try{await navigator.clipboard.writeText(v);document.getElementById('copy-status').textContent=tr('copied')}catch(e){document.getElementById('copy-status').textContent=tr('copyFail')}});
 setLang(currentLang);
+})();
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var scene=document.querySelector('.hero-art'), button=document.getElementById('motion-toggle'), hero=document.querySelector('.hero');
+  if(!scene||!button||!hero)return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var fine=window.matchMedia('(hover: hover) and (pointer: fine)');
+  var paused=false;
+  try{paused=sessionStorage.getItem('mission.visual.motion')==='paused'}catch(e){}
+  function apply(){
+    var stop=paused||reduced.matches;
+    scene.classList.toggle('motion-paused',stop);
+    button.setAttribute('aria-pressed',String(stop));
+    var es=document.documentElement.lang==='es';
+    button.textContent=stop?(es?'Activar movimiento':'Enable motion'):(es?'Pausar efectos':'Pause effects');
+    button.setAttribute('aria-label',button.textContent);
+    if(stop){scene.style.setProperty('--motion-x','0px');scene.style.setProperty('--motion-y','0px');scene.style.setProperty('--motion-rx','0deg');scene.style.setProperty('--motion-ry','0deg')}
+  }
+  hero.addEventListener('pointermove',function(e){
+    if(paused||reduced.matches||!fine.matches)return;
+    var rect=hero.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;
+    scene.style.setProperty('--motion-x',(-x*19).toFixed(1)+'px');
+    scene.style.setProperty('--motion-y',(-y*14).toFixed(1)+'px');
+    scene.style.setProperty('--motion-rx',(-y*1.4).toFixed(2)+'deg');
+    scene.style.setProperty('--motion-ry',(x*1.4).toFixed(2)+'deg');
+  });
+  hero.addEventListener('pointerleave',function(){['--motion-x','--motion-y','--motion-rx','--motion-ry'].forEach(function(k){scene.style.removeProperty(k)})});
+  button.addEventListener('click',function(){paused=!paused;try{sessionStorage.setItem('mission.visual.motion',paused?'paused':'running')}catch(e){}apply()});
+  reduced.addEventListener('change',apply);
+  new MutationObserver(apply).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  apply();
 })();
 </script>
 </body>

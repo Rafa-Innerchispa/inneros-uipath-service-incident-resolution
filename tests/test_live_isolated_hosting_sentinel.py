@@ -24,17 +24,23 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-PLATFORM_PATH = "/home/rlopez/inneros/inneros_core/platform"
-if PLATFORM_PATH not in sys.path:
-    sys.path.insert(0, PLATFORM_PATH)
-
 WORKSPACE_PATH = "/home/rlopez/inneros/inneros_core/workspaces/inneros-uipath-service-incident-resolution"
 if WORKSPACE_PATH not in sys.path:
     sys.path.insert(0, WORKSPACE_PATH)
 
+PLATFORM_PATH = "/home/rlopez/inneros/inneros_core/workspaces/innerops-agentic-platform/platform"
+if os.path.exists(PLATFORM_PATH):
+    if PLATFORM_PATH not in sys.path:
+        sys.path.insert(0, PLATFORM_PATH)
+    if "inneros_core_runtime" in sys.modules and not hasattr(sys.modules["inneros_core_runtime"], "cpanel_client"):
+        del sys.modules["inneros_core_runtime"]
+
 from inneros_core_runtime.cpanel_client import CPanelClient
 from local_inference.amd_qwen_client import AMDQwenDiagnosticClient
-from tests.test_gated_hosting_remediation import GatedHostingRemediationEngine
+try:
+    from tests.test_gated_hosting_remediation import GatedHostingRemediationEngine
+except ImportError:
+    from test_gated_hosting_remediation import GatedHostingRemediationEngine
 
 
 SENTINEL_URL = "https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json"
@@ -215,19 +221,11 @@ def run_isolated_hosting_demo() -> Dict[str, Any]:
         "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "prev_hash": hitl_hash,
     }
-        "step": 4,
-        "name": "cPanel UAPI Isolated Resource Creation",
-        "mkdir_result": mkdir_res.get("cpanelresult", {}).get("func"),
-        "save_status": save_res,
-        "file_path": FULL_FILE_PATH,
-        "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "prev_hash": hitl_hash,
-    }
     remediation_hash = hashlib.sha256(json.dumps(remediation_evidence, sort_keys=True).encode()).hexdigest()
     remediation_evidence["step_hash"] = remediation_hash
     audit_chain.append(remediation_evidence)
 
-    print(f" -> File saved: {FULL_FILE_PATH} (Status: {save_res})")
+    print(f" -> File saved: {FULL_FILE_PATH} (Status: {gated_res.get('gate_status')})")
     print(f" -> Step 4 Hash: {remediation_hash}")
 
     # ---------------------------------------------------------

@@ -6,7 +6,7 @@
   },
   "output": {
     "success": false,
-    "incident_id": "INC-76F9DE53",
+    "incident_id": "INC-24AEB13E",
     "stage": "Intake",
     "status": "PAUSED_AWAITING_CLARIFICATION",
     "clarification_request": "Por favor proporcione: client_identifier",
@@ -14,19 +14,19 @@
       "client_identifier"
     ],
     "evidence_bundle": {
-      "incident_id": "INC-76F9DE53",
+      "incident_id": "INC-24AEB13E",
       "total_steps": 4,
       "integrity_verified": true,
-      "final_chain_hash": "203e61f0292981ee429a2e9495585e27d80224f7b664e880887ae194fbcb6c5a",
+      "final_chain_hash": "97e50edebe4fad1899b48b82391c61629ecc1c99d49f7cb8d826737c8715f21c",
       "steps": [
         {
           "step_number": 1,
           "step_name": "Ticket Intake Received",
-          "timestamp": "2026-11-18T05:58:53Z",
+          "timestamp": "2026-11-28T05:24:36Z",
           "actor": "Client/Channel",
           "payload_hash": "f79188e4231431d5c666e13033789fa60f51e0cffe7ad4f179df818ed028dbd2",
           "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-          "chain_hash": "dff068f32d8c5d69a0cf260a5f15afe450e6eca3420967efbda082d19c15b4cf",
+          "chain_hash": "32cb3d0350f30fed7909a6baa97492468255b751e4d4be97b2969598dac8de19",
           "payload": {
             "client_identifier": "",
             "description": "Fallo desconocido en la web",
@@ -36,11 +36,11 @@
         {
           "step_number": 2,
           "step_name": "Customer Identification",
-          "timestamp": "2026-11-18T05:58:53Z",
+          "timestamp": "2026-11-28T05:24:36Z",
           "actor": "PCDoctorCRM",
           "payload_hash": "b1c2421cf2dd27014a6c8836c6b111cbc25b4e0d8fa4d392cc144a4ce226f6bb",
-          "previous_hash": "dff068f32d8c5d69a0cf260a5f15afe450e6eca3420967efbda082d19c15b4cf",
-          "chain_hash": "0c04fff5800fcd67d24042761677d776088efe358f0861fb7083e54a8c26c6c9",
+          "previous_hash": "32cb3d0350f30fed7909a6baa97492468255b751e4d4be97b2969598dac8de19",
+          "chain_hash": "55229478bc4197e3a93a615b6d6656e339062480e27341aee1ccae57f8d3a9f2",
           "payload": {
             "identifier": "",
             "found": false
@@ -49,11 +49,11 @@
         {
           "step_number": 3,
           "step_name": "Completeness Validation",
-          "timestamp": "2026-11-18T05:58:53Z",
+          "timestamp": "2026-11-28T05:24:36Z",
           "actor": "ValidationGate",
           "payload_hash": "f13a086f34b438d7b086135bd7b29b8f3541f47f3f2e1f3aa8f739b3d57fc017",
-          "previous_hash": "0c04fff5800fcd67d24042761677d776088efe358f0861fb7083e54a8c26c6c9",
-          "chain_hash": "788bf5c18912212bd0ba85b5d2c55bcb3a68abb2acbe4783a70f3510a7e593fb",
+          "previous_hash": "55229478bc4197e3a93a615b6d6656e339062480e27341aee1ccae57f8d3a9f2",
+          "chain_hash": "9781c7e3256541fb416195adf7069a2e97a94abb0aecf81e9f0b8e09daf1bb08",
           "payload": {
             "valid": false,
             "reason": "Faltan campos requeridos: client_identifier",
@@ -66,11 +66,11 @@
         {
           "step_number": 14,
           "step_name": "Case Paused - Awaiting Clarification",
-          "timestamp": "2026-11-18T05:58:53Z",
+          "timestamp": "2026-11-28T05:24:36Z",
           "actor": "MaestroOrchestrator",
           "payload_hash": "ffeb69670d6dcc65c01da9b178660c037df345f4e34801ab4563edf85e0c59d5",
-          "previous_hash": "788bf5c18912212bd0ba85b5d2c55bcb3a68abb2acbe4783a70f3510a7e593fb",
-          "chain_hash": "203e61f0292981ee429a2e9495585e27d80224f7b664e880887ae194fbcb6c5a",
+          "previous_hash": "9781c7e3256541fb416195adf7069a2e97a94abb0aecf81e9f0b8e09daf1bb08",
+          "chain_hash": "97e50edebe4fad1899b48b82391c61629ecc1c99d49f7cb8d826737c8715f21c",
           "payload": {
             "reason": "Faltan campos requeridos: client_identifier",
             "missing_fields": [
@@ -80,9 +80,9 @@
         }
       ]
     },
-    "duration_seconds": 0.001
+    "duration_seconds": 0.0
   },
-  "duration_s": 0.001,
+  "duration_s": 0.0,
   "pass": true,
   "verification_classification": "LOCAL_BACKEND_PASS"
 }

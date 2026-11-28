@@ -7,10 +7,10 @@
   },
   "output": {
     "success": true,
-    "incident_id": "INC-52E08F76",
+    "incident_id": "INC-3B6C4422",
     "stage": "Closure",
     "status": "RESOLVED_SUCCESSFULLY",
-    "work_order_id": "WO-E08F76",
+    "work_order_id": "WO-6C4422",
     "diagnostic": {
       "probable_cause": "Diagnóstico de contingencia por InnerOS Expert Engine: problema con espacio en disco y saturación de cuota",
       "technical_category": "disk_quota",
@@ -21,12 +21,12 @@
       "estimated_cost_usd": 15.0
     },
     "metrics": {
-      "incident_id": "INC-52E08F76",
-      "total_resolution_seconds": 0.003,
+      "incident_id": "INC-3B6C4422",
+      "total_resolution_seconds": 0.318,
       "hitl_wait_seconds": 0.0,
       "estimated_manual_minutes": 45,
       "benchmark_note": "Estimated manual L2 hosting incident baseline (45 min at $35/hr)",
-      "automated_minutes": 0.0,
+      "automated_minutes": 0.01,
       "time_saved_minutes": 45.0,
       "estimated_labor_savings_usd": 26.25,
       "model_source": "inneros_expert_fallback",
@@ -38,19 +38,19 @@
       "cpanel_execution_mode": "SIMULATED_SANDBOX"
     },
     "evidence_bundle": {
-      "incident_id": "INC-52E08F76",
+      "incident_id": "INC-3B6C4422",
       "total_steps": 15,
       "integrity_verified": true,
-      "final_chain_hash": "7da30e399aac3d7f8c0c11b7973834e9a926c7b093a65d5c44e0ddd9431dd46f",
+      "final_chain_hash": "8e30ad47e589f92f62dda4556c133834b28f229b2f6749accb0fe4313d1bad0c",
       "steps": [
         {
           "step_number": 1,
           "step_name": "Ticket Intake Received",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "Client/Channel",
           "payload_hash": "51cfa28aa52cbc631114e6ec152780a74d8a9f3afa90ea6e1266c1ba52193361",
           "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-          "chain_hash": "50fb722153e4127c73141e5487025a5a43b62d0c5fb71a4d1979decac0405ebc",
+          "chain_hash": "d52bf8ccc1cd26545b3cfe85d4db99945f4590d388dd37858f9231f9504a9852",
           "payload": {
             "client_identifier": "rlopez@innerchispa.us",
             "service_type": "cpanel_hosting",
@@ -61,11 +61,11 @@
         {
           "step_number": 2,
           "step_name": "Customer Identification",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "PCDoctorCRM",
           "payload_hash": "cad3c7005dd4ef86d62932c99f7529a108e66d77214c4481ece4cb7e12247333",
-          "previous_hash": "50fb722153e4127c73141e5487025a5a43b62d0c5fb71a4d1979decac0405ebc",
-          "chain_hash": "e7e4a01f34b2799919898312e8a09fcfa474978bcb7fbd413d43204a9253287d",
+          "previous_hash": "d52bf8ccc1cd26545b3cfe85d4db99945f4590d388dd37858f9231f9504a9852",
+          "chain_hash": "407bbd001d433486011f6e08cc4f055e4de05111ebff2146f850c2e2d0f16361",
           "payload": {
             "identifier": "rlopez@innerchispa.us",
             "found": true
@@ -74,11 +74,11 @@
         {
           "step_number": 3,
           "step_name": "Completeness Validation",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "ValidationGate",
           "payload_hash": "9269cceba771a0e5cb66b74f6ed5e6493f5636b9746122e0740a7decaf9e6276",
-          "previous_hash": "e7e4a01f34b2799919898312e8a09fcfa474978bcb7fbd413d43204a9253287d",
-          "chain_hash": "2a8361befe68811c59852773d2d71b13e9e734fec5522e110f4c6c3cf2879b51",
+          "previous_hash": "407bbd001d433486011f6e08cc4f055e4de05111ebff2146f850c2e2d0f16361",
+          "chain_hash": "a39e80667995133ef850d5631827b20eec9d9dda6e065bcfdfb5569fcdbbf7f8",
           "payload": {
             "valid": true,
             "client": {
@@ -109,11 +109,11 @@
         {
           "step_number": 4,
           "step_name": "InnerOS Services & Capabilities Query",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "InnerOSRouter",
-          "payload_hash": "16a3a5b568d0aeeb4da131becb8daae961c652cabd16b29ded09cee68b1128ee",
-          "previous_hash": "2a8361befe68811c59852773d2d71b13e9e734fec5522e110f4c6c3cf2879b51",
-          "chain_hash": "8f1ec6101b920e3be6803d43008029153bf3ff0efbf29b7fafeb02e591be1567",
+          "payload_hash": "5f6370720fc9e4b37f5ad82037f4551ee34e64b057e167e73c2eb6856b0202c3",
+          "previous_hash": "a39e80667995133ef850d5631827b20eec9d9dda6e065bcfdfb5569fcdbbf7f8",
+          "chain_hash": "b81a6e5275e578f2866e45a7eb5b779ff3410a6d319678a8b4b6fbd912509d27",
           "payload": {
             "gateway_status": {
               "reachable": true,
@@ -123,36 +123,37 @@
             },
             "nodes": {
               "amd_1.5": {
-                "role": "Primary GPU / vLLM Qwen",
-                "status": "online",
-                "vram_gb": 32
+                "role": "Primary GPU / Qwen",
+                "status": "qwen_inference_verified",
+                "reachable": true,
+                "inference_verified": true,
+                "engine": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ"
               },
               "intel_1.4": {
                 "role": "Swarm Services & MongoDB",
-                "status": "online"
-              },
-              "vultr_cloud": {
-                "role": "Cloud Auxiliary Fallback",
-                "status": "standby"
+                "status": "gateway_reachable",
+                "gateway_only": true
               }
             },
-            "active_capabilities": [
+            "capabilities_configured_not_verified": [
               "incident_intake_classifier",
               "qwen_diagnostic_inference",
               "cpanel_uapi_remediator",
               "sha256_audit_ledger",
               "uipath_action_center_hitl"
-            ]
+            ],
+            "active_capabilities": [],
+            "warning": "No execution-level verification; TCP reachability is NOT Qwen inference health"
           }
         },
         {
           "step_number": 5,
           "step_name": "Local Qwen Diagnostic Execution",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "AMD1.5_Qwen",
           "payload_hash": "65bea7759b9ba4a17ab3a255074a857d380e6b85d3566fc4aa69d68e6fc321e3",
-          "previous_hash": "8f1ec6101b920e3be6803d43008029153bf3ff0efbf29b7fafeb02e591be1567",
-          "chain_hash": "5b575bc7151813e17966fb64745677b64d381f24b52347e50a6de096dcba7724",
+          "previous_hash": "b81a6e5275e578f2866e45a7eb5b779ff3410a6d319678a8b4b6fbd912509d27",
+          "chain_hash": "0cb6440c8b7873af6f3d669c0f25ad7e72c6ebe759fa0e1b3561517a33c02ba9",
           "payload": {
             "success": true,
             "source": "inneros_expert_fallback",
@@ -175,11 +176,11 @@
         {
           "step_number": 6,
           "step_name": "Incident Classification",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "MaestroClassifier",
           "payload_hash": "fa82d3b91476e4bd3c74f0e60af67f749ae22af56b78155bdcc291d7fc59d64a",
-          "previous_hash": "5b575bc7151813e17966fb64745677b64d381f24b52347e50a6de096dcba7724",
-          "chain_hash": "9f8b0b42f74dca258cbdca9a027bc57fb341a0e8b4149b676fc0fa99ea2ddff9",
+          "previous_hash": "0cb6440c8b7873af6f3d669c0f25ad7e72c6ebe759fa0e1b3561517a33c02ba9",
+          "chain_hash": "4169efb726fa127ba67cb69305005d0825a979d15886c433c96a23f945f82d61",
           "payload": {
             "classification": "requires_approval",
             "category": "disk_quota",
@@ -190,11 +191,11 @@
         {
           "step_number": 7,
           "step_name": "Solution Proposal and Quotation Generated",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "ProposalEngine",
-          "payload_hash": "ea9c68fc1e8a73257bdaac6447d1458c44014d5e8d4b3c999d61e5792dbfe501",
-          "previous_hash": "9f8b0b42f74dca258cbdca9a027bc57fb341a0e8b4149b676fc0fa99ea2ddff9",
-          "chain_hash": "f410435432a037af67177d2e0cb256119de8e3167179741ca95d3cb2a808ae91",
+          "payload_hash": "1d1b5001ab131f767df8dc0c662a12e3d7e36dab9db1da556d5550bc8fcc476e",
+          "previous_hash": "4169efb726fa127ba67cb69305005d0825a979d15886c433c96a23f945f82d61",
+          "chain_hash": "5bcf935ead80d03e9ee53f3fe5dc5d0d270e421724c25970d07688b6ea0f6b1d",
           "payload": {
             "suggested_action": "cpanel_increase_quota_or_clean_tmp",
             "cost_usd": 15.0,
@@ -204,7 +205,7 @@
               "status": "delivered",
               "channel": "whatsapp",
               "recipient": "+593999059000",
-              "message_id": "wa_msg_697881",
+              "message_id": "wa_msg_623851",
               "summary": "Propuesta técnica: cpanel_increase_quota_or_clean_tmp, Costo: $15.0 USD"
             }
           }
@@ -212,16 +213,16 @@
         {
           "step_number": 8,
           "step_name": "Action Center HITL Task Created",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "UiPathActionCenter",
-          "payload_hash": "032e53ac0c75e4a1cc2d17d8dee42a4c125ba052b760c89518406da1d5fd4e7f",
-          "previous_hash": "f410435432a037af67177d2e0cb256119de8e3167179741ca95d3cb2a808ae91",
-          "chain_hash": "c23e24982188e073b5e843aeba8fa7920eb1e6b5c2cddc766a5cd25dbb529e9c",
+          "payload_hash": "926f85ccad22f2da1310a31c844d2e9cc56764fe77d4a7b273d8073308a36131",
+          "previous_hash": "5bcf935ead80d03e9ee53f3fe5dc5d0d270e421724c25970d07688b6ea0f6b1d",
+          "chain_hash": "fdeaefc9bf0fbd2f5c136b4e5bec6bebf2887409d79d6b30a4c864675a4e3c7a",
           "payload": {
-            "task_id": "task_act_1794981536_E08F76",
+            "task_id": "task_act_1795843480_6C4422",
             "status": "pending_human_review",
-            "incident_id": "INC-52E08F76",
-            "title": "Aprobación de remediación técnica: INC-52E08F76 - Rafael Lopez",
+            "incident_id": "INC-3B6C4422",
+            "title": "Aprobación de remediación técnica: INC-3B6C4422 - Rafael Lopez",
             "assigned_role": "Technical Operations Lead",
             "data": {
               "client": "Rafael Lopez",
@@ -235,23 +236,23 @@
                 "estimated_cost_usd": 15.0
               },
               "cost_usd": 15.0,
-              "created_at": "2026-11-18T05:58:56Z"
+              "created_at": "2026-11-28T05:24:40Z"
             }
           }
         },
         {
           "step_number": 9,
           "step_name": "Human Decision Registration",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "UiPathActionCenter",
-          "payload_hash": "7bbd2b56028196f859d51fc2ef65459cdd74ded3eac84fe427b9c92f0e7a17c1",
-          "previous_hash": "c23e24982188e073b5e843aeba8fa7920eb1e6b5c2cddc766a5cd25dbb529e9c",
-          "chain_hash": "6fe7591957ffef62e295ffa0d931351f76d282552d71edfdfb77e7b946f5b727",
+          "payload_hash": "3d2bedd699fd7a59a9de4fc9580cdbb2bab5b7b7c527897b8edbc814cdc861fe",
+          "previous_hash": "fdeaefc9bf0fbd2f5c136b4e5bec6bebf2887409d79d6b30a4c864675a4e3c7a",
+          "chain_hash": "700d96906e6e965cb97536ce523f7dfe22172f65eb756a16ec77569584dcd6e2",
           "payload": {
-            "task_id": "task_act_1794981536_E08F76",
+            "task_id": "task_act_1795843480_6C4422",
             "decision": "APPROVED",
             "approver": "rlopez@innerchispa.us",
-            "timestamp": "2026-11-18T05:58:56Z",
+            "timestamp": "2026-11-28T05:24:40Z",
             "justification": "Aprobado tras fallback",
             "is_authorized_for_execution": true,
             "wait_time_seconds": 0.0
@@ -260,28 +261,28 @@
         {
           "step_number": 10,
           "step_name": "Technical Work Order Created",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "PCDoctorOperations",
-          "payload_hash": "86626e977ba526fad11e56841143ef8a95dbb06becff96253b938dcb6ca58797",
-          "previous_hash": "6fe7591957ffef62e295ffa0d931351f76d282552d71edfdfb77e7b946f5b727",
-          "chain_hash": "4b6a7c03471e538e4df9b2d181c7181cfa5f36bbfbb404663f0be009d1e5581f",
+          "payload_hash": "668e36e221f93c40400d95299565c260997c0c5c4f15f42e53d125c6c0af7c1f",
+          "previous_hash": "700d96906e6e965cb97536ce523f7dfe22172f65eb756a16ec77569584dcd6e2",
+          "chain_hash": "5a3d35b0af4a0774f7a7c650d976a0db5e3ca230b1a20ff5319d3b3ace0c670e",
           "payload": {
-            "work_order_id": "WO-E08F76",
+            "work_order_id": "WO-6C4422",
             "cpanel_account": "pcdoctor",
             "target_domain": "pcdoctor.com.ec",
             "action_authorized": "cpanel_increase_quota_or_clean_tmp",
             "authorized_by": "rlopez@innerchispa.us",
-            "created_at": "2026-11-18T05:58:56Z"
+            "created_at": "2026-11-28T05:24:40Z"
           }
         },
         {
           "step_number": 11,
           "step_name": "Corrective Action API Executed",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "CPanelUAPI",
           "payload_hash": "809a8637f24d815e3dd4d4d8505b586fd9dc5a7ff9b93fc994b8fb285dd7ecbb",
-          "previous_hash": "4b6a7c03471e538e4df9b2d181c7181cfa5f36bbfbb404663f0be009d1e5581f",
-          "chain_hash": "a81c04e5ba13b8068bf6670d7c48c9d4c1d88dc68e21f8e504a5baaf3b69af5d",
+          "previous_hash": "5a3d35b0af4a0774f7a7c650d976a0db5e3ca230b1a20ff5319d3b3ace0c670e",
+          "chain_hash": "cd0f63bb4d73861020cd3dbb0af42335757395a0da6a8d0b50248865b8c847e5",
           "payload": {
             "apiversion": 3,
             "module": "Quota",
@@ -317,11 +318,11 @@
         {
           "step_number": 12,
           "step_name": "Post-Remediation Verification Probe",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "CPanelUAPI_HealthProbe",
           "payload_hash": "077fc3b0790f33d625b0e9cb1426fa80f339c8ff37fdc800e4dcf4fbb6d02a9b",
-          "previous_hash": "a81c04e5ba13b8068bf6670d7c48c9d4c1d88dc68e21f8e504a5baaf3b69af5d",
-          "chain_hash": "db3f9c543f22272c974051b228099816a3dfb755066e1fe7264178ad0695219b",
+          "previous_hash": "cd0f63bb4d73861020cd3dbb0af42335757395a0da6a8d0b50248865b8c847e5",
+          "chain_hash": "5cc88ef3e0fd5531b4318e01bafefa3357c7ed250cf6f471fe630930bc00d496",
           "payload": {
             "apiversion": 3,
             "module": "DomainInfo",
@@ -346,13 +347,13 @@
         {
           "step_number": 13,
           "step_name": "Cryptographic SHA-256 Evidence Chain Generated",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "AuditSecurityLedger",
-          "payload_hash": "f7f00cfa50014792f347fec10ced678cc21ef4b76368d6c412528af61e2a79cf",
-          "previous_hash": "db3f9c543f22272c974051b228099816a3dfb755066e1fe7264178ad0695219b",
-          "chain_hash": "8f01d41b8f040259235bc618493d24339ed4f31eab92f8b118d10b6401ef44d6",
+          "payload_hash": "a35c1f6280ff9a2ef830eae23de77ebeb818361b7aee2078d69c745a4a15ddee",
+          "previous_hash": "5cc88ef3e0fd5531b4318e01bafefa3357c7ed250cf6f471fe630930bc00d496",
+          "chain_hash": "dee7d1f415d6e8c6a7bc12d7349fc5fe0d57a73f07c42275656c9672b400f46d",
           "payload": {
-            "final_chain_hash": "db3f9c543f22272c974051b228099816a3dfb755066e1fe7264178ad0695219b",
+            "final_chain_hash": "5cc88ef3e0fd5531b4318e01bafefa3357c7ed250cf6f471fe630930bc00d496",
             "total_steps": 12,
             "verified": true
           }
@@ -360,18 +361,18 @@
         {
           "step_number": 14,
           "step_name": "Case Closed - Notification Dispatched",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "MaestroOrchestrator",
-          "payload_hash": "1fa5253e7f0f54a25edc4660f61f91c2225a747a167b9022f52fe97c6a749a19",
-          "previous_hash": "8f01d41b8f040259235bc618493d24339ed4f31eab92f8b118d10b6401ef44d6",
-          "chain_hash": "159a3154b78b66cff2e8cbf5bc0270456155df8b7edbe10b6366867d9158fea1",
+          "payload_hash": "86cc80de33b1452a42761c61d912857af9147991674e7e4da3d9a529f83d2bfc",
+          "previous_hash": "dee7d1f415d6e8c6a7bc12d7349fc5fe0d57a73f07c42275656c9672b400f46d",
+          "chain_hash": "dcff2f2d92752260b8d28d3cc238fde7e4ec0c7bca10740c02aa36d03f6c4323",
           "payload": {
             "notification": {
               "status": "delivered",
               "channel": "whatsapp",
               "recipient": "+593999059000",
-              "message_id": "wa_msg_close_697881",
-              "summary": "Incidencia #INC-52E08F76 RESUELTA. Estado: RESOLVED_SUCCESSFULLY"
+              "message_id": "wa_msg_close_623851",
+              "summary": "Incidencia #INC-3B6C4422 RESUELTA. Estado: RESOLVED_SUCCESSFULLY"
             },
             "final_state": "RESOLVED_SUCCESSFULLY"
           }
@@ -379,18 +380,18 @@
         {
           "step_number": 15,
           "step_name": "Metrics and Historical Analytics Recorded",
-          "timestamp": "2026-11-18T05:58:56Z",
+          "timestamp": "2026-11-28T05:24:40Z",
           "actor": "MetricsLogger",
-          "payload_hash": "c7982d1928d70f7b60eafad13a951ab1c87ba67539ec608defbc86ffa025887f",
-          "previous_hash": "159a3154b78b66cff2e8cbf5bc0270456155df8b7edbe10b6366867d9158fea1",
-          "chain_hash": "7da30e399aac3d7f8c0c11b7973834e9a926c7b093a65d5c44e0ddd9431dd46f",
+          "payload_hash": "1faba34348c1a2e3159c10060d909f90066b86409447629b011cf48c1ad4a44d",
+          "previous_hash": "dcff2f2d92752260b8d28d3cc238fde7e4ec0c7bca10740c02aa36d03f6c4323",
+          "chain_hash": "8e30ad47e589f92f62dda4556c133834b28f229b2f6749accb0fe4313d1bad0c",
           "payload": {
-            "incident_id": "INC-52E08F76",
-            "total_resolution_seconds": 0.003,
+            "incident_id": "INC-3B6C4422",
+            "total_resolution_seconds": 0.318,
             "hitl_wait_seconds": 0.0,
             "estimated_manual_minutes": 45,
             "benchmark_note": "Estimated manual L2 hosting incident baseline (45 min at $35/hr)",
-            "automated_minutes": 0.0,
+            "automated_minutes": 0.01,
             "time_saved_minutes": 45.0,
             "estimated_labor_savings_usd": 26.25,
             "model_source": "inneros_expert_fallback",
@@ -404,9 +405,9 @@
         }
       ]
     },
-    "duration_seconds": 0.003
+    "duration_seconds": 0.318
   },
-  "duration_s": 0.004,
+  "duration_s": 0.319,
   "pass": true,
   "verification_classification": "LOCAL_BACKEND_PASS"
 }

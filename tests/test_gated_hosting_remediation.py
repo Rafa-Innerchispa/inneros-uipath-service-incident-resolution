@@ -33,9 +33,12 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
-PLATFORM_PATH = "/home/rlopez/inneros/inneros_core/platform"
-if PLATFORM_PATH not in sys.path:
-    sys.path.insert(0, PLATFORM_PATH)
+PLATFORM_PATH = "/home/rlopez/inneros/inneros_core/workspaces/innerops-agentic-platform/platform"
+if os.path.exists(PLATFORM_PATH):
+    if PLATFORM_PATH not in sys.path:
+        sys.path.insert(0, PLATFORM_PATH)
+    if "inneros_core_runtime" in sys.modules and not hasattr(sys.modules["inneros_core_runtime"], "cpanel_client"):
+        del sys.modules["inneros_core_runtime"]
 
 WORKSPACE_PATH = "/home/rlopez/inneros/inneros_core/workspaces/inneros-uipath-service-incident-resolution"
 if WORKSPACE_PATH not in sys.path:

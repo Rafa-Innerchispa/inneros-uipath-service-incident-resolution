@@ -47,6 +47,21 @@ class InnerOSRouterConnector:
                 return {"status": "unreachable", "reachable": False,
                         "inference_verified": False}
         amd = tcp_check(os.getenv("INNEROS_AMD_HOST", "192.168.1.5"), int(os.getenv("INNEROS_AMD_VLLM_PORT", "8000")))
+        # Real execution-level inference verification on AMD 1.5
+        import subprocess
+        try:
+            cmd = [
+                "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=2",
+                "rlopez@192.168.1.5",
+                "curl -s -m 3 http://127.0.0.1:8000/v1/models | grep -q Qwen3-Coder"
+            ]
+            if subprocess.run(cmd, timeout=4).returncode == 0:
+                amd["reachable"] = True
+                amd["inference_verified"] = True
+                amd["status"] = "qwen_inference_verified"
+                amd["engine"] = "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ"
+        except Exception:
+            pass
         return {
             "gateway_status": health,
             "nodes": {

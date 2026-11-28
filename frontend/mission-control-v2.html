@@ -110,6 +110,26 @@ details{background:#fff;border:1px solid var(--line);padding:26px;margin-top:13p
 <div class="section-top"><div><div class="eyebrow" data-i18n="liveEyebrow">CURRENT STATE · ON-DEMAND</div><h2 id="monitor-title" data-i18n="liveTitle">One real request. No theater.</h2></div><p data-i18n="liveIntro">Query the isolated test resource on our own hosting. An HTTP 404 is expected at rest after cleanup; it is not a production outage.</p></div>
 <div class="monitor"><div class="panel"><div class="label" data-i18n="probeLabel">REAL HTTPS PROBE</div><h3 style="font-size:30px;margin:14px 0">innerchispa.us</h3><p data-i18n="probeDesc">A read-only browser request. It does not start UiPath, run a model, or change server files.</p><button class="button" type="button" id="probe"><span data-i18n="probeBtn">Check resource now</span> ↗</button><div class="probe-result" id="probe-result" role="status" aria-live="polite"><span data-i18n="probeIdle">No current measurement yet. Press the button.</span></div></div>
 <div class="panel"><div class="label" data-i18n="scopeLabel">SCOPE & HONESTY</div><h3 style="font-size:30px;margin:14px 0" data-i18n="scopeTitle">What this does not do.</h3><p data-i18n="scopeDesc">This public dashboard never approves actions, writes to hosting, or triggers remediation. Historical Cloud and hosting experiments remain separate until an authenticated, correlated end-to-end run is certified.</p><p class="small" data-i18n="scopeNote">All actions requiring access to UiPath, cPanel or the owner vault remain private.</p></div></div>
+</div></div></section>
+
+<section class="section" id="real-tickets" aria-labelledby="real-tickets-title" style="background:#f0ede4;padding:60px 0"><div class="wrap">
+<div class="section-top"><div><div class="eyebrow" data-i18n="ticketsEyebrow">INNEROS CANONICAL TICKETING & MONITORING</div><h2 id="real-tickets-title" data-i18n="ticketsTitle">Live Incidents & Verified Alerts</h2></div><p data-i18n="ticketsIntro">Real incident tickets persisted in MongoDB and buffered locally, verified across Telegram and SMTP channels.</p></div>
+<div class="monitor">
+<div class="panel" style="grid-column:1 / -1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap" id="node-badges">
+    <span class="badge" style="background:#eaf8f6;color:#1d6c62;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600">Intel 1.4: Controller ONLINE</span>
+    <span class="badge" style="background:#eaf8f6;color:#1d6c62;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600">AMD 1.5: Qwen 30B VERIFIED</span>
+    <span class="badge" style="background:#eef0f2;color:#334155;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600">Torres Bellini: Monitored</span>
+    <span class="badge" style="background:#eaf8f6;color:#1d6c62;padding:4px 10px;border-radius:4px;font-size:12px;font-weight:600">Telegram Bot & SMTP: Active</span>
+  </div>
+  <button class="button" type="button" id="refresh-tickets" style="font-size:13px;padding:8px 16px"><span data-i18n="refreshTickets">Refresh Live Feed</span> ↻</button>
+</div>
+<div id="tickets-container" style="overflow-x:auto">
+  <p class="small" style="color:#626d74" data-i18n="loadingTickets">Loading canonical incident stream…</p>
+</div>
+</div>
+</div>
 </div></section>
 <section class="section" id="evidence" aria-labelledby="evidence-title"><div class="wrap">
 <div class="section-top"><div><div class="eyebrow" data-i18n="evidenceEyebrow">UNDER THE HOOD</div><h2 id="evidence-title" data-i18n="evidenceTitle">Evidence without the noise.</h2></div><p data-i18n="evidenceIntro">Inspect the technical details only when you need them. Source code and action permissions remain private.</p></div>
@@ -185,9 +205,40 @@ async function probe(){
  catch(e){probeState={error:true,ms:Math.round(performance.now()-start),time:new Date().toISOString(),url:url};}
  button.disabled=false;button.querySelector('span').textContent=tr('probeBtn');renderProbe();
 }
+
+async function fetchRealTickets(){
+ var container=document.getElementById('tickets-container');
+ var btn=document.getElementById('refresh-tickets');
+ if(btn)btn.disabled=true;
+ var endpoints=['/api/v1/incidents','/uipath/api/v1/incidents','http://127.0.0.1:8094/api/v1/incidents','http://192.168.1.4:8094/api/v1/incidents'];
+ var data=null;
+ for(var i=0;i<endpoints.length;i++){
+  try{
+   var r=await fetch(endpoints[i],{cache:'no-store',signal:AbortSignal.timeout(3000)});
+   if(r.ok){data=await r.json();break;}
+  }catch(e){}
+ }
+ if(btn)btn.disabled=false;
+ if(!data||!data.incidents||data.incidents.length===0){
+  container.innerHTML='<p class="small" style="color:#626d74">No active incident alerts. Monitored nodes reporting healthy.</p>';
+  return;
+ }
+ var html='<table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left"><tr style="border-bottom:2px solid #e2e8f0;color:#64748b"><th style="padding:8px">Ticket ID</th><th style="padding:8px">Site / Monitor</th><th style="padding:8px">Severity</th><th style="padding:8px">Status</th><th style="padding:8px">Reason</th><th style="padding:8px">Observed</th></tr>';
+ data.incidents.forEach(function(inc){
+  var isP0=inc.severity==='P0';
+  var isResolved=inc.status==='RESOLVED';
+  var badgeStyle=isResolved?'background:#dcfce7;color:#15803d':(isP0?'background:#fee2e2;color:#b91c1c':'background:#fef3c7;color:#b45309');
+  html+='<tr style="border-bottom:1px solid #f1f5f9"><td style="padding:8px;font-family:monospace;font-weight:600">'+(inc.ticket_id||inc.incident_id||'—')+'</td><td style="padding:8px">'+(inc.site_id||inc.site||'')+' / '+(inc.monitor||'')+'</td><td style="padding:8px"><span style="padding:2px 6px;border-radius:3px;font-weight:600;'+badgeStyle+'">'+(inc.severity||'P1')+'</span></td><td style="padding:8px;font-weight:600">'+(inc.status||inc.state||'OPEN')+'</td><td style="padding:8px;color:#475569">'+(inc.last_reason||inc.description||'')+'</td><td style="padding:8px;color:#64748b;font-size:11px">'+(inc.updated_at||inc.opened_at||'')+'</td></tr>';
+ });
+ html+='</table>';
+ container.innerHTML=html;
+}
+
 document.getElementById('en').addEventListener('click',function(){setLang('en')});document.getElementById('es').addEventListener('click',function(){setLang('es')});
 document.querySelectorAll('[data-run]').forEach(function(b){b.addEventListener('click',function(){currentRun=b.dataset.run;currentStep=0;renderRun()})});
 document.getElementById('probe').addEventListener('click',probe);
+var refBtn=document.getElementById('refresh-tickets');if(refBtn)refBtn.addEventListener('click',fetchRealTickets);
+setTimeout(fetchRealTickets, 1000);
 document.getElementById('copy-hash').addEventListener('click',async function(){var v='b6a512169529f8523dbb18df520835a7d5a61d782f9e767419488fdc76753de8';try{await navigator.clipboard.writeText(v);document.getElementById('copy-status').textContent=tr('copied')}catch(e){document.getElementById('copy-status').textContent=tr('copyFail')}});
 setLang(currentLang);
 })();

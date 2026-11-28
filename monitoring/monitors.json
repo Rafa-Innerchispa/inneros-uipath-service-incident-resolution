@@ -1,0 +1,40 @@
+{
+  "monitors": [
+    {
+      "site": "InnerOS",
+      "name": "AMD-Qwen",
+      "url": "http://192.168.1.5:8000/health",
+      "severity": "P0",
+      "timeout_seconds": 4,
+      "failures_to_open": 2,
+      "successes_to_close": 2
+    },
+    {
+      "site": "InnerOS",
+      "name": "Intel-MCP",
+      "url": "http://127.0.0.1:8102/health",
+      "severity": "P1",
+      "timeout_seconds": 3,
+      "failures_to_open": 2,
+      "successes_to_close": 2
+    },
+    {
+      "site": "Torres-Bellini",
+      "name": "Bellini-Gateway-AP",
+      "url": "bellini://bellini-i-ii/gateway",
+      "severity": "P1",
+      "timeout_seconds": 3,
+      "failures_to_open": 2,
+      "successes_to_close": 2
+    },
+    {
+      "site": "Casa-Ralphi",
+      "name": "Home-Assistant-Electrical",
+      "url": "http://192.168.1.4:8123/manifest.json",
+      "severity": "P1",
+      "timeout_seconds": 3,
+      "failures_to_open": 2,
+      "successes_to_close": 2
+    }
+  ]
+}

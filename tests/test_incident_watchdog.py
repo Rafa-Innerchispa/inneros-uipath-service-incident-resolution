@@ -13,7 +13,7 @@ class IncidentMonitorTests(unittest.TestCase):
         mod.init_db(self.db)
     def tearDown(self):self.db.close()
     def test_requires_two_failures_then_one_ticket(self):
-        r=lambda ok:mod.process_measurement(self.db,"InnerOS","AMD-Qwen","P0",{"ok":ok,"status":200 if ok else None,"reason":"TEST"})
+        r=lambda ok:mod.process_measurement(self.db,"InnerOS","AMD-Qwen","P0",{"ok":ok,"status":200 if ok else None,"reason":"TEST"},email_recipient="ops@innerchispa.us")
         self.assertIsNone(r(False)["transition"])
         self.assertEqual("open",r(False)["transition"])
         self.assertIsNone(r(False)["transition"])

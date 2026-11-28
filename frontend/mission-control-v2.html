@@ -48,6 +48,7 @@ details{background:#fff;border:1px solid var(--line);padding:26px;margin-top:13p
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-art img{animation:none}.button:hover{filter:none}}
 
 /* Mission Control: illustrative motion, never a representation of live telemetry. */
+.hero-art img{animation:none!important}
 .hero-art{--motion-x:0px;--motion-y:0px;--motion-rx:0deg;--motion-ry:0deg;perspective:1250px}
 .hero-art img{transform:translate3d(var(--motion-x),var(--motion-y),0) rotateX(var(--motion-rx)) rotateY(var(--motion-ry)) scale(1.045);will-change:transform;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .hero-art .motion-field{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;opacity:.82}

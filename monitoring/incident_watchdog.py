@@ -66,7 +66,7 @@ def init_db(conn):
       id INTEGER PRIMARY KEY AUTOINCREMENT, incident_id TEXT NOT NULL,
       kind TEXT NOT NULL, destination TEXT NOT NULL, payload TEXT NOT NULL,
       delivered_at TEXT, attempts INTEGER NOT NULL DEFAULT 0, last_error TEXT,
-      UNIQUE(incident_id, kind)
+      UNIQUE(incident_id, kind, destination)
     )""")
     conn.commit()
 

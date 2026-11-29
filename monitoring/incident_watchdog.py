@@ -271,8 +271,8 @@ def transmit(destination, event, timeout=6):
                 server.login(smtp_user, smtp_password)
                 server.send_message(msg)
     elif destination == "uipath":
-        url=os.environ.get("INNEROS_UIPATH_INTAKE_URL", "http://127.0.0.1:8094/uipath/api/v1/uipath-webhook").strip()
-        token=os.environ.get("INNEROS_UIPATH_INTAKE_TOKEN", "inneros-uipath-secret-2026").strip()
+        url=required_env("INNEROS_UIPATH_INTAKE_URL")
+        token=required_env("INNEROS_UIPATH_INTAKE_TOKEN")
         data=json.dumps({"incident_id":event["event_id"],"source_event_id":event["event_id"],
             "client_identifier":event["site"],"service_type":"infrastructure_monitor",
             "description":f"{event['site']}: {event['monitor']} {event['state']} ({event['reason']})",

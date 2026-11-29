@@ -21,7 +21,7 @@ from agents.orchestrator_agent import IncidentOrchestratorAgent
 from connectors.inneros_router import InnerOSRouterConnector
 
 ORCHESTRATOR = IncidentOrchestratorAgent()
-WEBHOOK_SECRET = os.getenv("INNEROS_WEBHOOK_SECRET", "inneros-uipath-secret-2026").strip()
+WEBHOOK_SECRET = os.getenv("INNEROS_WEBHOOK_SECRET", "").strip()
 
 
 def verify_webhook_auth(headers: Dict[str, str]) -> Tuple[bool, str]:
@@ -68,7 +68,8 @@ def process_webhook_request(payload: Dict[str, Any], headers: Dict[str, str]) ->
         ),
         "urgency": payload.get("urgency", "high"),
     }
-    hitl_decision = payload.get("hitl_auto_decision")
+    # External intake must never supply or simulate a human approval.
+    hitl_decision = None
     force_api_error = bool(payload.get("force_api_error", False))
 
     try:
@@ -110,40 +111,47 @@ class WebhookHTTPRequestHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
     def handle_get_incidents(self) -> None:
+        # Read-only incident API must not publish internal tickets without auth.
+        auth_ok, _ = verify_webhook_auth(dict(self.headers.items()))
+        if not auth_ok:
+            self._send_json(401, {"ok": False, "error": "UNAUTHORIZED"})
+            return
         tickets = []
         client = None
+        unavailable = False
         try:
             from pymongo import MongoClient
             client = MongoClient("mongodb://127.0.0.1:27017", serverSelectionTimeoutMS=1500)
             db = client["pcdoctor_swarm"]
             for doc in db["ops_tickets"].find().sort([("updated_at", -1)]).limit(50):
-                doc.pop("_id", None)
-                tickets.append(doc)
+                # Expose only safe fields. No raw Mongo records / contact details.
+                tickets.append({k: doc[k] for k in
+                    ("ticket_id", "incident_id", "site", "severity", "status",
+                     "title", "created_at", "updated_at", "resolved_at",
+                     "source", "monitor") if k in doc})
         except Exception:
-            pass
+            unavailable = True
         finally:
             if client:
                 client.close()
 
-        self._send_json(
-            200,
-            {
-                "ok": True,
-                "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "count": len(tickets),
-                "incidents": tickets,
-                "nodes": {
-                    "intel_1.4": {"status": "ONLINE", "role": "Controller / Swarm / Watchdog"},
-                    "amd_1.5": {"status": "ONLINE", "role": "GPU / Qwen 30B Inference", "inference_verified": True},
-                    "bellini": {"status": "MONITORED", "client": "bellini-i-ii"},
-                    "home_assistant": {"status": "ONLINE", "endpoint": "http://192.168.1.4:8123"},
-                },
-                "notifications": {
-                    "telegram": {"configured": True, "bot": "InnerSparkOS_Bot", "owner_chat": "1502049267"},
-                    "smtp": {"configured": True, "host": "mail.pcdoctor.com.ec:465", "sender": "rlopez@pcdoctor.com.ec"},
-                },
-            },
-        )
+        # Provider and model health must never be hardcoded 'ONLINE'.
+        try:
+            fabric = InnerOSRouterConnector().query_available_capabilities()
+            nodes = fabric.get("nodes", {})
+            gateway = fabric.get("gateway_status", {})
+        except Exception:
+            nodes, gateway = {}, {"reachable": False}
+        self._send_json(503 if unavailable else 200, {
+            "ok": not unavailable,
+            "timestamp": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "count": len(tickets),
+            "incidents": tickets,
+            "nodes": nodes,
+            "gateway": gateway,
+            "notifications": {"status": "unverified",
+                              "note": "No delivery receipt exposed by this API"},
+        })
 
     def do_GET(self) -> None:
         if self.path.startswith("/api/v1/incidents") or self.path.startswith("/uipath/api/v1/incidents"):

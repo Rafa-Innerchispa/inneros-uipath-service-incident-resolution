@@ -7,24 +7,24 @@
   },
   "output": {
     "success": false,
-    "incident_id": "INC-09E0110C",
+    "incident_id": "INC-B91B85B9",
     "stage": "Execution",
     "status": "API_EXECUTION_ERROR",
     "error": "Connection refused to cPanel remote socket (502)",
     "evidence_bundle": {
-      "incident_id": "INC-09E0110C",
+      "incident_id": "INC-B91B85B9",
       "total_steps": 11,
       "integrity_verified": true,
-      "final_chain_hash": "74d727be80c08652f3adb40bbcbb0281a5ec4beaca10433c9b933bad5836f1c6",
+      "final_chain_hash": "dcfd6241843f06b2da4ff82b48eced47e1d7971915fbaf8762957c0797652e24",
       "steps": [
         {
           "step_number": 1,
           "step_name": "Ticket Intake Received",
-          "timestamp": "2026-11-28T05:24:38Z",
+          "timestamp": "2026-11-29T04:34:26Z",
           "actor": "Client/Channel",
           "payload_hash": "0efdc13d40ef6d21840fe4f00cfce88117b55c7b2c8bf77be99ee39f9de297ce",
           "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
-          "chain_hash": "060b47a60d0f8ffbe50db6366262cf43bf8cdf6ebea34ebfc4910684360af408",
+          "chain_hash": "14aeddff1bec5d545c6488818aefd39506e2195c57b5585898f6adb65928161c",
           "payload": {
             "client_identifier": "admin@importandina.ec",
             "service_type": "cpanel_hosting",
@@ -35,11 +35,11 @@
         {
           "step_number": 2,
           "step_name": "Customer Identification",
-          "timestamp": "2026-11-28T05:24:38Z",
+          "timestamp": "2026-11-29T04:34:26Z",
           "actor": "PCDoctorCRM",
           "payload_hash": "52a2f3552717d778fd4233a75d66ab2e8445abe8e0b8cbcfb7870d97580acad8",
-          "previous_hash": "060b47a60d0f8ffbe50db6366262cf43bf8cdf6ebea34ebfc4910684360af408",
-          "chain_hash": "fd4ba3b63fbfff041fea0d9333947d16aff9208de1186927bfcafb2f5b6eb32f",
+          "previous_hash": "14aeddff1bec5d545c6488818aefd39506e2195c57b5585898f6adb65928161c",
+          "chain_hash": "11480e0800ad87178d191e1defccb9008ab4a2c860dad8438c7db1c6103e9d70",
           "payload": {
             "identifier": "admin@importandina.ec",
             "found": true
@@ -48,11 +48,11 @@
         {
           "step_number": 3,
           "step_name": "Completeness Validation",
-          "timestamp": "2026-11-28T05:24:38Z",
+          "timestamp": "2026-11-29T04:34:26Z",
           "actor": "ValidationGate",
           "payload_hash": "0f7ef65043e1fba1de9c71cb5c7442bf6d904c20736506636d9376ff8c55ec2b",
-          "previous_hash": "fd4ba3b63fbfff041fea0d9333947d16aff9208de1186927bfcafb2f5b6eb32f",
-          "chain_hash": "2361b19623bbb7323d25266a64ab47d6c22800ad33bad7d7e63ea064849599d6",
+          "previous_hash": "11480e0800ad87178d191e1defccb9008ab4a2c860dad8438c7db1c6103e9d70",
+          "chain_hash": "f84293dafbbbfd6115ff1ffda0d629de024cee9200477f8799c4f0d0ab8371da",
           "payload": {
             "valid": true,
             "client": {
@@ -83,11 +83,11 @@
         {
           "step_number": 4,
           "step_name": "InnerOS Services & Capabilities Query",
-          "timestamp": "2026-11-28T05:24:38Z",
+          "timestamp": "2026-11-29T04:34:26Z",
           "actor": "InnerOSRouter",
           "payload_hash": "5f6370720fc9e4b37f5ad82037f4551ee34e64b057e167e73c2eb6856b0202c3",
-          "previous_hash": "2361b19623bbb7323d25266a64ab47d6c22800ad33bad7d7e63ea064849599d6",
-          "chain_hash": "4f3c1d3bf32e673a913c433ed07d7dafeb7ac4512ecedfce3c405cb2e48da7ec",
+          "previous_hash": "f84293dafbbbfd6115ff1ffda0d629de024cee9200477f8799c4f0d0ab8371da",
+          "chain_hash": "8b93ed75c09bf396e2c22a5bec00f4230a2e992b57ec7c897571616044d020a4",
           "payload": {
             "gateway_status": {
               "reachable": true,
@@ -123,18 +123,18 @@
         {
           "step_number": 5,
           "step_name": "Local Qwen Diagnostic Execution",
-          "timestamp": "2026-11-28T05:24:40Z",
+          "timestamp": "2026-11-29T04:34:28Z",
           "actor": "AMD1.5_Qwen",
-          "payload_hash": "3cd16e60bdd976536b3b0ca7c6f250176d9bbe264efe8b26a8f740e1e4e7785b",
-          "previous_hash": "4f3c1d3bf32e673a913c433ed07d7dafeb7ac4512ecedfce3c405cb2e48da7ec",
-          "chain_hash": "7a1f97843f0679672939be951d993c1c18fd8875e23a33ae890d83e4da8fd63b",
+          "payload_hash": "6a3b2dbfa3ee671c4de131f4ea40eb05ead74976b3ba53d2bc7bc392cfcd4251",
+          "previous_hash": "8b93ed75c09bf396e2c22a5bec00f4230a2e992b57ec7c897571616044d020a4",
+          "chain_hash": "210ccc52fe6470178c98f4c97e2c2e51e13635acf038d2369f09deb09b563e3b",
           "payload": {
             "success": true,
             "source": "amd_1.5_qwen_local",
             "model": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ",
-            "completion_id": "chatcmpl-9c446d71ab5ac8be",
+            "completion_id": "chatcmpl-946728b5d16eae02",
             "endpoint_url": "http://127.0.0.1:18000/v1",
-            "latency_ms": 1624,
+            "latency_ms": 1719,
             "attempts": 1,
             "usage": {
               "prompt_tokens": 280,
@@ -142,7 +142,7 @@
               "total_tokens": 384
             },
             "diagnostic": {
-              "probable_cause": "Reinicio forzado de servicio en nodo remoto con latencia alta sugiere posible sobrecarga del sistema o problema de recursos en el servidor",
+              "probable_cause": "Reinicio forzado de servicio en nodo remoto con latencia alta sugiere posible sobrecarga del sistema o problemas de recursos en el servidor",
               "technical_category": "disk_quota",
               "classification": "requires_approval",
               "suggested_action": "cpanel_increase_quota_or_clean_tmp",
@@ -156,11 +156,11 @@
         {
           "step_number": 6,
           "step_name": "Incident Classification",
-          "timestamp": "2026-11-28T05:24:40Z",
+          "timestamp": "2026-11-29T04:34:28Z",
           "actor": "MaestroClassifier",
           "payload_hash": "fa82d3b91476e4bd3c74f0e60af67f749ae22af56b78155bdcc291d7fc59d64a",
-          "previous_hash": "7a1f97843f0679672939be951d993c1c18fd8875e23a33ae890d83e4da8fd63b",
-          "chain_hash": "135aeae78a639820b42c302393309da7f5af86fde7233c8757b0d30b424ee5c2",
+          "previous_hash": "210ccc52fe6470178c98f4c97e2c2e51e13635acf038d2369f09deb09b563e3b",
+          "chain_hash": "c7a20802aa6a4317b96180c4a90762bb68e9979aaed4b5b31caeb4e105dbf517",
           "payload": {
             "classification": "requires_approval",
             "category": "disk_quota",
@@ -171,11 +171,11 @@
         {
           "step_number": 7,
           "step_name": "Solution Proposal and Quotation Generated",
-          "timestamp": "2026-11-28T05:24:40Z",
+          "timestamp": "2026-11-29T04:34:28Z",
           "actor": "ProposalEngine",
-          "payload_hash": "414715ee843e64555472799a2ea27789a984a033ff35d487e5d2f304da4d99f8",
-          "previous_hash": "135aeae78a639820b42c302393309da7f5af86fde7233c8757b0d30b424ee5c2",
-          "chain_hash": "137fb9bf873fc3af9c1f17077be667f99813040ae8e620f6f525f350b3dcd5c3",
+          "payload_hash": "f2dc68020a7093dca3571913db33a672d3c751b9a015da7dfda09f8eaa047c04",
+          "previous_hash": "c7a20802aa6a4317b96180c4a90762bb68e9979aaed4b5b31caeb4e105dbf517",
+          "chain_hash": "7e9aff871207b7080465924a2af6e504079ee5c013d7c3ddad88737405b10912",
           "payload": {
             "suggested_action": "cpanel_increase_quota_or_clean_tmp",
             "cost_usd": 15.0,
@@ -185,7 +185,7 @@
               "status": "delivered",
               "channel": "whatsapp",
               "recipient": "+593977112233",
-              "message_id": "wa_msg_989312",
+              "message_id": "wa_msg_95142",
               "summary": "Propuesta técnica: cpanel_increase_quota_or_clean_tmp, Costo: $15.0 USD"
             }
           }
@@ -193,21 +193,21 @@
         {
           "step_number": 8,
           "step_name": "Action Center HITL Task Created",
-          "timestamp": "2026-11-28T05:24:40Z",
+          "timestamp": "2026-11-29T04:34:28Z",
           "actor": "UiPathActionCenter",
-          "payload_hash": "9a9f21ebc2037062fe1088a24996a3e647cf72025b2b1a73c323563c293aadce",
-          "previous_hash": "137fb9bf873fc3af9c1f17077be667f99813040ae8e620f6f525f350b3dcd5c3",
-          "chain_hash": "5add573040e26054c20eb279c88c0fa5abbc3ba0fd73759d64d1f1b2a3688ae8",
+          "payload_hash": "585487b8105a7190acb1f6edb63e88d9a0fc7b7d489ab5bc624b441060d8e543",
+          "previous_hash": "7e9aff871207b7080465924a2af6e504079ee5c013d7c3ddad88737405b10912",
+          "chain_hash": "1a3d166cc6d0fa552143ad40a09d9ac6780a0d6959289a366db6daf95f22243a",
           "payload": {
-            "task_id": "task_act_1795843480_E0110C",
+            "task_id": "task_act_1795926868_1B85B9",
             "status": "pending_human_review",
-            "incident_id": "INC-09E0110C",
-            "title": "Aprobación de remediación técnica: INC-09E0110C - Importadora Andina",
+            "incident_id": "INC-B91B85B9",
+            "title": "Aprobación de remediación técnica: INC-B91B85B9 - Importadora Andina",
             "assigned_role": "Technical Operations Lead",
             "data": {
               "client": "Importadora Andina",
               "diagnostic": {
-                "probable_cause": "Reinicio forzado de servicio en nodo remoto con latencia alta sugiere posible sobrecarga del sistema o problema de recursos en el servidor",
+                "probable_cause": "Reinicio forzado de servicio en nodo remoto con latencia alta sugiere posible sobrecarga del sistema o problemas de recursos en el servidor",
                 "technical_category": "disk_quota",
                 "classification": "requires_approval",
                 "suggested_action": "cpanel_increase_quota_or_clean_tmp",
@@ -216,23 +216,23 @@
                 "estimated_cost_usd": 15.0
               },
               "cost_usd": 15.0,
-              "created_at": "2026-11-28T05:24:40Z"
+              "created_at": "2026-11-29T04:34:28Z"
             }
           }
         },
         {
           "step_number": 9,
           "step_name": "Human Decision Registration",
-          "timestamp": "2026-11-28T05:24:40Z",
+          "timestamp": "2026-11-29T04:34:28Z",
           "actor": "UiPathActionCenter",
-          "payload_hash": "a507cde1b1e625dd084828e323ed2883864b21e12875f82b1d92abbdd01e3d3a",
-          "previous_hash": "5add573040e26054c20eb279c88c0fa5abbc3ba0fd73759d64d1f1b2a3688ae8",
-          "chain_hash": "cb2a4cd6c9ea7a16e4ee46b0d4ed48198719eeb34d0de6eda7e4b5b08f29806e",
+          "payload_hash": "7b2647b77bc1119458357e3c7b51d891f020e7188ac718d6795103a2c4e242d0",
+          "previous_hash": "1a3d166cc6d0fa552143ad40a09d9ac6780a0d6959289a366db6daf95f22243a",
+          "chain_hash": "154861fa4c2ed7069b64bb42fb7716dc04b7987906454c72278912e9ab7f4c86",
           "payload": {
-            "task_id": "task_act_1795843480_E0110C",
+            "task_id": "task_act_1795926868_1B85B9",
             "decision": "APPROVED",
             "approver": "rlopez@innerchispa.us",
-            "timestamp": "2026-11-28T05:24:40Z",
+            "timestamp": "2026-11-29T04:34:28Z",
             "justification": "Aprobado",
             "is_authorized_for_execution": true,
             "wait_time_seconds": 0.0
@@ -241,28 +241,28 @@
         {
           "step_number": 10,
           "step_name": "Technical Work Order Created",
-          "timestamp": "2026-11-28T05:24:40Z",
+          "timestamp": "2026-11-29T04:34:28Z",
           "actor": "PCDoctorOperations",
-          "payload_hash": "a996c430225bef801a455aae2ec832bcb312d4c791ed73f2aec7ce79947d8c72",
-          "previous_hash": "cb2a4cd6c9ea7a16e4ee46b0d4ed48198719eeb34d0de6eda7e4b5b08f29806e",
-          "chain_hash": "bd1152147c5c1c69475a00df58ff0dbd58077d3aaa99d700f1f9cb97585876c9",
+          "payload_hash": "8804e61a7ab6e25273e1a7ec903e55f9c298fedab509c751a0d409b23b0a768d",
+          "previous_hash": "154861fa4c2ed7069b64bb42fb7716dc04b7987906454c72278912e9ab7f4c86",
+          "chain_hash": "f4ecc4f63519f8ef5e979085c7917ec32da5d8f3987ca622c427beefad9097d4",
           "payload": {
-            "work_order_id": "WO-E0110C",
+            "work_order_id": "WO-1B85B9",
             "cpanel_account": "impandina",
             "target_domain": "importandina.ec",
             "action_authorized": "cpanel_increase_quota_or_clean_tmp",
             "authorized_by": "rlopez@innerchispa.us",
-            "created_at": "2026-11-28T05:24:40Z"
+            "created_at": "2026-11-29T04:34:28Z"
           }
         },
         {
           "step_number": 11,
           "step_name": "Corrective Action API Execution Failed",
-          "timestamp": "2026-11-28T05:24:40Z",
+          "timestamp": "2026-11-29T04:34:28Z",
           "actor": "CPanelUAPI",
           "payload_hash": "cc8cb1bc7b366cf8a5f063993a728fce3f7c6114caf09b9e8653ffe6101d18e8",
-          "previous_hash": "bd1152147c5c1c69475a00df58ff0dbd58077d3aaa99d700f1f9cb97585876c9",
-          "chain_hash": "74d727be80c08652f3adb40bbcbb0281a5ec4beaca10433c9b933bad5836f1c6",
+          "previous_hash": "f4ecc4f63519f8ef5e979085c7917ec32da5d8f3987ca622c427beefad9097d4",
+          "chain_hash": "dcfd6241843f06b2da4ff82b48eced47e1d7971915fbaf8762957c0797652e24",
           "payload": {
             "status": "RETRY_EXHAUSTED_ERROR",
             "error": "Connection refused to cPanel remote socket (502)",
@@ -272,9 +272,9 @@
         }
       ]
     },
-    "duration_seconds": 1.942
+    "duration_seconds": 2.145
   },
-  "duration_s": 1.942,
+  "duration_s": 2.145,
   "pass": true,
   "verification_classification": "LOCAL_BACKEND_PASS"
 }

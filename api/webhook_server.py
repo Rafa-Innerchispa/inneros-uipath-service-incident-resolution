@@ -28,10 +28,10 @@ def verify_webhook_auth(headers: Dict[str, str]) -> Tuple[bool, str]:
     """Verifies HMAC/Bearer token without exposing secret values."""
     if not WEBHOOK_SECRET:
         return False, "auth_secret_missing_fail_closed"
+    headers_lower = {str(k).lower(): str(v) for k, v in headers.items()}
     provided = (
-        headers.get("X-InnerOS-Webhook-Token")
-        or headers.get("x-inneros-webhook-token")
-        or headers.get("Authorization", "").replace("Bearer ", "").strip()
+        headers_lower.get("x-inneros-webhook-token")
+        or headers_lower.get("authorization", "").replace("Bearer ", "").strip()
     )
     if not provided:
         return False, "Missing X-InnerOS-Webhook-Token or Authorization Bearer header"

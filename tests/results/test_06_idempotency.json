@@ -7,11 +7,11 @@
   },
   "output": {
     "success": true,
-    "incident_id": "INC-AE296DD9",
+    "incident_id": "INC-34C4A063",
     "is_duplicate": true,
     "stage": "Closure",
     "status": "DUPLICATE_RESOLVED",
-    "message": "Idempotent event detected: Incident already processed under ID INC-AE296DD9"
+    "message": "Idempotent event detected: Incident already processed under ID INC-34C4A063"
   },
   "duration_s": 0.0,
   "pass": true,

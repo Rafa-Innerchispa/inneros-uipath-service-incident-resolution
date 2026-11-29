@@ -243,7 +243,8 @@ class UiPathAuthManager:
     ) -> Dict[str, Any]:
         """Executes an authenticated Orchestrator OData request."""
         token = self.get_valid_token()
-        url = f"{self.authority_url}/{self.organization}/{self.tenant}/orchestrator_/odata/{endpoint.lstrip('/')}"
+        clean_endpoint = endpoint.lstrip("/").replace(" ", "%20")
+        url = f"{self.authority_url}/{self.organization}/{self.tenant}/orchestrator_/odata/{clean_endpoint}"
         headers = {
             "Authorization": f"Bearer {token}",
             "Content-Type": "application/json",

@@ -60,13 +60,14 @@ def make_bookend(source, voice, dest, duration, title, subtitle, working, font, 
            "-ss", str(seek), "-stream_loop", "-1", "-i", str(source)]
     if voice:
         cmd += ["-i", str(voice)]
+    else:
+        cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
     cmd += ["-t", str(duration), "-vf", vf]
     if voice:
         cmd += ["-filter_complex", f"[1:a]apad,atrim=0:{duration},aresample=48000[a]",
                 "-map", "0:v:0", "-map", "[a]"]
     else:
-        cmd += ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
-                "-map", "0:v:0", "-map", "1:a:0"]
+        cmd += ["-map", "0:v:0", "-map", "1:a:0"]
     cmd += ["-c:v", "libx264", "-preset", "medium", "-crf", "19",
             "-pix_fmt", "yuv420p", "-r", str(FPS),
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000",

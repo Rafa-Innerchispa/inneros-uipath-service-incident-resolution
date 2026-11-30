@@ -1,0 +1,24 @@
+{
+  "phase": "B",
+  "ticket_id": "INC-20261129-UIPATH-E2E-1256",
+  "job_id": 764024531,
+  "job_key": "2b8e8fcf-3c61-42c3-bff2-f57c67ab7b54",
+  "job_state": "Running",
+  "action_center_task": null,
+  "action_center_url": "https://cloud.uipath.com/innerchispa/DefaultTenant/actions_/tasks?tid=7985297",
+  "notifications": {
+    "telegram": false,
+    "email": true
+  },
+  "target_resource": {
+    "url": "https://www.innerchispa.us/uipath_sentinel_test/sentinel_status.json",
+    "path": "/home/pcdoctor/public_html/innerchispa.us/uipath_sentinel_test/sentinel_status.json",
+    "domain": "innerchispa.us"
+  },
+  "diagnostic_backend": "amd_1.5_qwen_local",
+  "model": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ",
+  "proposed_operation": "cpanel_increase_quota_or_clean_tmp",
+  "gated_operation": "deploy_isolated_sentinel_resource",
+  "status": "AWAITING_HUMAN_APPROVAL",
+  "timestamp": "2026-11-29T22:28:30Z"
+}

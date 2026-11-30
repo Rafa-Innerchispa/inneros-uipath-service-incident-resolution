@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body {
+    width: 1920px;
+    height: 1080px;
+    background: #090d16;
+    color: #e2e8f0;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+  }
+  /* Subtle mesh background */
+  .bg-glow-1 {
+    position: absolute; top: -100px; left: 200px; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+  }
+  .bg-glow-2 {
+    position: absolute; bottom: -100px; right: 200px; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(217, 119, 6, 0.10) 0%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .title-group h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .title-group h1 span.badge {
+    font-size: 13px;
+    font-weight: 600;
+    background: rgba(14, 165, 233, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(14, 165, 233, 0.3);
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .title-group p {
+    font-size: 16px;
+    color: #94a3b8;
+    margin-top: 6px;
+  }
+  .header-meta {
+    text-align: right;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+  }
+  .header-meta strong { color: #cbd5e1; }
+
+  /* Architecture Grid */
+  .architecture-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 24px;
+    height: 780px;
+    position: relative;
+    z-index: 2;
+    margin: 24px 0;
+  }
+
+  .arch-card {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+
+  .card-step {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #38bdf8;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .card-step .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #38bdf8;
+  }
+  .card-title {
+    font-size: 19px;
+    font-weight: 600;
+    color: #f1f5f9;
+    margin-bottom: 8px;
+  }
+  .card-desc {
+    font-size: 13.5px;
+    color: #94a3b8;
+    line-height: 1.5;
+    flex-grow: 1;
+  }
+  .card-meta-box {
+    margin-top: 14px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #cbd5e1;
+  }
+  .meta-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .meta-tag.green { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+  .meta-tag.amber { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+  .meta-tag.purple { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+
+  /* Flow arrows indicator across cards */
+  .connector-tag {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 18px;
+    font-size: 13px;
+    color: #64748b;
+    position: relative;
+    z-index: 2;
+  }
+  footer span.tech {
+    color: #94a3b8;
+  }
+  footer strong {
+    color: #f1f5f9;
+  }
+</style>
+</head>
+<body>
+<div class="bg-glow-1"></div>
+<div class="bg-glow-2"></div>
+
+<header>
+  <div class="title-group">
+    <h1>InnerOS Service Incident Resolution <span class="badge">Official Architecture</span></h1>
+    <p>Autonomous Incident Remediation with UiPath Maestro Cloud, Local AMD Qwen 30B & Sovereign Human Governance</p>
+  </div>
+  <div class="header-meta">
+    <div><strong>Organization:</strong> InnerChispa LLC</div>
+    <div><strong>Challenge:</strong> UiPath Maestro Automate 2026</div>
+    <div><strong>Security Gate:</strong> Sovereign Action Center HITL</div>
+  </div>
+</header>
+
+<div class="architecture-container">
+
+  <!-- Card 1: Watchdog & Monitoring -->
+  <div class="arch-card">
+    <div class="connector-tag">→ Step 1</div>
+    <div>
+      <div class="card-step"><div class="dot"></div> Telemetry & Detection</div>
+      <div class="card-title">1. Synthetic & Live Monitoring</div>
+      <div class="card-desc">Continuous probe watchdog audits infrastructure availability. Emits state transitions (HEALTHY → OPEN → RESOLVED) upon consecutive confirmed anomalies.</div>
+    </div>
+    <div class="card-meta-box">
+      <div><strong>Protocol:</strong> HTTPS probe + SMTP SSL (465)</div>
+      <div><strong>Deduplication:</strong> SQLite persistent queue</div>
+      <div><strong>State:</strong> <span class="meta-tag green">Production Monitored</span></div>
+    </div>
+  </div>
+
+  <!-- Card 2: InnerOS Core & Canonical DB -->
+  <div class="arch-card">
+    <div class="connector-tag">→ Step 2</div>
+    <div>
+      <div class="card-step"><div class="dot"></div> Canonical State</div>
+      <div class="card-title">2. InnerOS Core & MongoDB</div>
+      <div class="card-desc">Incident intake persists canonical records in MongoDB <code>ops_tickets</code> with timeline audit trails, SLA trackers, and correlation identifiers.</div>
+    </div>
+    <div class="card-meta-box">
+      <div><strong>Database:</strong> MongoDB <code>pcdoctor_swarm</code></div>
+      <div><strong>Ticket Format:</strong> <code>INC-YYYYMMDD-E2E-####</code></div>
+      <div><strong>Sync:</strong> Immediate non-blocking write</div>
+    </div>
+  </div>
+
+  <!-- Card 3: UiPath Maestro Orchestration -->
+  <div class="arch-card">
+    <div class="connector-tag">→ Step 3</div>
+    <div>
+      <div class="card-step"><div class="dot"></div> Cloud Orchestration</div>
+      <div class="card-title">3. UiPath Maestro Cloud</div>
+      <div class="card-desc">14-node <code>IncidentResolutionFlow</code> (v1.0.26) handles intake validation, routes local diagnostics, dispatches tasks, and manages human gates.</div>
+    </div>
+    <div class="card-meta-box">
+      <div><strong>Auth Flow:</strong> OAuth 2.0 Client Credentials</div>
+      <div><strong>Environment:</strong> Cloud Serverless Flow</div>
+      <div><strong>Sub-Jobs:</strong> Intake, Diagnostic, Action, SHA256</div>
+    </div>
+  </div>
+
+  <!-- Card 4: Local Sovereign Inference AMD GPU -->
+  <div class="arch-card">
+    <div class="connector-tag">→ Step 4</div>
+    <div>
+      <div class="card-step"><div class="dot" style="background:#a855f7;"></div> Local AI Inference</div>
+      <div class="card-title">4. AMD Radeon PRO R9700</div>
+      <div class="card-desc">Sovereign on-premises vLLM inference node. Analyzes incident logs, categorizes root causes, and proposes safe, structured JSON remediation without external cloud leak.</div>
+    </div>
+    <div class="card-meta-box">
+      <div><strong>Model:</strong> Qwen3-Coder-30B-A3B (AWQ)</div>
+      <div><strong>Latency:</strong> ~1,694 ms on 32 GB VRAM</div>
+      <div><strong>Security:</strong> <span class="meta-tag purple">100% On-Premises Local</span></div>
+    </div>
+  </div>
+
+  <!-- Card 5: Action Center Human Gate -->
+  <div class="arch-card">
+    <div class="connector-tag">→ Step 5</div>
+    <div>
+      <div class="card-step"><div class="dot" style="background:#f59e0b;"></div> Human Authority Gate</div>
+      <div class="card-title">5. UiPath Action Center HITL</div>
+      <div class="card-desc">Workflow pauses execution. Generates interactive <code>QuickFormTask</code> with cryptographic correlation. Absolute blocker: zero write operations permitted without human signature.</div>
+    </div>
+    <div class="card-meta-box">
+      <div><strong>Task Type:</strong> QuickFormTask (High Priority)</div>
+      <div><strong>Operator:</strong> Sovereign Human Decision</div>
+      <div><strong>Policy:</strong> <span class="meta-tag amber">Fail-Closed Enforcement</span></div>
+    </div>
+  </div>
+
+  <!-- Card 6: Gated Isolated Remediation -->
+  <div class="arch-card">
+    <div class="connector-tag">→ Step 6</div>
+    <div>
+      <div class="card-step"><div class="dot"></div> Execution Boundary</div>
+      <div class="card-title">6. Gated Isolated Remediation</div>
+      <div class="card-desc">Executes authorized action strictly confined to isolated test lab path (<code>/uipath_sentinel_test/</code>). Modifies zero production mail, /tmp or customer records.</div>
+    </div>
+    <div class="card-meta-box">
+      <div><strong>Target:</strong> <code>innerchispa.us/uipath_sentinel_test/</code></div>
+      <div><strong>Verification:</strong> HTTP 404 → 200 → 404 cleanup</div>
+      <div><strong>Production Risk:</strong> <span class="meta-tag green">Zero Production Impact</span></div>
+    </div>
+  </div>
+
+  <!-- Card 7: Cryptographic SHA-256 Ledger -->
+  <div class="arch-card">
+    <div class="connector-tag">→ Step 7</div>
+    <div>
+      <div class="card-step"><div class="dot"></div> Cryptographic Audit</div>
+      <div class="card-title">7. Chained SHA-256 Ledger</div>
+      <div class="card-desc">Every phase calculates and links immutable SHA-256 block hashes into a deterministic evidence chain. Guarantees non-repudiation and complete execution provenance.</div>
+    </div>
+    <div class="card-meta-box">
+      <div><strong>Receipt:</strong> <code>final_certified_e2e_execution_receipt</code></div>
+      <div><strong>Algorithm:</strong> SHA-256 Chained Hash Block</div>
+      <div><strong>Status:</strong> <span class="meta-tag green">Cryptographically Verified</span></div>
+    </div>
+  </div>
+
+  <!-- Card 8: Mission Control Transparency Portal -->
+  <div class="arch-card">
+    <div class="connector-tag">→ Completion</div>
+    <div>
+      <div class="card-step"><div class="dot"></div> Public Transparency</div>
+      <div class="card-title">8. Executive Mission Control v2</div>
+      <div class="card-desc">Public web portal for contest judges. Displays audited execution history, verified receipts, architecture specs, video walkthrough, and downloadable proof bundles.</div>
+    </div>
+    <div class="card-meta-box">
+      <div><strong>Portal:</strong> <code>https://mcp.pcdoctor.ai/uipath/mission-control-v2</code></div>
+      <div><strong>Mode:</strong> Read-Only Public Showcase</div>
+      <div><strong>Evidence:</strong> Downloadable ZIP + Verified MP4</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div>Built with <strong>UiPath Maestro Automation Cloud</strong> & <strong>InnerOS Agentic Platform</strong></div>
+  <div><span class="tech">Node Identity:</span> ralphi-ia-ver-10 (Intel 1.4) + ralfiia-amd (AMD PRO R9700 1.5) &bull; <span class="tech">Status:</span> Verified Production Certification</div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+1
+00:00:00,500 --> 00:00:41,484
+Welcome to the official demonstration of InnerOS Service Incident Resolution, powered by UiPath Maestro and Action Center. In mission-critical enterprise infrastructure and managed service providers, service disruptions demand rapid remediation. However, granting unconstrained autonomy to cloud agents poses severe compliance, security, and operational hazards. A single misguided script can trigger cascading outages or data loss. InnerOS solves this fundamental tension through a dual-plane hybrid architecture: pairing high-speed local AI diagnostics with rigorous, human-governed execution pipelines.
+
+2
+00:00:41,984 --> 00:01:25,847
+At the orchestration layer sits our UiPath Maestro Cloud Flow, titled IncidentResolutionFlow version 1.0.26. Modeled across fourteen specialized nodes, Maestro manages the entire lifecycle of an incident. It ingests alerts through non-interactive webhooks, sanitizes and correlates incoming telemetry, invokes our on-premise AI diagnostic engine, pauses execution for mandatory Action Center human approval, executes idempotent remediation actions within contained boundaries, and cryptographically signs every execution step with SHA-256 digests. This guarantees zero-drift observability from detection to resolution.
+
+3
+00:01:26,347 --> 00:02:05,388
+Let's examine our certified production test run, recorded under ticket INC-20261129-UIPATH-E2E-1256. When an anomaly is detected on our edge hosting infrastructure, the webhook triggers UiPath Orchestrator Job 764024531. Sub-job 764024538 immediately ingests the incident payload, validates input schemas, and persists the ticket state in our MongoDB operational spine, ensuring full persistence across distributed services.
+
+4
+00:02:05,888 --> 00:02:45,576
+Next, UiPath Maestro dispatches sub-job 764024562 to query our dedicated on-premise hardware: an AMD Radeon AI PRO R9700 32-gigabyte workstation running QuantTrio Qwen 30B AWQ via vLLM. In exactly 1,694 milliseconds, Qwen analyzes the system telemetry, isolates the failure mode, proposes a bounded sandbox remediation plan, and flags the operation as requiring human governance. Zero sensitive infrastructure data leaves our sovereign security perimeter.
+
+5
+00:02:46,076 --> 00:03:24,828
+UiPath Maestro halts execution and creates Task 100433735 inside UiPath Action Center. Unlike unconstrained agents that act blindly, InnerOS enforces strict human authorization. Rafael Lopez, the infrastructure owner, received the incident summary directly in Action Center. After reviewing the proposed resource target and contained blast radius, Rafael officially approved the task at 03:01:50 UTC. Maestro detected the approval event and resumed the main workflow seamlessly.
+
+6
+00:03:25,328 --> 00:04:18,264
+Upon human approval, sub-job 764106375 executed the bounded remediation on the designated sentinel resource, verifying clean HTTP status transitions. Finally, sub-job 764106409 computed an immutable SHA-256 proof chain linking intake, AI diagnosis, human approval, and execution evidence into a unified digest: f957ed419136ab5348b5fd76a8ad1120deaca70c2c4cc45f9c6f36035f229fd1. This receipt is permanently stored in MongoDB and downloadable via our public API.
+
+7
+00:04:18,764 --> 00:04:46,764
+In Mission Control, operators can inspect live incident statuses, view verified audit logs, and download the full open-source solution package and evidence bundle. By combining UiPath Maestro orchestration, Action Center human governance, and sovereign local AI on AMD hardware, InnerOS demonstrates how modern autonomous IT operations can be both intelligent and impeccably secure. Thank you for watching.

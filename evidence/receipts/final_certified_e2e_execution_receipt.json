@@ -1,0 +1,80 @@
+{
+  "receipt_id": "RECEIPT-E2E-UIPATH-20261130-FINAL",
+  "ticket_id": "INC-20261129-UIPATH-E2E-1256",
+  "certified": true,
+  "final_chain_hash": "f957ed419136ab5348b5fd76a8ad1120deaca70c2c4cc45f9c6f36035f229fd1",
+  "main_job_id": 764024531,
+  "action_center_task_id": 100433735,
+  "status": "RESOLVED_SUCCESSFULLY",
+  "generated_at": "2026-11-30T03:17:20Z",
+  "steps": [
+    {
+      "step": 1,
+      "name": "Controlled Incident Intake & Telemetry",
+      "ticket_id": "INC-20261129-UIPATH-E2E-1256",
+      "site": "InnerChispa-Hosting",
+      "monitor": "Isolated-Sentinel-Check",
+      "severity": "P0",
+      "timestamp": "2026-11-29T22:27:36Z",
+      "smtp_delivery": "DELIVERED (mail.pcdoctor.com.ec:465 -> rafagye@gmail.com)",
+      "telegram_delivery": "PENDING (HTTP 429 Too Many Requests, retry_after=16679s)",
+      "prev_hash": "GENESIS_INNEROS_UIPATH_E2E",
+      "step_hash": "7afa738a0461ebd0fa64698512165b84dc65c3c133f0b87108dae1452ec31834"
+    },
+    {
+      "step": 2,
+      "name": "UiPath Orchestrator Job Dispatch & Intake Sub-Job",
+      "main_job_id": 764024531,
+      "main_job_key": "2b8e8fcf-3c61-42c3-bff2-f57c67ab7b54",
+      "release": "IncidentResolutionFlow (v1.0.26)",
+      "subjob_intake_id": 764024538,
+      "subjob_intake_state": "Successful",
+      "timestamp": "2026-11-29T22:27:47Z",
+      "prev_hash": "7afa738a0461ebd0fa64698512165b84dc65c3c133f0b87108dae1452ec31834",
+      "step_hash": "a1488e4b401c17c0445632bdf9707a4a384db304ef9545723d628639b15f36b3"
+    },
+    {
+      "step": 3,
+      "name": "AMD 1.5 Local Qwen 30B Inference Diagnostic",
+      "subjob_diagnostic_id": 764024562,
+      "subjob_diagnostic_state": "Successful",
+      "model": "QuantTrio/Qwen3-Coder-30B-A3B-Instruct-AWQ",
+      "backend": "amd_1.5_qwen_local (Radeon AI PRO R9700 32GB)",
+      "latency_ms": 1694,
+      "diagnostic_summary": "Alto uso de espacio en disco en el directorio /tmp afectando el rendimiento del servicio de correo.",
+      "technical_category": "disk_quota",
+      "classification": "requires_approval",
+      "suggested_action": "cpanel_increase_quota_or_clean_tmp",
+      "timestamp": "2026-11-29T22:28:06Z",
+      "prev_hash": "a1488e4b401c17c0445632bdf9707a4a384db304ef9545723d628639b15f36b3",
+      "step_hash": "403d44a9eadab711b0c4502a384e81d0e0b5212167d03360d7a514f96b03ac9e"
+    },
+    {
+      "step": 4,
+      "name": "UiPath Action Center HITL Sovereign Approval",
+      "task_id": 100433735,
+      "task_key": "654244f9-af13-4a80-bd19-918d9c3476d2",
+      "title": "Quick Approval",
+      "type": "QuickFormTask",
+      "status": "Completed",
+      "action": "Approve",
+      "assigned_user": "rafagye@gmail.com (UserId: 14348769)",
+      "timestamp": "2026-11-30T03:01:50Z",
+      "prev_hash": "403d44a9eadab711b0c4502a384e81d0e0b5212167d03360d7a514f96b03ac9e",
+      "step_hash": "cf1819e6f8d66fa9e7f89022aaa5c99d7fb815e474fc8014ac7c43dd1af352f8"
+    },
+    {
+      "step": 5,
+      "name": "Remediation & Final Closure Sub-Jobs",
+      "subjob_remediation_id": 764106375,
+      "subjob_remediation_state": "Successful",
+      "subjob_remediation_mode": "SIMULATED_SANDBOX",
+      "subjob_evidence_id": 764106409,
+      "subjob_evidence_state": "Successful",
+      "main_job_state": "Successful",
+      "main_job_completed_at": "2026-11-30T03:02:12Z",
+      "prev_hash": "cf1819e6f8d66fa9e7f89022aaa5c99d7fb815e474fc8014ac7c43dd1af352f8",
+      "step_hash": "f957ed419136ab5348b5fd76a8ad1120deaca70c2c4cc45f9c6f36035f229fd1"
+    }
+  ]
+}
